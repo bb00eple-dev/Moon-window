@@ -182,13 +182,36 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .blk-type b { color: var(--ink-2); margin-left: 6px; }
 .blk-text { margin-top: 2px; font-size: 13.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
 .stick { position: sticky; top: calc(52px + env(safe-area-inset-top)); z-index: 5; padding: 8px 0; background: transparent; }
-.spk { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
-.spk-name { font-size: 13px; font-weight: 600; }
+.spk { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.spk-top { display: grid; grid-template-columns: 40px 1fr 52px auto; gap: 8px; align-items: center; }
+.spk-face { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--field); border: 1px solid var(--rule); font-family: var(--serif); font-size: 15px; }
+.spk-face img { width: 100%; height: 100%; object-fit: cover; }
+.spk-mark { text-align: center; }
+.spk-del { font-size: 12px; color: var(--muted); padding: 6px 2px; white-space: nowrap; }
+.spk-key { margin: 6px 0 0 48px; font-size: 11px; color: var(--muted); }
+.spk-sub { display: block; margin: 10px 0 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.spk-url { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.spk-url .field { flex: 1; font-size: 12.5px; }
+.spk-add { display: flex; gap: 8px; }
+.spk-add .field { flex: 1; }
+.spk-add .btn { height: auto; }
+.spk-cand { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 10px 0 4px; }
+.spk-cand .hint { width: 100%; margin: 0; }
+.spk-chip { font-size: 13px; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.cf { width: 100%; }
+.cf-sw { display: flex; flex-wrap: wrap; gap: 7px; }
+.cf-dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rule); }
+.cf-dot.is-on { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.cf-tools { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cf-hex { width: 104px; padding: 6px 8px; font-size: 12.5px; font-family: ui-monospace, Menlo, monospace; }
+.cf-hex.bad { border-color: #c0503a; }
+.cf input[type=color].unset { opacity: .3; }
+.cf-clr { font-size: 12.5px; color: var(--ink-2); padding-bottom: 2px; }
+.cf-clr.is-on { color: var(--ink); border-bottom: 1px solid currentColor; }
 .spk select { padding: 6px 8px; font-size: 12.5px; }
-.fmt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.fmt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 .fmt-name { flex: 1 0 86px; font-size: 13px; font-weight: 600; }
 .fmt-name small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
-.fmt-row input[type=color].unset { opacity: .3; }
 .fmt-row button { font-size: 12.5px; color: var(--ink-2); padding-bottom: 2px; }
 .fmt-row button.is-on { color: var(--ink); border-bottom: 1px solid currentColor; }
 .fmt-row input[type=number] { width: 58px; padding: 5px 6px; font-size: 12.5px; }
@@ -255,6 +278,15 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .mw-log .rp-crop{margin:0 0 1em}
 .mw-log .rp-crop img{max-width:none!important;margin:0;border-radius:0}
 .mw-log .mwl-ooc{font-size:.86em;color:var(--mwl-soft)}
+.mw-log .mwl-chipsay{margin:0 0 .85em}
+.mw-log .mwl-chip{display:inline-block;margin:0 0 .35em;padding:.18em .8em;border:1px solid var(--mwl-ring);border-radius:999px;font-size:.72em;font-weight:700;line-height:1.35;color:var(--mwl-ring)}
+.mw-log .mwl-chipsay .mwl-text{display:block}
+.mw-log .mwl-pf{display:flex;gap:.8em;margin:0 0 .85em}
+.mw-log .mwl-av{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;overflow:hidden;background:var(--mwl-glow);font-family:'Gowun Batang','Noto Serif KR',serif;color:var(--mwl-ring);line-height:1}
+.mw-log .mwl-av.empty{height:0!important;visibility:hidden}
+.mw-log .mwl-av img{display:block;width:100%;height:100%!important;max-width:none!important;margin:0;border-radius:0;object-fit:cover}
+.mw-log .mwl-pf>div{min-width:0;flex:1}
+.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:.8em;font-weight:700;color:inherit}
 
 .mw-hud{
   --mwv-ink:#24272b;--mwv-mute:#8a9098;--mwv-line:#e6e8eb;--mwv-soft:#f6f7f8;--mwv-acc:var(--mwv-acc-u,#3b5bdb);--mwv-bg:#fff;
@@ -480,7 +512,7 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
       <!-- 꾸미기 -->
       <div class="pane" data-pane="deco">
         <span class="label">대사 모양</span>
-        <div class="seg" data-seg="layout"><button data-v="script">이름표</button><button data-v="novel">소설</button></div>
+        <div class="seg" data-seg="layout"><button data-v="script">이름표</button><button data-v="chip">이름 칩</button><button data-v="face">프사</button><button data-v="novel">소설</button></div>
         <label class="chk"><input type="checkbox" data-s="showHead"> 제목·부제·날짜 보이기</label>
         <label class="chk"><input type="checkbox" data-s="showName"> 소설 모양에서도 이름 보이기</label>
         <label class="chk"><input type="checkbox" data-s="indent"> 서술 첫 줄 들여쓰기</label>
@@ -581,6 +613,15 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .mw-log .rp-crop{margin:0 0 1em}
 .mw-log .rp-crop img{max-width:none!important;margin:0;border-radius:0}
 .mw-log .mwl-ooc{font-size:.86em;color:var(--mwl-soft)}
+.mw-log .mwl-chipsay{margin:0 0 .85em}
+.mw-log .mwl-chip{display:inline-block;margin:0 0 .35em;padding:.18em .8em;border:1px solid var(--mwl-ring);border-radius:999px;font-size:.72em;font-weight:700;line-height:1.35;color:var(--mwl-ring)}
+.mw-log .mwl-chipsay .mwl-text{display:block}
+.mw-log .mwl-pf{display:flex;gap:.8em;margin:0 0 .85em}
+.mw-log .mwl-av{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;overflow:hidden;background:var(--mwl-glow);font-family:'Gowun Batang','Noto Serif KR',serif;color:var(--mwl-ring);line-height:1}
+.mw-log .mwl-av.empty{height:0!important;visibility:hidden}
+.mw-log .mwl-av img{display:block;width:100%;height:100%!important;max-width:none!important;margin:0;border-radius:0;object-fit:cover}
+.mw-log .mwl-pf>div{min-width:0;flex:1}
+.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:.8em;font-weight:700;color:inherit}
 </script>
 <script type="text/plain" id="css-hud">.mw-hud{
   --mwv-ink:#24272b;--mwv-mute:#8a9098;--mwv-line:#e6e8eb;--mwv-soft:#f6f7f8;--mwv-acc:var(--mwv-acc-u,#3b5bdb);--mwv-bg:#fff;
@@ -912,7 +953,7 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
   var QCLOSE = { '"': '"', '“': '”', '「': '」', '『': '』' };
   function isOOC(t) { return /^(\*\*|__)?\s*[\[(（]\s*OOC\b/i.test(t) || /^OOC\s*[:：)\]]/i.test(t) || /^\(\(/.test(t); }
   function sayLine(t) {
-    var m = /^([^|\[\]\n]{1,30}?)\s*\|\s*(["“「『][\s\S]*)$/.exec(t); if (!m) return null;
+    var m = /^([^|\[\]!:：()\n]{1,30}?)\s*\|\s*(["“「『][\s\S]*)$/.exec(t); if (!m) return null;
     var name = m[1].trim().replace(/^(\*\*|__|\*)(.*)\1$/, '$2').trim();
     if (!name || /\bOOC\b/i.test(name) || /^[-*+>#|(（]/.test(name) || /^\d+\.\s/.test(name)) return null;
     return { name: name, text: m[2].trim() };
@@ -974,16 +1015,12 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
   }
   function migrate(p) {   // 예전 버전에서 만든 기록 맞추기
     p.style = p.style || {}; if (!p.style.fmt) p.style.fmt = { em: { italic: false } };
+    p.speakers = p.speakers || {}; Object.keys(p.speakers).forEach(function (k) { if (/[\[\]!:：()]/.test(k)) delete p.speakers[k]; });   // 예전에 잘못 뽑힌 '[이름' 같은 것 정리
     p.blocks.forEach(function (b) {
       if (b.type === 'status') { var ls = b.text.split('\n').map(function (l) { l = l.trim(); return /^\[/.test(l) ? l : '[' + l + ']'; }).filter(function (l) { return l !== '[]'; }); b.type = ls.length && ls.every(LM.parseFoot) ? 'sbot' : 'narr'; if (b.type === 'sbot') b.text = ls.join('\n'); }
     });
   }
-  function syncSpeakers(p) {
-    var seen = {};
-    p.blocks.forEach(function (b) { if (b.type === 'say' && b.speaker) seen[b.speaker] = 1; });
-    var n = Object.keys(p.speakers).length;
-    Object.keys(seen).forEach(function (s) { if (!p.speakers[s]) p.speakers[s] = { show: s, mark: s.charAt(0) }; });
-  }
+  function syncSpeakers() {}   // 등장인물은 알아서 뽑지 않음 (직접 등록)
 
   /* ───── 결과물 만들기 (인라인 스타일 → 티스토리 붙여넣기용) ───── */
   var FONTS = {
@@ -1043,9 +1080,17 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
     list.forEach(function (b) {
       if (!b.on) return;
       if (b.type === 'say') {
-        var s = p.speakers[b.speaker] || { show: b.speaker, mark: (b.speaker || '').charAt(0) }, name = esc(s.show || b.speaker), first = prev !== b.speaker;
-        if (st.layout === 'novel') out.push('<p class="mwl-novel">' + (st.showName ? '<b>' + name + '</b>' : '') + lines(b.text) + '</p>');
-        else out.push('<div class="mwl-say"><span class="mwl-badge' + (first ? '' : ' empty') + '">' + esc(s.mark || '') + '</span><div>' + (first ? '<p class="mwl-name">' + name + '</p>' : '') + '<p class="mwl-text">' + lines(b.text) + '</p></div></div>');
+        var reg = p.speakers[b.speaker], s = reg || { show: b.speaker, mark: (b.speaker || '').charAt(0) }, name = esc(s.show || b.speaker), first = prev !== b.speaker;
+        var col = reg && normHex(reg.color), nameStyle = col ? ' style="color:' + col + '"' : '';
+        if (st.layout === 'novel') { out.push('<p class="mwl-novel">' + (st.showName ? '<b' + nameStyle + '>' + name + '</b>' : '') + lines(b.text) + '</p>'); prev = b.speaker; return; }
+        var tx = String(b.text || '').trim(), q = tx.charAt(0), cq = QCLOSE[q], bare = cq && tx.length > 1 && tx.slice(-1) === cq && tx.slice(1, -1).indexOf(cq) < 0;
+        var text = bare ? '<p class="mwl-text" data-dlg="1">' + lines(tx.slice(1, -1).trim()) + '</p>' : '<p class="mwl-text">' + lines(tx) + '</p>';
+        if (st.layout === 'chip') out.push('<div class="mwl-chipsay">' + (first ? '<span class="mwl-chip"' + (col ? ' style="color:' + col + ';border-color:' + col + '"' : '') + '>' + name + '</span>' : '') + text + '</div>');
+        else if (st.layout === 'face') {
+          var av = reg && reg.avatar && /^(https?:|data:image\/)/.test(reg.avatar) ? '<img src="' + esc(reg.avatar) + '" alt="" referrerpolicy="no-referrer">' : esc(s.mark || '');
+          out.push('<div class="mwl-pf"><span class="mwl-av' + (first ? '' : ' empty') + '">' + (first ? av : '') + '</span><div>' + (first ? '<p class="mwl-name"' + nameStyle + '>' + name + '</p>' : '') + text + '</div></div>');
+        }
+        else out.push('<div class="mwl-say"><span class="mwl-badge' + (first ? '' : ' empty') + '">' + esc(s.mark || '') + '</span><div>' + (first ? '<p class="mwl-name"' + nameStyle + '>' + name + '</p>' : '') + text + '</div></div>');
         prev = b.speaker; return;
       }
       prev = null;
@@ -1060,7 +1105,11 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
         out.push(rows.length && rows.every(Boolean) ? LM.footHTML(rows, 'dawn') : '<div class="mwl-md">' + LM.body(b.text) + '</div>');
       }
     });
-    return LM.sanitize(LM.applyStyle(out.join('\n'), fmtStyle(st)));
+    var S = fmtStyle(st), html = LM.sanitize(LM.applyStyle(out.join('\n'), S));
+    if (!S.dlg || html.indexOf('data-dlg') < 0) return html.replace(/ data-dlg="1"/g, '');
+    var box = document.createElement('div'); box.innerHTML = html;
+    $$('[data-dlg]', box).forEach(function (e) { var v = S.dlg; if (v.color) e.style.color = v.color; if (+v.size > 0) e.style.fontSize = (+v.size) + 'px'; if (v.italic !== undefined) e.style.fontStyle = v.italic ? 'italic' : 'normal'; if (v.bold !== undefined) e.style.fontWeight = v.bold ? '700' : '400'; e.removeAttribute('data-dlg'); });
+    return box.innerHTML;
   }
   function render(p, full, only) {
     var st = p.style, fi = fontInfo(st), out = [];
@@ -1268,38 +1317,90 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
     });
     openPop('찾아 바꾸기');
   }
+  /* ───── 색 고르기: 그림에서 뽑은 기본 팔레트 + 헥스코드 + 직접 고르기 ───── */
+  var PAL = [['먹', '#352c28'], ['흙', '#6a5e57'], ['잿빛', '#8a7d75'], ['주홍', '#a35d3f'], ['살구', '#c4805f'], ['연분홍', '#c6a193'],
+    ['장미', '#e0ad98'], ['하늘', '#7f97b5'], ['금', '#b98a3e'], ['달빛', '#f1d48e'], ['한지', '#efe5d6'], ['남', '#2b3150']];
+  function normHex(v) { v = String(v || '').trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).replace(/./g, '$&$&'); return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : ''; }
+  function colorField(val, onSet) {
+    var w = el('div', 'cf'), sw = el('div', 'cf-sw'), hex = el('input', 'field cf-hex'), pick = el('input'), clr = el('button', 'cf-clr', '기본색');
+    hex.placeholder = '#헥스코드'; hex.maxLength = 7; hex.spellcheck = false; hex.autocapitalize = 'off'; pick.type = 'color'; pick.title = '직접 고르기';
+    PAL.forEach(function (c) { var b = el('button', 'cf-dot'); b.type = 'button'; b.title = c[0] + ' ' + c[1]; b.style.background = c[1]; b.setAttribute('data-c', c[1]); b.addEventListener('click', function () { set(c[1]); }); sw.appendChild(b); });
+    function show(v) { hex.value = v || ''; pick.value = v || '#8a7d75'; pick.classList.toggle('unset', !v); clr.classList.toggle('is-on', !v); $$('.cf-dot', sw).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-c') === v); }); }
+    function set(v) { show(v); onSet(v || undefined); }
+    hex.addEventListener('input', function () { var v = normHex(hex.value); hex.classList.toggle('bad', !!hex.value && !v); if (v) { pick.value = v; pick.classList.remove('unset'); clr.classList.remove('is-on'); $$('.cf-dot', sw).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-c') === v); }); onSet(v); } });
+    hex.addEventListener('blur', function () { if (hex.value && !normHex(hex.value)) { hex.value = ''; hex.classList.remove('bad'); } });
+    pick.addEventListener('input', function () { set(pick.value); });
+    clr.addEventListener('click', function () { set(''); });
+    w.appendChild(sw); var tools = el('div', 'cf-tools'); tools.appendChild(hex); tools.appendChild(pick); tools.appendChild(clr); w.appendChild(tools);
+    show(normHex(val)); return w;
+  }
   function drawFmt() {
     var f = cur.style.fmt, box = $('.fmt'); box.innerHTML = '';
     FMT.forEach(function (k) {
       var key = k[0], v = f[key] || (f[key] = {}), d = FDEF[key] || {}, row = el('div', 'fmt-row');
       var nm = el('span', 'fmt-name', k[1]); nm.appendChild(el('small', null, k[2]));
-      var col = el('input'); col.type = 'color'; col.value = v.color || '#8a7d75'; col.title = '색'; col.classList.toggle('unset', !v.color);
-      var clr = el('button', '', '기본색');
       function tog(label, n) { var x = el('button', '', label); function sync() { x.classList.toggle('is-on', v[n] !== undefined ? !!v[n] : !!d[n]); } x.addEventListener('click', function () { v[n] = !(v[n] !== undefined ? v[n] : d[n]); sync(); touch(); preview(); }); sync(); return x; }
-      col.addEventListener('input', function () { v.color = col.value; col.classList.remove('unset'); touch(); preview(); });
-      clr.addEventListener('click', function () { delete v.color; col.classList.add('unset'); touch(); preview(); });
-      row.appendChild(nm); row.appendChild(col); row.appendChild(clr); row.appendChild(tog('굵게', 'bold')); row.appendChild(tog('기울임', 'italic'));
+      row.appendChild(nm); row.appendChild(tog('굵게', 'bold')); row.appendChild(tog('기울임', 'italic'));
       if (key === 'h' || key === 'dlg' || key === 'em') { var sz = el('input', 'field'); sz.type = 'number'; sz.min = 10; sz.max = 40; sz.placeholder = '크기'; sz.value = v.size || ''; sz.addEventListener('input', function () { v.size = sz.value ? +sz.value : undefined; touch(); preview(); }); row.appendChild(sz); }
+      row.appendChild(colorField(v.color, function (c) { if (c) v.color = c; else delete v.color; touch(); preview(); }));
       box.appendChild(row);
+    });
+  }
+  /* ───── 등장인물: 알아서 뽑지 않음. 직접 등록한 사람만 ───── */
+  function faceFrom(file, done) {   // 폰 사진 → 120px 정사각 작은 그림 (붙여넣기 코드가 너무 길어지지 않게)
+    var r = new FileReader(); r.onload = function () {
+      var im = new Image(); im.onload = function () {
+        var s = Math.min(im.naturalWidth, im.naturalHeight), c = document.createElement('canvas'); c.width = c.height = 120;
+        c.getContext('2d').drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, 120, 120);
+        done(c.toDataURL('image/jpeg', .85));
+      }; im.onerror = function () { toast('이 사진은 열 수 없어요'); }; im.src = r.result;
+    }; r.readAsDataURL(file);
+  }
+  function drawSpeakers() {
+    var box = $('.speakers'); box.innerHTML = '';
+    var add = el('div', 'spk-add'), inp = el('input', 'field'), go = el('button', 'btn', '추가');
+    inp.placeholder = '로그의 이름 그대로 (예: 서원)';
+    function addName(n) { n = String(n || '').trim(); if (!n) return; if (cur.speakers[n]) { toast('이미 있어요'); return; } cur.speakers[n] = { show: n, mark: n.charAt(0) }; touch(); drawSpeakers(); preview(); }
+    go.addEventListener('click', function () { addName(inp.value); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) addName(inp.value); });
+    add.appendChild(inp); add.appendChild(go); box.appendChild(add);
+    var seen = []; cur.blocks.forEach(function (b) { if (b.type === 'say' && b.speaker && !cur.speakers[b.speaker] && seen.indexOf(b.speaker) < 0) seen.push(b.speaker); });
+    if (seen.length) {
+      var cand = el('div', 'spk-cand'); cand.appendChild(el('span', 'hint', '로그의 \'이름 | 대사\'에 나온 이름 · 누르면 등록'));
+      seen.forEach(function (n) { var x = el('button', 'spk-chip', '+ ' + n); x.addEventListener('click', function () { addName(n); }); cand.appendChild(x); });
+      box.appendChild(cand);
+    }
+    var names = Object.keys(cur.speakers);
+    if (!names.length) box.appendChild(el('p', 'hint', '등록한 사람이 없어요. 등록하지 않아도 대사는 나오고, 등록하면 보이는 이름·표식·색·프사를 정할 수 있어요.'));
+    names.forEach(function (n) {
+      var s = cur.speakers[n], card = el('div', 'spk');
+      var face = el('button', 'spk-face'); face.title = '프사 고르기';
+      function drawFace() { face.innerHTML = ''; if (s.avatar) { var im = el('img'); im.src = s.avatar; im.referrerPolicy = 'no-referrer'; face.appendChild(im); } else face.textContent = s.mark || n.charAt(0); }
+      var file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
+      face.addEventListener('click', function () { file.click(); });
+      file.addEventListener('change', function () { var f = file.files[0]; if (f) faceFrom(f, function (u) { s.avatar = u; url.value = ''; drawFace(); touch(); preview(); }); file.value = ''; });
+      var nm = el('input', 'field'); nm.value = s.show || n; nm.title = '보이는 이름';
+      var mk = el('input', 'field spk-mark'); mk.value = s.mark || ''; mk.maxLength = 2; mk.placeholder = '표식'; mk.title = '둥근 창·프사 자리 글자';
+      var del = el('button', 'spk-del', '빼기');
+      del.addEventListener('click', function () { delete cur.speakers[n]; touch(); drawSpeakers(); preview(); });
+      nm.addEventListener('input', function () { s.show = nm.value; touch(); preview(); });
+      mk.addEventListener('input', function () { s.mark = mk.value; drawFace(); touch(); preview(); });
+      var top = el('div', 'spk-top'); top.appendChild(face); top.appendChild(nm); top.appendChild(mk); top.appendChild(del);
+      var key = el('p', 'spk-key', '로그 속 이름: ' + n);
+      var url = el('input', 'field'); url.placeholder = '프사 사진 주소 (https://…) · 왼쪽 동그라미를 누르면 폰 사진'; url.value = /^https?:/.test(s.avatar || '') ? s.avatar : '';
+      url.addEventListener('input', function () { var v = url.value.trim(); if (/^https?:\/\/\S+$/.test(v)) s.avatar = v; else if (!v && /^https?:/.test(s.avatar || '')) delete s.avatar; drawFace(); touch(); preview(); });
+      var clrFace = el('button', 'spk-del', '프사 지우기'); clrFace.addEventListener('click', function () { delete s.avatar; url.value = ''; drawFace(); touch(); preview(); });
+      var urlRow = el('div', 'spk-url'); urlRow.appendChild(url); urlRow.appendChild(clrFace);
+      card.appendChild(top); card.appendChild(key); card.appendChild(el('span', 'spk-sub', '이름 색'));
+      card.appendChild(colorField(s.color, function (c) { if (c) s.color = c; else delete s.color; touch(); preview(); }));
+      card.appendChild(urlRow); card.appendChild(file); drawFace(); box.appendChild(card);
     });
   }
   function drawDeco() {
     var st = cur.style;
     $$('[data-seg]').forEach(function (g) { var k = g.getAttribute('data-seg'); $$('button', g).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-v') === st[k]); }); });
     $$('[data-s]').forEach(function (f) { var k = f.getAttribute('data-s'); if (f.type === 'checkbox') f.checked = !!st[k]; else f.value = st[k]; });
-    $('.v-size').textContent = st.size + 'px'; $('.v-lh').textContent = st.lh; drawFmt();
-    var box = $('.speakers'); box.innerHTML = '';
-    var names = Object.keys(cur.speakers);
-    if (!names.length) box.appendChild(el('p', 'hint', '대사가 있는 로그를 나누면 여기에 등장인물이 생겨요.'));
-    names.forEach(function (n) {
-      var s = cur.speakers[n], row = el('div', 'spk');
-      var nm = el('input', 'field spk-name'); nm.value = s.show || n; nm.title = '보이는 이름';
-      var mk = el('input', 'field'); mk.value = s.mark || ''; mk.maxLength = 2; mk.placeholder = '표식'; mk.title = '둥근 창 안 글자'; mk.style.textAlign = 'center';
-      var hint = el('span', 'hint', '둥근 창 안 글자'); hint.style.margin = '0';
-      nm.addEventListener('input', function () { s.show = nm.value; touch(); preview(); });
-      mk.addEventListener('input', function () { s.mark = mk.value; touch(); preview(); });
-      row.appendChild(nm); row.appendChild(mk); row.appendChild(hint); box.appendChild(row);
-    });
+    $('.v-size').textContent = st.size + 'px'; $('.v-lh').textContent = st.lh; drawFmt(); drawSpeakers();
     preview();
   }
   function preview() {
