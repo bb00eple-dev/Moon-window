@@ -655,6 +655,10 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .cpop-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; color: var(--ink-2); }
 .cpop-grid button i { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule); }
 .cpop-grid button.is-on i { outline: 1.5px solid var(--ink); outline-offset: 2px; }
+.cpop-alpha { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+.cpop-alpha[hidden] { display: none; }
+.cpop-alpha input { flex: 1; }
+.out-size.warn { color: #b3502f; }
 .cpop-recent { display: flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 22px; font-size: 11px; color: var(--muted); }
 .cpop-recent button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rule); }
 .cpop-tools { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
@@ -850,6 +854,11 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .chr-ver { margin: 8px 0; padding: 10px; border: 1px solid var(--rule); border-radius: 10px; }
 .chr-vtop { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; }
 .tb .chip.ver { font-weight: 500; }
+.tb-vers[hidden] { display: none; }
+.tb-vers { padding-top: 2px; }
+.tb-vers .tb-lab { white-space: nowrap; }
+.tb .chip.has-ver::after { content: ' ▾'; font-weight: 400; opacity: .7; }
+.ed .mw-sw { text-decoration: underline dotted rgba(196,128,95,.55); text-underline-offset: 3px; }
 /* 상태창 이름표 */
 .hud-row { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; padding: 5px 0; }
 .hud-row .field { padding: 8px 10px; font-size: 13px; }
@@ -1077,6 +1086,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
             <span class="sep"></span>
             <div class="tb-chars" style="display:flex;align-items:center;gap:6px"></div>
           </div>
+          <div class="tb-row tb-vers" hidden></div>
         </div>
         <div class="ed mw-log" contenteditable="true" spellcheck="false" data-ph="원본에서 '나누기'를 누르거나 여기에 바로 쓰세요."></div>
         <p class="hint" style="margin-top:8px">글자를 <b>드래그해서 고른 뒤</b> B·I·U·S, 색, 형광, 크기를 누르면 고른 부분에만 들어가요. 인물 칩을 누르면 커서가 있는 줄(여러 줄을 고르면 모두)이 그 사람 대사가 돼요. 상태창·구분선·사진은 누르면 고칠 수 있어요. 대사 모양·글꼴 같은 꾸밈은 '꾸밈'을 눌러 바로 여기서 바꿔요.</p>
@@ -1096,6 +1106,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
           <button class="btn out-ex" data-act="toexcerpt">이 기록으로 발췌하기</button>
           <button class="btn" data-act="shelfsave">보관함에 저장</button>
         </div>
+        <p class="hint out-size"></p>
         <details class="fold lock-fold"><summary>비밀번호로 잠그기</summary><div class="fold-b">
           <p class="hint">한 번 걸면 이 기록에 비밀번호를 기억해 둬서, 다시 고쳐 내보내도 그대로 잠긴 채로 나가요. 켜면 글 내용이 암호로 바뀐 채로 블로그에 올라가요. 티스토리 비밀글·보호글이 뚫려도 비밀번호 없이는 읽을 수 없어요. 월창 스킨(또는 .html 파일)에서 비밀번호를 넣으면 열려요. 비밀번호를 잊으면 블로그 글은 못 열지만, 이 앱의 원본은 그대로 있어요.</p>
           <label class="chk"><input type="checkbox" class="lk-on"> 잠그기</label>
@@ -1173,6 +1184,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
   <div class="cpop-head"><span class="cpop-title">색</span><button type="button" class="bar-btn" data-cp="close">닫기</button></div>
   <div class="cpop-grid"></div>
   <div class="cpop-recent"></div>
+  <label class="cpop-alpha" hidden><span>진하기 <b class="cpop-av"></b></span><input type="range" min="15" max="80" step="5" class="cpop-a"></label>
   <div class="cpop-tools"><input class="field cpop-hex" placeholder="#헥스코드" maxlength="7" spellcheck="false" autocapitalize="off"><input type="color" class="cpop-pick" title="직접 고르기"><span class="sp"></span><button class="btn" data-cp="none">기본색</button><button class="btn main" data-cp="ok">적용</button></div>
 </div>
 <div class="toast"></div>
@@ -1749,7 +1761,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function uid() { return Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4); }
-  function toast(t) { var e = $('.toast'); e.textContent = t; e.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('is-on'); }, 2000); }
+  function toast(t, ms) { var e = $('.toast'); e.textContent = t; e.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('is-on'); }, ms || 2000); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1805,8 +1817,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     var pairs = [];
     chars().forEach(function (c) {
       if (!c.replace || !c.name) return;
-      (c.aliases || []).concat(c.past || []).forEach(function (a) { if (a && a !== c.name) pairs.push([a, c.name]); });
-      vers(c).forEach(function (v) { var nm = v.name || c.name; (v.aliases || []).concat(v.past || []).forEach(function (a) { if (a && a !== nm) pairs.push([a, nm]); }); });
+      (c.aliases || []).concat(c.past || []).forEach(function (a) { if (a && a !== c.name) pairs.push([a, c.name, c.id]); });
+      vers(c).forEach(function (v) { var nm = v.name || c.name; (v.aliases || []).concat(v.past || []).forEach(function (a) { if (a && a !== nm) pairs.push([a, nm, v.id]); }); });
     });
     return pairs.sort(function (a, b) { return b[0].length - a[0].length; });
   }
@@ -1823,15 +1835,63 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     }
     return out;
   }
+  function swapSegs(v, pairs) {
+    var keep = []; pairs.forEach(function (pr) { var i = 0; while ((i = v.indexOf(pr[1], i)) >= 0) { keep.push([i, i + pr[1].length]); i += pr[1].length; } });
+    var segs = [], buf = '', i = 0, k, hit;
+    while (i < v.length) {
+      hit = null; for (k = 0; k < keep.length; k++) if (i >= keep[k][0] && i < keep[k][1]) { hit = keep[k]; break; }
+      if (hit) { buf += v.slice(i, hit[1]); i = hit[1]; continue; }
+      for (k = 0; k < pairs.length; k++) if (v.substr(i, pairs[k][0].length) === pairs[k][0]) { hit = pairs[k]; break; }
+      if (hit) { if (buf) segs.push(buf); buf = ''; segs.push(hit); i += hit[0].length; continue; }
+      buf += v.charAt(i); i++;
+    }
+    if (buf) segs.push(buf); return segs;
+  }
   function swapIn(root, pairs) {
-    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest('.mw-hud:not(.mw-fold),code,pre,.mwl-chip,.mwl-name,.mwl-av,summary') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), list = [], changed = false;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest('.mw-sw,.mw-hud:not(.mw-fold),code,pre,.mwl-chip,.mwl-name,.mwl-av,summary') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), list = [], changed = false;
     while (w.nextNode()) list.push(w.currentNode);
-    list.forEach(function (t) { var nv = swapText(t.data, pairs); if (nv !== t.data) { t.data = nv; changed = true; } });
+    list.forEach(function (t) {
+      var segs = swapSegs(t.data, pairs); if (!segs.some(function (x) { return typeof x !== 'string'; })) return;
+      var f = document.createDocumentFragment();
+      segs.forEach(function (x) { if (typeof x === 'string') f.appendChild(document.createTextNode(x)); else { var sp = document.createElement('span'); sp.className = 'mw-sw'; sp.setAttribute('data-o', x[0]); sp.setAttribute('data-c', x[2]); sp.textContent = x[1]; f.appendChild(sp); } });
+      t.parentNode.replaceChild(f, t); changed = true;
+    });
     return changed;
   }
-  function applySwaps(p) {   // 기록의 본문 글자에 실제로 적용 (편집 화면에서도 바뀐 이름이 보이게)
-    var pairs = swapPairs(); if (!pairs.length || !p) return false; var any = false;
-    p.blocks.forEach(function (b) { if (!b.html) return; var t = document.createElement('div'); t.innerHTML = b.html; if (swapIn(t, pairs)) { b.html = t.innerHTML; any = true; } });
+  /* 기록의 본문 글자를 지금 '이름 바꾸기' 설정에 맞춤: 켜면 바뀐 이름, 끄면 로그 속 원래 이름으로 돌아감 */
+  function applySwaps(p) {
+    if (!p) return false; var pairs = swapPairs(), any = false;
+    p.blocks.forEach(function (b) {
+      if (!b.html || (b.html.indexOf('mw-sw') < 0 && !pairs.length)) return;
+      var t = document.createElement('div'), ch = false; t.innerHTML = b.html;
+      $$('.mw-sw', t).forEach(function (sp) {
+        var h = findEntry('#' + sp.getAttribute('data-c')), on = h && h.c.replace && h.c.name, nm = h ? (h.v ? (h.v.name || h.c.name) : h.c.name) : '';
+        var known = h ? [nm].concat((h.v || h.c).past || []) : [];
+        if (on && known.indexOf(sp.textContent) >= 0) { if (sp.textContent !== nm) { sp.textContent = nm; ch = true; } return; }
+        sp.replaceWith(document.createTextNode(on ? sp.textContent : (sp.getAttribute('data-o') || sp.textContent))); ch = true;
+      });
+      if (ch) t.normalize();
+      if (pairs.length && swapIn(t, pairs)) ch = true;
+      if (ch) { b.html = t.innerHTML; any = true; }
+    });
+    if (any) touch(); return any;
+  }
+  /* 예전 방식(표시 없이 바로 바꿔 둔 것)도 되돌리기: 원본에 없는 보이는 이름 → 원본에 있는 로그 속 이름 하나 */
+  function unswapOld(p, c) {
+    if (!p || !p.raw) return false; var any = false, jobs = [];
+    [c].concat(vers(c)).forEach(function (e) {
+      var nm = e === c ? c.name : (e.name || c.name); if (!nm || p.raw.indexOf(nm) >= 0) return;
+      var al = (e.aliases || []).concat(e.past || []).filter(function (a) { return a && a !== nm && p.raw.indexOf(a) >= 0; });
+      if (al.length === 1) jobs.push([nm, al[0]]);
+    });
+    if (!jobs.length) return false;
+    p.blocks.forEach(function (b) {
+      if (!b.html) return; var t = document.createElement('div'), ch = false; t.innerHTML = b.html;
+      var w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentElement.closest('.mw-sw,.mw-hud:not(.mw-fold),code,pre') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), L = [];
+      while (w.nextNode()) L.push(w.currentNode);
+      L.forEach(function (tn) { var d = tn.data; jobs.forEach(function (j) { d = d.split(j[0]).join(j[1]); }); if (d !== tn.data) { tn.data = d; ch = true; } });
+      if (ch) { b.html = t.innerHTML; any = true; }
+    });
     if (any) touch(); return any;
   }
   /* 상태창 이름표 (모든 기록 공통) */
@@ -2216,8 +2276,9 @@ function recordTemplateMarkup(type){
         var text = '<p class="mwl-text"' + (b.q ? ' data-dlg="1"' : '') + '>' + html + '</p>';
         if (st.layout === 'novel') out.push('<p class="mwl-novel"' + (b.q ? ' data-dlg="1"' : '') + '>' + (st.showName && name ? '<b' + nameStyle + '>' + name + '</b>' : '') + (b.q ? '“' + html + '”' : html) + '</p>');
         else if (st.layout === 'face') {
-          var av = c && c.avatar && /^(https?:|data:image\/)/.test(c.avatar) ? '<img src="' + esc(c.avatar) + '" alt="" referrerpolicy="no-referrer">' : esc(mark);
-          out.push('<div class="mwl-pf"><span class="mwl-av">' + av + '</span><div>' + (name ? '<p class="mwl-name"' + nameStyle + '>' + name + '</p>' : '') + text + '</div></div>');
+          var avs = '', av = c && c.avatar && /^(https?:|data:image\/)/.test(c.avatar) ? '<img src="' + esc(c.avatar) + '" alt="" referrerpolicy="no-referrer">' : esc(mark);
+          if (AVS && c && c.avatar && /^data:image\//.test(c.avatar)) { var vk = Object.keys(AVS).filter(function (k) { return AVS[k] === c.avatar; })[0] || '--mwa-' + String(c.id).replace(/[^\w-]/g, ''); AVS[vk] = c.avatar; av = ''; avs = ' style="background:center/cover no-repeat var(' + vk + ')"'; }
+          out.push('<div class="mwl-pf"><span class="mwl-av"' + avs + '>' + av + '</span><div>' + (name ? '<p class="mwl-name"' + nameStyle + '>' + name + '</p>' : '') + text + '</div></div>');
         }
         else out.push('<div class="mwl-chipsay">' + (name ? '<span class="mwl-chip"' + (col ? ' style="color:' + col + ';border-color:' + col + '"' : '') + '>' + name + '</span>' : '') + text + '</div>');
         return;
@@ -2236,7 +2297,7 @@ function recordTemplateMarkup(type){
     list.forEach(function (b) { var n0 = out.length; one(b); if (+b.lh && out.length > n0 && !/^<(section|details)/.test(out[n0])) out[n0] = out[n0].replace(/^<(\w+)/, '<$1 style="line-height:' + (+b.lh) + '"'); });
     while (fdep-- > 0) out.push('</div></details>');
     var S = fmtStyle(st), res = LM.sanitize(LM.applyStyle(applyCrops(out.join('\n'), p.crops), S)).replace(/ contenteditable="[^"]*"/g, '');
-    res = swapNames(res);
+    res = swapNames(res).replace(/<span class="mw-sw"[^>]*>([^<]*)<\/span>/g, '$1');
     if (!S.dlg || res.indexOf('data-dlg') < 0) return res.replace(/ data-dlg="1"/g, '');
     var box = document.createElement('div'); box.innerHTML = res;
     $$('[data-dlg]', box).forEach(function (e) { var v = S.dlg; if (v.color) e.style.color = v.color; if (+v.size > 0) e.style.fontSize = (+v.size) + 'px'; if (v.italic !== undefined) e.style.fontStyle = v.italic ? 'italic' : 'normal'; if (v.bold !== undefined) e.style.fontWeight = v.bold ? '700' : '400'; e.removeAttribute('data-dlg'); });
@@ -2247,9 +2308,11 @@ function recordTemplateMarkup(type){
     var box = document.createElement('div'); box.innerHTML = html; swapIn(box, pairs); return box.innerHTML;
   }
   function render(p, full) { var was = RP; RP = p; try { return render0(p, full); } finally { RP = was; } }
+  var AVS = null;
   function render0(p, full) {
-    var st = p.style, fi = fontInfo(st), out = [];
-    var inner = (fi.fam ? 'font-family:' + fi.fam + ',sans-serif;' : '') + 'font-size:' + st.size + 'px;line-height:' + st.lh + ';' + (+st.ls ? 'letter-spacing:' + (+st.ls) + 'em;' : '');
+    var st = p.style, fi = fontInfo(st), out = []; AVS = {};
+    try { var bodyHTML = blocksHTML(p, p.blocks); } finally { var avMap = AVS; AVS = null; }
+    var inner = Object.keys(avMap).map(function (k) { return k + ':url(' + avMap[k] + ');'; }).join('') + (fi.fam ? 'font-family:' + fi.fam + ',sans-serif;' : '') + 'font-size:' + st.size + 'px;line-height:' + st.lh + ';' + (+st.ls ? 'letter-spacing:' + (+st.ls) + 'em;' : '');
     out.push('<div class="mw-log" style="' + inner + '">');
     var sub = [p.date, p.kind === 'excerpt' && p.credit ? p.credit : ''].filter(Boolean).join(' · ');
     if (st.showHead && (p.title || p.subtitle || sub)) {
@@ -2264,7 +2327,7 @@ function recordTemplateMarkup(type){
       var tl = [], n = 0; heads.forEach(function (b) { n++; if (!b.notoc) { var t = document.createElement('div'); t.innerHTML = b.html || ''; tl.push('<li><a href="#mwl-h-' + n + '">' + esc(t.textContent.trim()) + '</a></li>'); } });
       if (tl.length) out.push('<nav class="mwl-toc"><span class="mwl-cloud"></span><p class="mwl-toc-t">目次 · 목차</p><ol>' + tl.join('') + '</ol><span class="mwl-cloud r"></span></nav>');
     }
-    out.push(blocksHTML(p, p.blocks));
+    out.push(bodyHTML);
     out.push('</div>');
     var css = hudFontCss() + (fi.css || '') + (st.withCss || full ? '\n' + CSS_MWL + '\n' + CSS_HUD : '');
     var body = (css.trim() ? '<style>' + css + '</style>\n' : '') + out.join('\n');
@@ -2281,8 +2344,12 @@ function recordTemplateMarkup(type){
     var g = $('.cpop-grid');
     PAL.forEach(function (c) { var b = el('button'); b.type = 'button'; b.setAttribute('data-c', c[1]); var i = el('i'); i.style.background = c[1]; b.appendChild(i); b.appendChild(document.createTextNode(c[0])); g.appendChild(b); });
   })();
+  function hlA() { var a = +meta.hlA; return a >= 15 && a <= 80 ? a : 40; }
+  function hlColor(hex) { var h = normHex(hex); if (!h) return hex; var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + (hlA() / 100) + ')'; }
   function openColor(title, val, cb) {
     CP.cb = cb; CP.val = normHex(val);
+    var al = $('.cpop-alpha'), isHl = title === '형광펜'; al.hidden = !isHl;
+    if (isHl) { $('.cpop-a').value = hlA(); $('.cpop-av').textContent = hlA() + '%'; }
     $('.cpop-title').textContent = title; $('.cpop-hex').value = CP.val; $('.cpop-hex').classList.remove('bad'); $('.cpop-pick').value = CP.val || '#8a7d75';
     $$('.cpop-grid button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-c') === CP.val); });
     var r = $('.cpop-recent'); r.innerHTML = ''; var rec = meta.recent || [];
@@ -2304,6 +2371,7 @@ function recordTemplateMarkup(type){
     else if (k === 'none') pickColor('');
     else if (k === 'ok') { var v = normHex($('.cpop-hex').value); if (v) pickColor(v); else $('.cpop-hex').classList.add('bad'); }
   });
+  $('.cpop-a').addEventListener('input', function () { meta.hlA = +this.value; $('.cpop-av').textContent = this.value + '%'; saveMeta(); if (meta.lastHl) $('.tb-hlbar').style.background = hlColor(meta.lastHl); });
   $('.cpop-hex').addEventListener('input', function () { var v = normHex(this.value); this.classList.toggle('bad', !!this.value && !v); if (v) $('.cpop-pick').value = v; });
   $('.cpop-hex').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { var v = normHex(this.value); if (v) pickColor(v); } });
   $('.cpop-pick').addEventListener('change', function () { pickColor(normHex(this.value)); });
@@ -2456,10 +2524,58 @@ function recordTemplateMarkup(type){
     });
     flush(); e.innerHTML = seg.filter(function (x) { return x.replace(/<br>/g, '').trim(); }).join('<br>') || '<br>';
   }
+  /* 대사로 지정: 고른 줄만, 줄마다 따로. '이름 | "대사"'면 이름과 따옴표를 떼고 대사만 남김 */
+  function edgeText(root, fromStart) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), a = []; while (w.nextNode()) a.push(w.currentNode); return fromStart ? a : a.reverse(); }
+  function cutText(root, n, fromStart) { edgeText(root, fromStart).forEach(function (t) { if (n <= 0) return; var d = t.data; if (d.length <= n) { n -= d.length; t.data = ''; } else { t.data = fromStart ? d.slice(n) : d.slice(0, d.length - n); n = 0; } }); }
+  function trimText(root, fromStart) { var stop = false; edgeText(root, fromStart).forEach(function (t) { if (stop) return; var d = fromStart ? t.data.replace(/^\s+/, '') : t.data.replace(/\s+$/, ''); t.data = d; if (d) stop = true; }); }
+  function stripSay(h) {
+    var t = document.createElement('div'); t.innerHTML = h;
+    var m = t.textContent.match(/^\s*[^|｜\n"“「『]{1,40}?\s*[|｜]\s*/); if (m) cutText(t, m[0].length, true);
+    trimText(t, true); trimText(t, false); var q = false;
+    if (stripQ(t.textContent) !== null) { cutText(t, 1, true); cutText(t, 1, false); trimText(t, true); trimText(t, false); q = true; }
+    return { html: t.innerHTML.replace(/^(<br>)+|(<br>)+$/g, ''), q: q, named: !!m };
+  }
+  function sayLines(list, who) {
+    var r = savedRange ? savedRange.cloneRange() : null, first = list[0], last = list[list.length - 1];
+    if (r) {
+      var re = r.cloneRange(); re.collapse(false); if (last.contains(re.startContainer) || last === re.startContainer) { var me = document.createElement('i'); me.setAttribute('data-sm', 'e'); re.insertNode(me); }
+      var rs = r.cloneRange(); rs.collapse(true); if (first.contains(rs.startContainer) || first === rs.startContainer) { var ms = document.createElement('i'); ms.setAttribute('data-sm', 's'); rs.insertNode(ms); }
+    }
+    var SM = /<i data-sm="([se])"><\/i>/g, lastMade = null, n = 0;
+    list.forEach(function (e, bi) {
+      var k0 = e.getAttribute('data-k'), who0 = e.getAttribute('data-who'), q0 = e.getAttribute('data-q'), lh = e.getAttribute('data-lh');
+      var t = document.createElement('div'); t.innerHTML = e.innerHTML; flatten(t);
+      var inSel = bi > 0 || !e.querySelector('[data-sm="s"]'), parts = [];
+      t.innerHTML.split(/<br\s*\/?>/i).forEach(function (h) {
+        var hasS = h.indexOf('data-sm="s"') >= 0, hasE = h.indexOf('data-sm="e"') >= 0, plain = function (x) { return x.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(); };
+        var sel = inSel || hasS;
+        if (hasE && !hasS && !plain(h.split('<i data-sm="e"></i>')[0])) sel = false;
+        if (hasS && !hasE && !plain(h.split('<i data-sm="s"></i>')[1] || '')) sel = false;
+        if (hasS) inSel = true; if (hasE) inSel = false;
+        parts.push({ h: h.replace(SM, ''), sel: sel });
+      });
+      if (!parts.some(function (x) { return x.sel; }) && list.length === 1) parts.forEach(function (x) { x.sel = true; });
+      var out = [], run = [];
+      function flushRun() { var hh = run.join('<br>'); run = []; if (hh.replace(/<br>/g, '').replace(/<[^>]+>/g, '').trim() || /<img/i.test(hh)) out.push(ebEl({ k: k0, who: who0, q: q0, lh: lh, html: INLINE[k0] ? hh : '<p>' + hh + '</p>' })); }
+      parts.forEach(function (x) {
+        if (!x.sel) { run.push(x.h); return; }
+        flushRun(); var sy = stripSay(x.h); if (!sy.html.replace(/<[^>]+>/g, '').trim() && !/<img/i.test(sy.html)) return;
+        var nb = ebEl({ k: 'say', who: who, q: sy.q, lh: lh, html: sy.html }); out.push(nb); lastMade = nb; n++;
+      });
+      flushRun();
+      if (out.length) { out.forEach(function (x) { e.before(x); }); e.remove(); }
+      else $$('[data-sm]', e).forEach(function (x) { x.remove(); });
+    });
+    $$('[data-sm]', ED).forEach(function (x) { x.remove(); });
+    flushEditor();
+    if (lastMade) { var rr = document.createRange(); rr.selectNodeContents(lastMade); rr.collapse(false); savedRange = rr; restore(); }
+    syncTb(); if (n > 1) toast(n + '줄을 대사로 바꿨어요');
+  }
   function setKind(k, who) {
     var list = curBlocks().filter(function (e) { return !e.classList.contains('fixed') && e.getAttribute('data-k') !== 'rec'; });
     if (!list.length) { toast('바꿀 줄을 먼저 눌러 주세요'); return; }
     if (k === 'say' && !who) { askName(function (n) { setKind('say', n); }); return; }
+    if (k === 'say') { sayLines(list, who); return; }
     list.forEach(function (e) {
       e.setAttribute('data-k', k);
       if (k === 'say') e.setAttribute('data-who', who); else { e.removeAttribute('data-who'); e.removeAttribute('data-q'); }
@@ -2495,11 +2611,17 @@ function recordTemplateMarkup(type){
     if (chars().length) {
       body.appendChild(el('p', 'hint', '누구의 대사로 할까요?'));
       var row = el('div', 'spk-cand'); row.style.paddingTop = '0';
+      var vrow = el('div', 'spk-cand'); vrow.hidden = true;
       chars().forEach(function (c) {
-        var x = el('button', 'spk-chip', c.name || '이름 없음'); x.addEventListener('click', function () { closePop(); done(keyOfChar(c)); }); row.appendChild(x);
-        vers(c).forEach(function (v) { var y = el('button', 'spk-chip', (v.name || c.name) + ' · ' + (v.label || '버전')); y.addEventListener('click', function () { closePop(); done(keyOfChar(v)); }); row.appendChild(y); });
+        var x = el('button', 'spk-chip', c.name || '이름 없음' + (vers(c).length ? '' : '')); row.appendChild(x);
+        x.addEventListener('click', function () {
+          if (!vers(c).length) { closePop(); done(keyOfChar(c)); return; }
+          vrow.innerHTML = ''; vrow.appendChild(el('span', 'hint', (c.name || '') + ' · 어떤 모습으로?'));
+          [null].concat(vers(c)).forEach(function (v) { var y = el('button', 'spk-chip', v ? (v.label || v.name || '버전') : '기본'); y.addEventListener('click', function () { closePop(); done(keyOfChar(v || c)); }); vrow.appendChild(y); });
+          vrow.hidden = false;
+        });
       });
-      body.appendChild(row);
+      body.appendChild(row); body.appendChild(vrow);
     }
     var inp = el('input', 'field'); inp.placeholder = '새 사람 이름 (등장인물에 저장돼요)'; inp.style.marginTop = '10px';
     var bt = el('div', 'btns'), ok = el('button', 'btn main', '이 이름으로'); bt.appendChild(ok);
@@ -2621,7 +2743,9 @@ function recordTemplateMarkup(type){
   $('.tb').addEventListener('pointerdown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
   $('.tb').addEventListener('click', function (e) {
     var ch = e.target.closest('[data-ch]');
-    if (ch) { var id = ch.getAttribute('data-ch'); if (id === '+') { askName(function (n) { setKind('say', n); drawChips(); }); return; } if (id === 'edit') { openDeco('chars'); return; } var c = entryById(id); if (c) setKind('say', keyOfChar(c)); syncChips(); return; }
+    if (ch) { var id = ch.getAttribute('data-ch'); if (id === '+') { askName(function (n) { setKind('say', n); drawChips(); }); return; } if (id === 'edit') { openDeco('chars'); return; } var c = entryById(id); if (!c) return;
+      if (!ch.hasAttribute('data-pick') && c.versions && vers(c).length) { showVers(c); return; }
+      setKind('say', keyOfChar(c)); $('.tb-vers').hidden = true; syncChips(); return; }
     var b = e.target.closest('[data-tb]'); if (!b) return; var k = b.getAttribute('data-tb');
     if (k === 'pic') { insertPhoto(); return; }
     if (k === 'toc') { openToc(); return; }
@@ -2638,7 +2762,7 @@ function recordTemplateMarkup(type){
       openColor(k === 'fg' ? '글자 색' : '형광펜', k === 'fg' ? (meta.lastFg || '') : (meta.lastHl || ''), function (v) {
         if (!v) { clearProp(k === 'fg' ? 'color' : 'background-color'); return; }
         if (k === 'fg') { meta.lastFg = v; $('.tb-fgbar').style.background = v; exec('foreColor', v, true); }
-        else { meta.lastHl = v; $('.tb-hlbar').style.background = v; exec('hiliteColor', v, true); }
+        else { meta.lastHl = v; var hv = hlColor(v); $('.tb-hlbar').style.background = hv; exec('hiliteColor', hv, true); }
         saveMeta();
       });
     }
@@ -2940,7 +3064,7 @@ function recordTemplateMarkup(type){
       var bt = el('div', 'btns');
       function mk(t, fn, main) { var x = el('button', 'btn' + (main ? ' main' : ''), t); x.addEventListener('click', fn); bt.appendChild(x); }
       mk('보기', function () { var body = $('.pop-body'); body.innerHTML = ''; var pv = el('div', 'preview'); pv.innerHTML = LM.sanitize(it.code.replace(/^<style>[\s\S]*?<\/style>\n?/, '')); body.appendChild(pv); openPop(it.title); bindLocks(pv); });
-      mk('코드 복사', function () { (navigator.clipboard ? navigator.clipboard.writeText(it.code) : Promise.reject()).then(function () { toast('복사했어요'); }, function () { toast('복사하지 못했어요'); }); }, true);
+      mk('코드 복사', function () { copyText(it.code); }, true);
       mk('.html 저장', function () { download(fname({ title: it.title }, '.html'), fullDoc(it.title, it.code, it.night), 'text/html'); });
       if (src) mk('원본 열기', function () { location.hash = '#p/' + src.id; });
       mk('지우기', function () { if (!confirm('\'' + it.title + '\'을 보관함에서 지울까요?')) return; shelf = shelf.filter(function (x) { return x !== it; }); saveShelf(); drawShelf(); });
@@ -2988,6 +3112,24 @@ function recordTemplateMarkup(type){
     });
   }
   function bundle() { return { format: FORMAT, version: 3, exportedAt: new Date().toISOString(), projects: store, meta: { mode: d.classList.contains('mode-night') ? 'night' : 'day', recent: meta.recent || [], chars: chars(), hud: hudCfg(), presets: presets(), defPreset: meta.defPreset || '' }, shelf: shelf }; }
+  /* 복사: 되는 방법을 차례로 · 폰 클립보드는 1MB 안팎이 한계라 크기도 알려 줌 */
+  function copyLegacy(text) {
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('aria-hidden', 'true');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); var ok = false;
+    try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove(); return ok;
+  }
+  function copyText(text) {
+    if (!text) return; var big = text.length > 800000, sz = sizeText(text.length);
+    function done(ok) {
+      if (!ok) { toast('복사하지 못했어요. 코드 칸을 길게 눌러 전체 선택 후 복사해 주세요'); var ta = $('[data-out]'); if (ta && cur) { ta.focus(); ta.select(); } return; }
+      toast(big ? '복사했어요 · 코드가 ' + sz + '라 폰에서는 붙여넣을 때 비어 있을 수 있어요. 사진·프사를 사진 주소로 넣으면 가벼워져요' : '복사했어요 · ' + sz, big ? 6000 : 0);
+    }
+    var ok = copyLegacy(text);
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(ok); });
+    else done(ok);
+  }
   function sizeText(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
   function ago(t) { if (!t) return '아직 없어요'; var m = (Date.now() - t) / 60000; if (m < 1) return '방금'; if (m < 60) return Math.floor(m) + '분 전'; if (m < 1440) return Math.floor(m / 60) + '시간 전'; return Math.floor(m / 1440) + '일 전'; }
   function drawBackup() {
@@ -3123,7 +3265,7 @@ function recordTemplateMarkup(type){
       var clr = el('button', 'chr-del', '프사 지우기'); clr.addEventListener('click', function () { delete c.avatar; url.value = ''; face.draw(); changed(); });
       var urow = row('프사 주소', url); urow.appendChild(clr); body.appendChild(urow);
       var rep = el('label', 'chk'), rc = el('input'); rc.type = 'checkbox'; rc.checked = !!c.replace; rep.appendChild(rc); rep.appendChild(document.createTextNode(' 본문에 나오는 로그 속 이름도 보이는 이름으로 바꾸기 (버전 포함)'));
-      rc.addEventListener('change', function () { c.replace = rc.checked; changed(); }); body.appendChild(rep);
+      rc.addEventListener('change', function () { c.replace = rc.checked; if (!rc.checked && cur) { flushEditor(); unswapOld(cur, c); if (tab === 'edit') loadEditor(); } changed(); toast(rc.checked ? '본문 속 이름을 바꿨어요' : '본문 속 이름을 원래대로 돌렸어요'); }); body.appendChild(rep);
       /* 버전 */
       var vb = el('div', 'chr-vers'); vb.appendChild(el('span', 'chr-vh', '버전 · 같은 인물의 다른 모습 (어린 시절, 변장, 다른 세계 등)'));
       vers(c).forEach(function (v, i) {
@@ -3168,18 +3310,37 @@ function recordTemplateMarkup(type){
     edFmt.textContent = '.ed em,.ed .eb[data-k=act]{' + fmtDecl('em', true) + '}.ed .eb[data-k=say]{' + fmtDecl('dlg') + '}.ed strong{' + fmtDecl('strong', true) + '}.ed blockquote{' + fmtDecl('bq') + '}.ed .eb[data-k=head]{' + fmtDecl('h', true) + '}.ed code{' + fmtDecl('code') + '}' +
       (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '');
   }
-  function look(chg) { if (!cur) return; if (chg && tab === 'edit' && swapPairs().length) { flushEditor(); if (applySwaps(cur)) loadEditor(); } if (tab === 'edit') { applyEdStyle(); $$('.eb', ED).forEach(label); drawChips(); } preview(); }
+  function look(chg) { if (!cur) return; if (chg && tab === 'edit') { flushEditor(); if (applySwaps(cur)) loadEditor(); } if (tab === 'edit') { applyEdStyle(); $$('.eb', ED).forEach(label); drawChips(); } preview(); }
   function drawChips() {
     var r = $('.tb-chars'); if (!r || !cur) return; r.innerHTML = ''; r.appendChild(el('span', 'tb-lab', '대사'));
     chars().forEach(function (c) {
       var b = el('button', 'chip', c.name || '이름 없음'); b.type = 'button'; b.setAttribute('data-ch', c.id); var col = normHex(c.color); if (col) b.style.setProperty('--c', col); r.appendChild(b);
-      vers(c).forEach(function (v) { var x = el('button', 'chip ver', (v.name && v.name !== c.name ? v.name : c.name) + ' · ' + (v.label || '버전')); x.type = 'button'; x.setAttribute('data-ch', v.id); var vc = normHex(v.color || c.color); if (vc) x.style.setProperty('--c', vc); r.appendChild(x); });
+      if (vers(c).length) { b.classList.add('has-ver'); b.setAttribute('data-nm', c.name || '이름 없음'); }
     });
     var p = el('button', 'chip plus', '＋ 인물'); p.type = 'button'; p.setAttribute('data-ch', '+'); r.appendChild(p);
     if (chars().length) { var ed = el('button', 'chip edit', '✎ 인물 고치기'); ed.type = 'button'; ed.setAttribute('data-ch', 'edit'); r.appendChild(ed); }
     syncChips();
   }
-  function syncChips() { var e = curBlocks()[0], c = e && e.getAttribute('data-k') === 'say' ? findChar(e.getAttribute('data-who')) : null; $$('.tb-chars .chip').forEach(function (b) { b.classList.toggle('is-on', !!c && b.getAttribute('data-ch') === c.id); }); }
+  function verName(c, v) { return v ? ((v.name && v.name !== c.name ? v.name : c.name) + ' · ' + (v.label || '버전')) : (c.name || '이름 없음') + ' · 기본'; }
+  function syncChips() {
+    var e = curBlocks()[0], c = e && e.getAttribute('data-k') === 'say' ? findChar(e.getAttribute('data-who')) : null;
+    $$('.tb-chars .chip').forEach(function (b) {
+      var id = b.getAttribute('data-ch'), on = !!c && (id === c.id || (c.c && c.c.id === id));
+      b.classList.toggle('is-on', on);
+      if (b.classList.contains('has-ver')) b.textContent = on && c.v ? verName(c.c, c.v) : b.getAttribute('data-nm');
+    });
+    var vr = $('.tb-vers'); if (vr && !vr.hidden) $$('button[data-ch]', vr).forEach(function (x) { x.classList.toggle('is-on', !!c && x.getAttribute('data-ch') === c.id); });
+  }
+  /* 인물 칩을 누르면: 버전이 있으면 어떤 모습으로 할지 바로 아래에 띄움 (줄마다 따로 정할 수 있음) */
+  function showVers(c) {
+    var r = $('.tb-vers'); if (!r.hidden && r.getAttribute('data-for') === c.id) { r.hidden = true; return; }
+    r.innerHTML = ''; r.setAttribute('data-for', c.id); r.appendChild(el('span', 'tb-lab', (c.name || '') + ' ·'));
+    [null].concat(vers(c)).forEach(function (v) {
+      var x = el('button', 'chip ver', v ? (v.label || v.name || '버전') : '기본'); x.type = 'button'; x.setAttribute('data-ch', v ? v.id : c.id); x.setAttribute('data-pick', '1');
+      var col = normHex((v && v.color) || c.color); if (col) x.style.setProperty('--c', col); r.appendChild(x);
+    });
+    r.hidden = false; syncChips();
+  }
 
   /* ───── 꾸밈 판 ───── */
   function openDeco(dt) { flushEditor(); drawDeco(); if (dt) { $$('[data-dt]').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-dt') === dt); }); $$('.dpane').forEach(function (x) { x.classList.toggle('is-on', x.getAttribute('data-dp') === dt); }); } $('.dsheet').classList.add('is-on'); $('.dsheet').setAttribute('aria-hidden', 'false'); d.classList.add('dsheet-open'); }
@@ -3238,7 +3399,10 @@ function recordTemplateMarkup(type){
     if (!cur || tab !== 'view') return; var html = render(cur, false); injectFont(fontInfo(cur.style).css);
     $$('[data-pane="view"] .preview').forEach(function (p) { p.innerHTML = html.replace(/^<style>[\s\S]*?<\/style>\n?/, ''); });
   }
-  function drawOut() { $('[data-out]').value = LK.on ? (LK.code || '(잠그는 중이거나 비밀번호를 확인해 주세요)') : render(cur, false); preview(); }
+  function drawOut() {
+    var v = LK.on ? (LK.code || '(잠그는 중이거나 비밀번호를 확인해 주세요)') : render(cur, false); $('[data-out]').value = v; preview();
+    var n = v.length, z = $('.out-size'); if (z) { z.textContent = '코드 크기 ' + sizeText(n) + (n > 800000 ? ' · 폰 클립보드는 1MB 안팎에서 잘려요. 폰에서 붙여 넣을 거면 기록 속 사진·프사를 사진 주소(https)로 바꾸거나 .html 파일로 저장해 주세요.' : ''); z.classList.toggle('warn', n > 800000); }
+  }
 
   /* ───── 찾아 바꾸기 · 정리 (편집 중인 글에) ───── */
   function findTool() {
@@ -3415,7 +3579,7 @@ function recordTemplateMarkup(type){
     else if (k === 'dropempty') { var m = 0; $$('.eb', ED).forEach(function (x) { if (!x.classList.contains('fixed') && !x.textContent.trim() && !x.querySelector('img')) { x.remove(); m++; } }); flushEditor(); toast(m + '줄 정리했어요'); }
     else if (k === 'copy') {
       var code = outCode(); if (!code) return;
-      (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { toast('복사했어요'); }, function () { var ta = $('[data-out]'); ta.select(); document.execCommand('copy'); toast('복사했어요'); });
+      copyText(code);
     }
     else if (k === 'savehtml') { if (LK.on) { var lc = outCode(); if (lc) download(fname(cur, '.html'), fullDoc(cur.title, lc, cur.style.bg === 'night'), 'text/html'); } else download(fname(cur, '.html'), render(cur, true), 'text/html'); }
     else if (k === 'shelfsave') shelfSave();
