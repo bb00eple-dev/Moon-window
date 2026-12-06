@@ -1819,8 +1819,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
   function findEntry(w) {
     if (!w) return null; var cs = chars(), i, j, c, v;
     if (w.charAt(0) === '#') { var id = w.slice(1); for (i = 0; i < cs.length; i++) { if (cs[i].id === id) return { c: cs[i] }; for (j = 0; j < vers(cs[i]).length; j++) if (cs[i].versions[j].id === id) return { c: cs[i], v: cs[i].versions[j] }; } return null; }
-    for (i = 0; i < cs.length; i++) for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (hasIn(v.aliases, w)) return { c: cs[i], v: v }; }
     for (i = 0; i < cs.length; i++) { c = cs[i]; if (c.name === w || hasIn(c.aliases, w) || hasIn(c.past, w)) return { c: c }; }
+    for (i = 0; i < cs.length; i++) for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (hasIn(v.aliases, w)) return { c: cs[i], v: v }; }
     for (i = 0; i < cs.length; i++) for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (v.name && (v.name === w || hasIn(v.past, w))) return { c: cs[i], v: v }; }
     return null;
   }
@@ -1832,7 +1832,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     return { id: v.id, name: nm, color: v.color || c.color, avatar: v.avatar || c.avatar, mark: v.mark || c.mark || nm.charAt(0), c: c, v: v };
   }
   function addChar(name, extra) { var c = { id: uid(), name: name, aliases: [name], mark: name.charAt(0), versions: [] }; if (extra) Object.keys(extra).forEach(function (k) { if (extra[k]) c[k] = extra[k]; }); chars().push(c); saveMeta(); return c; }
-  function keyOfChar(e) { return (e.aliases && e.aliases[0]) || (e.versions ? e.name : '#' + e.id); }
+  function keyOfChar(e) { return '#' + e.id; }
   function entryById(id) { var h = findEntry('#' + id); return h ? (h.v || h.c) : null; }
   /* 이름 치환: 로그 속 이름(과 예전 이름) → 보이는 이름. 이미 바뀐 이름은 다시 바꾸지 않음 */
   function swapPairs() {
@@ -1840,7 +1840,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     chars().forEach(function (c) {
       if (!c.replace || !c.name) return;
       (c.aliases || []).concat(c.past || []).forEach(function (a) { if (a && a !== c.name) pairs.push([a, c.name, c.id]); });
-      vers(c).forEach(function (v) { var nm = v.name || c.name; (v.aliases || []).concat(v.past || []).forEach(function (a) { if (a && a !== nm) pairs.push([a, nm, v.id]); }); });
+      var baseN = [c.name].concat(c.aliases || [], c.past || []);
+      vers(c).forEach(function (v) { var nm = v.name || c.name; (v.aliases || []).concat(v.past || []).forEach(function (a) { if (a && a !== nm && baseN.indexOf(a) < 0) pairs.push([a, nm, v.id]); }); });
     });
     return pairs.sort(function (a, b) { return b[0].length - a[0].length; });
   }
@@ -2293,7 +2294,7 @@ function recordTemplateMarkup(type){
       if (!hasBody(b)) return;
       var html = b.html || '';
       if (b.k === 'say') {
-        var c = findChar(b.who), nm = c ? c.name : (b.who || ''), name = esc(nm), mark = c ? (c.mark || nm.charAt(0)) : nm.charAt(0);
+        var c = findChar(b.who), nm = c ? c.name : (/^#/.test(b.who || '') ? '' : (b.who || '')), name = esc(nm), mark = c ? (c.mark || nm.charAt(0)) : nm.charAt(0);
         var col = c && normHex(c.color), nameStyle = col ? ' style="color:' + col + '"' : '';
         var text = '<p class="mwl-text"' + (b.q ? ' data-dlg="1"' : '') + '>' + html + '</p>';
         if (st.layout === 'novel') out.push('<p class="mwl-novel"' + (b.q ? ' data-dlg="1"' : '') + '>' + (st.showName && name ? '<b' + nameStyle + '>' + name + '</b>' : '') + (b.q ? '“' + html + '”' : html) + '</p>');
@@ -2412,7 +2413,7 @@ function recordTemplateMarkup(type){
     e.removeAttribute('data-label'); e.removeAttribute('data-name'); e.removeAttribute('data-ver'); e.removeAttribute('data-mark'); e.classList.remove('has-av');
     e.style.removeProperty('--c'); e.style.removeProperty('--av');
     if (k === 'say') {
-      var who = e.getAttribute('data-who') || '', c = findChar(who), nm = c ? c.name : (who || '이름 없음');
+      var who = e.getAttribute('data-who') || '', c = findChar(who), nm = c ? c.name : (who && !/^#/.test(who) ? who : '이름 없음');
       e.setAttribute('data-name', nm); e.setAttribute('data-mark', c ? (c.mark || nm.charAt(0)) : nm.charAt(0));
       if (c && c.v && (!c.v.name || c.v.name === c.c.name)) e.setAttribute('data-ver', ' · ' + (c.v.label || '버전')); else e.removeAttribute('data-ver');
       var col = c && normHex(c.color); if (col) e.style.setProperty('--c', col);
@@ -3369,10 +3370,13 @@ function recordTemplateMarkup(type){
         var vn = el('input', 'field'); vn.value = v.name || ''; vn.placeholder = c.name + ' (비우면 같음)';
         vn.addEventListener('input', function () { v.name = vn.value.trim(); changed(); }); rename(v, vn);
         var va = el('input', 'field'); va.value = (v.aliases || []).join(', '); va.placeholder = '이 버전으로 볼 로그 속 이름 (예: 어린 ' + (c.name || '') + ')';
-        va.addEventListener('input', function () { v.aliases = aliasesOf(va); changed(); });
+        var vwarn = el('p', 'hint vwarn');
+        function chkDup() { var base = [c.name].concat(c.aliases || []), d = (v.aliases || []).filter(function (x) { return base.indexOf(x) >= 0; }); vwarn.textContent = d.length ? '‘' + d.join(', ') + '’은 기본 인물의 로그 속 이름과 같아서, 그 이름 줄은 기본으로 들어가요. 이 버전은 편집에서 줄마다 이름을 눌러 골라 주세요.' : ''; vwarn.hidden = !d.length; }
+        va.addEventListener('input', function () { v.aliases = aliasesOf(va); chkDup(); changed(); });
         var vu = el('input', 'field'); vu.placeholder = '프사 주소 (비우면 원래 인물 것)'; vu.value = /^https?:/.test(v.avatar || '') ? v.avatar : '';
         vu.addEventListener('input', function () { var x = vu.value.trim(); if (/^https?:\/\/\S+$/.test(x)) v.avatar = x; else if (!x && /^https?:/.test(v.avatar || '')) delete v.avatar; vf.draw(); changed(); });
-        vr.appendChild(row('보이는 이름', vn)); vr.appendChild(row('로그 속 이름', va));
+        va.placeholder = '로그에 따로 적힌 이름이 있을 때만 (비워 둬도 돼요)';
+        vr.appendChild(row('보이는 이름', vn)); vr.appendChild(row('로그 속 이름', va)); vr.appendChild(vwarn); chkDup();
         vr.appendChild(row('이름 색', colorField((v.label || '버전') + ' 이름 색', v.color || c.color, function (x) { if (x) v.color = x; else delete v.color; changed(); })));
         var vur = row('프사 주소', vu), vclr = el('button', 'chr-del', '지우기'); vclr.addEventListener('click', function () { delete v.avatar; vu.value = ''; vf.draw(); changed(); }); vur.appendChild(vclr); vr.appendChild(vur);
         vr.appendChild(vf.file); vb.appendChild(vr);
