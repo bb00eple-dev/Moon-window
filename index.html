@@ -502,23 +502,14 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 
 /* ───────── 글 속 회전목마 오르골 ───────── */
 .orgel .og-box, .orgel .og-ctl button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.orgel { display: flex; flex-direction: column; align-items: center; width: 168px; margin: 1.4em auto; }
+.orgel { --og-s: 1; display: flex; flex-direction: column; align-items: center; width: calc(168px * var(--og-s)); min-width: 120px; margin: 1.4em auto; }
 .orgel.og-left { margin-left: 0; } .orgel.og-right { margin-right: 0; }
-.og-box { position: relative; display: block; width: 168px; height: 166px; padding: 0; }
+.og-box { position: relative; display: block; width: calc(168px * var(--og-s)); height: calc(166px * var(--og-s)); padding: 0; }
 .og-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .og-ctl { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-top: 4px; font-size: 12px; color: var(--ink-2, #6a5e57); }
 .og-ctl button { flex: none; width: 26px; height: 26px; font-size: 16px; line-height: 1; color: var(--ink-2, #6a5e57); }
 .og-ctl button[hidden] { display: none; }
 .og-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.og-notes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.og-notes i { position: absolute; top: 46%; font-style: normal; font-size: 13px; color: var(--accent, #a35d3f); opacity: 0; animation: ogNote 2.8s ease-out forwards; }
-@keyframes ogNote { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -90px) scale(1.05); } }
-/* 흰색 · 검정 실루엣 */
-.o-white .og-box svg { filter: brightness(0) invert(1); }
-.o-black .og-box svg { filter: brightness(0); }
-.o-white .gl, .o-black .gl { display: none; }
-.o-white .og-notes i { color: #fff; }
-.o-black .og-notes i { color: #000; }
 .og-yt { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
 
 .mw-hud{
@@ -873,6 +864,14 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .og-rows { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 12px; }
 .og-row { display: grid; grid-template-columns: 2fr 3fr; gap: 6px; }
 .og-al { margin: 4px 0 14px; }
+.og-chk { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; cursor: pointer; }
+.og-chk input { width: 18px; height: 18px; accent-color: var(--accent, #a35d3f); }
+.og-sub { margin: 4px 0 14px; font-size: 12px; }
+.og-line { display: flex; align-items: center; gap: 12px; margin: 6px 0 0; }
+.og-color { width: 44px; height: 30px; padding: 0; border: 1px solid var(--rule); border-radius: 8px; background: none; }
+.og-color:disabled, .og-size:disabled { opacity: .35; }
+.og-size { flex: 1; accent-color: var(--accent, #a35d3f); }
+.og-zv { flex: none; width: 42px; text-align: right; font-size: 12.5px; }
 .ed .eb[data-k=fold] .mw-fold-ed .mw-hd { flex-wrap: nowrap; align-items: center; }
 .ed .eb[data-k=fold] .mw-fold-ed .mw-turn { width: 1.9em; height: 1.9em; margin: 0 .7em 0 -.2em; }
 .ed .eb[data-k=fold] .mw-fold-ed .mw-sep { display: none; }
@@ -1578,23 +1577,14 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 
 /* ───────── 글 속 회전목마 오르골 ───────── */
 .orgel .og-box, .orgel .og-ctl button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
-.orgel { display: flex; flex-direction: column; align-items: center; width: 168px; margin: 1.4em auto; }
+.orgel { --og-s: 1; display: flex; flex-direction: column; align-items: center; width: calc(168px * var(--og-s)); min-width: 120px; margin: 1.4em auto; }
 .orgel.og-left { margin-left: 0; } .orgel.og-right { margin-right: 0; }
-.og-box { position: relative; display: block; width: 168px; height: 166px; padding: 0; }
+.og-box { position: relative; display: block; width: calc(168px * var(--og-s)); height: calc(166px * var(--og-s)); padding: 0; }
 .og-box svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .og-ctl { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; margin-top: 4px; font-size: 12px; color: var(--ink-2, #6a5e57); }
 .og-ctl button { flex: none; width: 26px; height: 26px; font-size: 16px; line-height: 1; color: var(--ink-2, #6a5e57); }
 .og-ctl button[hidden] { display: none; }
 .og-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.og-notes { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.og-notes i { position: absolute; top: 46%; font-style: normal; font-size: 13px; color: var(--accent, #a35d3f); opacity: 0; animation: ogNote 2.8s ease-out forwards; }
-@keyframes ogNote { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(var(--dx), -90px) scale(1.05); } }
-/* 흰색 · 검정 실루엣 */
-.o-white .og-box svg { filter: brightness(0) invert(1); }
-.o-black .og-box svg { filter: brightness(0); }
-.o-white .gl, .o-black .gl { display: none; }
-.o-white .og-notes i { color: #fff; }
-.o-black .og-notes i { color: #000; }
 .og-yt { position: fixed; left: -9999px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
 </script>
 <script type="text/plain" id="css-hud">.mw-hud{
@@ -1836,14 +1826,34 @@ return draw;}
   function uniq(svg, pfx) {
     [].forEach.call(svg.querySelectorAll('[id^="og-"]'), function (n) { n.id = pfx + n.id.slice(3); });
     [].forEach.call(svg.querySelectorAll('*'), function (n) { ['fill', 'stroke', 'clip-path'].forEach(function (k) { var v = n.getAttribute(k); if (v && v.indexOf('url(#og-') > -1) n.setAttribute(k, v.replace(/url\(#og-/g, 'url(#' + pfx)); }); }); }
-  function makePlayer(at, songs, align, OSTY) {
-    var box = document.createElement('div'); box.className = 'orgel o-' + (/^(white|black)$/.test(OSTY) ? OSTY : 'color') + (align ? ' og-' + align : '');
-    box.innerHTML = '<button type="button" class="og-box" aria-label="음악 재생"><svg viewBox="-160 -50 320 316" aria-hidden="true"></svg><span class="og-notes"></span></button>' +
+  /* 색 섞기 */
+  function hx(c) { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : ''; }
+  function mix(a, b, t) { var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), r = Math.round(((A >> 16) & 255) * (1 - t) + ((B >> 16) & 255) * t), g = Math.round(((A >> 8) & 255) * (1 - t) + ((B >> 8) & 255) * t), bl = Math.round((A & 255) * (1 - t) + (B & 255) * t);
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1); }
+  /* 기본 모양에서 색 바꾸기: 원래 테라코타·하늘 색을 고른 색의 밝기 단계로 바꿈 (금·전구는 그대로) */
+  function recolor(svg, c) { var W = '#ffffff', K = '#000000', M = {
+      '#e9a98b': mix(c, W, .3), '#fbf1ea': mix(c, W, .9), '#b47a5d': mix(c, K, .28), '#c4805f': c, '#ecd3c3': mix(c, W, .72), '#d9b49e': mix(c, W, .5),
+      '#f7e8dc': mix(c, W, .85), '#e2c4b0': mix(c, W, .62), '#9c5f45': mix(c, K, .35), '#7f97b5': mix(c, W, .45), '#fbf4ec': mix(c, W, .93),
+      '#eef2f8': mix(c, W, .88), '#f7dfd2': mix(c, W, .8), '#8a6a5c': mix(c, K, .45), '#5a3b2f': mix(c, K, .6) };
+    [].forEach.call(svg.querySelectorAll('*'), function (n) { ['fill', 'stroke', 'stop-color'].forEach(function (k) { var v = (n.getAttribute(k) || '').toLowerCase(); if (M[v]) n.setAttribute(k, M[v]); }); }); }
+  /* 실루엣: 그림 전체를 고른 색 한 가지로 */
+  function silhouette(svg, c, pfx) { var NS = 'http://www.w3.org/2000/svg', defs = svg.querySelector('defs'), f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', pfx + 'sil'); f.setAttribute('x', '-20%'); f.setAttribute('y', '-20%'); f.setAttribute('width', '140%'); f.setAttribute('height', '140%');
+    f.innerHTML = '<feFlood flood-color="' + c + '"/><feComposite in2="SourceAlpha" operator="in"/>'; defs.appendChild(f);
+    [].forEach.call(svg.querySelectorAll('.gl'), function (n) { n.style.display = 'none'; });
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#' + pfx + 'sil)');
+    [].slice.call(svg.childNodes).forEach(function (n) { if (n !== defs) g.appendChild(n); }); svg.appendChild(g); }
+  function makePlayer(at, songs, align, o) {
+    var box = document.createElement('div'); box.className = 'orgel' + (align ? ' og-' + align : '');
+    if (o.size && o.size !== 1) box.style.setProperty('--og-s', o.size);
+    box.innerHTML = '<button type="button" class="og-box" aria-label="음악 재생"><svg viewBox="-160 -50 320 316" aria-hidden="true"></svg></button>' +
       '<div class="og-ctl"><button type="button" class="og-prev" aria-label="이전 곡">‹</button><span class="og-t"></span><button type="button" class="og-next" aria-label="다음 곡">›</button></div>';
     at.parentNode.replaceChild(box, at);
     if (songs.length < 2) { $('.og-prev', box).hidden = $('.og-next', box).hidden = true; }
-    var svg = $('svg', box), draw = mwCarousel(svg); uniq(svg, 'og' + (++uid) + '-');
-    var btn = $('.og-box', box), tEl = $('.og-t', box), notes = $('.og-notes', box);
+    var pfx = 'og' + (++uid) + '-', svg = $('svg', box), draw = mwCarousel(svg); draw(.25, 0); /* 말까지 그려 둔 뒤에 이름·색을 바꿔야 말에도 적용됨 */ uniq(svg, pfx);
+    if (o.sil) { var sc = o.color || hx((getComputedStyle(box).color.match(/\d+/g) || []).slice(0, 3).reduce(function (s2, v) { return s2 + ('0' + (+v).toString(16)).slice(-2); }, '#')) || '#352c28'; silhouette(svg, sc, pfx); }
+    else if (o.color) recolor(svg, o.color);
+    var btn = $('.og-box', box), tEl = $('.og-t', box);
     var me = { pause: pause }, idx = 0, playing = false, audio = null, yt = null, ytReady = false, ytNext = null;
     players.push(me);
     function setPlaying(v) { playing = v; btn.setAttribute('aria-label', v ? '음악 멈춤' : '음악 재생'); box.classList.toggle('is-on', v);
@@ -1868,20 +1878,37 @@ return draw;}
     $('.og-next', box).addEventListener('click', function () { go(1); });
     show();
     /* 회전: 화면에 보이고 재생 중일 때만 그림 */
-    var A = 0, SP = 0, last = 0, run = false, nt = 0, vis = true;
+    var A = 0, SP = 0, last = 0, run = false, vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }).observe(box);
     function kick() { if (!run && vis && (playing || SP > .01)) { run = true; last = 0; requestAnimationFrame(loop); } }
     function loop(t) { var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; var tg = playing ? 1 : 0, k = playing ? .75 : .45;
       SP += (tg - SP) * (1 - Math.exp(-dt * k * 1.6)); if (!playing && SP < .004) SP = 0; A += SP * dt; draw(A, SP);
-      if (playing && t - nt > 800) { nt = t; var n = document.createElement('i'); n.textContent = ['♪', '♫', '♩'][Math.random() * 3 | 0]; n.style.left = (25 + Math.random() * 50) + '%'; n.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px'); notes.appendChild(n); setTimeout(function () { n.remove(); }, 2800); }
       if (vis && (playing || SP > .01)) requestAnimationFrame(loop); else run = false; }
     draw(.25, 0);
   }
+  /* 글에 첨부한 mp3·mp4 같은 파일 찾기 (티스토리 파일 첨부 칸) */
+  var AEXT = /\.(mp3|m4a|mp4|aac|wav|ogg|oga|opus|webm|flac)(?:$|[?#&])/i;
+  function attached(scope, skip) { var out = [], seen = {};
+    [].forEach.call(scope.querySelectorAll('a[href]'), function (a) { if (skip && skip.contains(a) || a.closest('.orgel')) return;
+      var href = a.getAttribute('href') || '', nm = a.querySelector('.name'), name = (nm ? nm.textContent : a.textContent || '').trim(), knm = /[?&]knm=([^&#]+)/.exec(href);
+      var key = AEXT.test(href) ? href : (knm && AEXT.test(decodeURIComponent(knm[1]) + '?')) ? href : (AEXT.test(name + '?') && /^https?:/i.test(href)) ? href : '';
+      if (!key || seen[key]) return; seen[key] = 1;
+      var file = name || decodeURIComponent((knm && knm[1]) || href.split('?')[0].split('/').pop() || '');
+      out.push({ title: file.replace(AEXT, '').replace(/\.[a-z0-9]{2,4}$/i, '') || ('음악 ' + (out.length + 1)), url: href, yt: null });
+      var fig = a.closest('figure.fileblock, .fileblock, .og-attach'); (fig || a).style.display = 'none'; });
+    return out; }
   function scan(root, style) {
     [].forEach.call((root || document).querySelectorAll('.mw-orgel[data-music]'), function (n) {
       if (n.__og) return; n.__og = 1;
-      var songs = parseSongs(n.getAttribute('data-music')); if (!songs.length) return;
-      var al = n.getAttribute('data-align'); makePlayer(n, songs, al === 'left' || al === 'right' ? al : '', style || window.MW_ORGEL_STYLE || 'color'); });
+      var songs = parseSongs(n.getAttribute('data-music'));
+      if (n.getAttribute('data-attach') === '1') { var sc = n.closest('.doc-body') || n.closest('article, main') || n.closest('.mw-log') || document.body; songs = songs.concat(attached(sc, n)); }
+      if (!songs.length) return;
+      /* 글마다 정한 값이 먼저, 없으면 스킨 옵션 */
+      var D = window.MW_ORGEL || {}, sty = n.getAttribute('data-style') || style || D.style || 'color', col = hx(n.getAttribute('data-color')) || hx(D.color),
+        size = parseFloat(n.getAttribute('data-size')) || parseFloat(D.size) || 1;
+      if (sty === 'white') { sty = 'silhouette'; col = col || '#ffffff'; } else if (sty === 'black') { sty = 'silhouette'; col = col || '#000000'; }
+      var al = n.getAttribute('data-align');
+      makePlayer(n, songs, al === 'left' || al === 'right' ? al : '', { sil: sty === 'silhouette', color: col, size: Math.min(2, Math.max(.4, size)) }); });
   }
   window.mwOrgel = { scan: scan };
   document.addEventListener('mw-unlocked', function () { scan(document); });
@@ -2190,14 +2217,34 @@ return draw;}
   function uniq(svg, pfx) {
     [].forEach.call(svg.querySelectorAll('[id^="og-"]'), function (n) { n.id = pfx + n.id.slice(3); });
     [].forEach.call(svg.querySelectorAll('*'), function (n) { ['fill', 'stroke', 'clip-path'].forEach(function (k) { var v = n.getAttribute(k); if (v && v.indexOf('url(#og-') > -1) n.setAttribute(k, v.replace(/url\(#og-/g, 'url(#' + pfx)); }); }); }
-  function makePlayer(at, songs, align, OSTY) {
-    var box = document.createElement('div'); box.className = 'orgel o-' + (/^(white|black)$/.test(OSTY) ? OSTY : 'color') + (align ? ' og-' + align : '');
-    box.innerHTML = '<button type="button" class="og-box" aria-label="음악 재생"><svg viewBox="-160 -50 320 316" aria-hidden="true"></svg><span class="og-notes"></span></button>' +
+  /* 색 섞기 */
+  function hx(c) { c = String(c || '').trim(); if (/^#[0-9a-f]{3}$/i.test(c)) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return /^#[0-9a-f]{6}$/i.test(c) ? c.toLowerCase() : ''; }
+  function mix(a, b, t) { var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), r = Math.round(((A >> 16) & 255) * (1 - t) + ((B >> 16) & 255) * t), g = Math.round(((A >> 8) & 255) * (1 - t) + ((B >> 8) & 255) * t), bl = Math.round((A & 255) * (1 - t) + (B & 255) * t);
+    return '#' + ((1 << 24) | (r << 16) | (g << 8) | bl).toString(16).slice(1); }
+  /* 기본 모양에서 색 바꾸기: 원래 테라코타·하늘 색을 고른 색의 밝기 단계로 바꿈 (금·전구는 그대로) */
+  function recolor(svg, c) { var W = '#ffffff', K = '#000000', M = {
+      '#e9a98b': mix(c, W, .3), '#fbf1ea': mix(c, W, .9), '#b47a5d': mix(c, K, .28), '#c4805f': c, '#ecd3c3': mix(c, W, .72), '#d9b49e': mix(c, W, .5),
+      '#f7e8dc': mix(c, W, .85), '#e2c4b0': mix(c, W, .62), '#9c5f45': mix(c, K, .35), '#7f97b5': mix(c, W, .45), '#fbf4ec': mix(c, W, .93),
+      '#eef2f8': mix(c, W, .88), '#f7dfd2': mix(c, W, .8), '#8a6a5c': mix(c, K, .45), '#5a3b2f': mix(c, K, .6) };
+    [].forEach.call(svg.querySelectorAll('*'), function (n) { ['fill', 'stroke', 'stop-color'].forEach(function (k) { var v = (n.getAttribute(k) || '').toLowerCase(); if (M[v]) n.setAttribute(k, M[v]); }); }); }
+  /* 실루엣: 그림 전체를 고른 색 한 가지로 */
+  function silhouette(svg, c, pfx) { var NS = 'http://www.w3.org/2000/svg', defs = svg.querySelector('defs'), f = document.createElementNS(NS, 'filter');
+    f.setAttribute('id', pfx + 'sil'); f.setAttribute('x', '-20%'); f.setAttribute('y', '-20%'); f.setAttribute('width', '140%'); f.setAttribute('height', '140%');
+    f.innerHTML = '<feFlood flood-color="' + c + '"/><feComposite in2="SourceAlpha" operator="in"/>'; defs.appendChild(f);
+    [].forEach.call(svg.querySelectorAll('.gl'), function (n) { n.style.display = 'none'; });
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#' + pfx + 'sil)');
+    [].slice.call(svg.childNodes).forEach(function (n) { if (n !== defs) g.appendChild(n); }); svg.appendChild(g); }
+  function makePlayer(at, songs, align, o) {
+    var box = document.createElement('div'); box.className = 'orgel' + (align ? ' og-' + align : '');
+    if (o.size && o.size !== 1) box.style.setProperty('--og-s', o.size);
+    box.innerHTML = '<button type="button" class="og-box" aria-label="음악 재생"><svg viewBox="-160 -50 320 316" aria-hidden="true"></svg></button>' +
       '<div class="og-ctl"><button type="button" class="og-prev" aria-label="이전 곡">‹</button><span class="og-t"></span><button type="button" class="og-next" aria-label="다음 곡">›</button></div>';
     at.parentNode.replaceChild(box, at);
     if (songs.length < 2) { $('.og-prev', box).hidden = $('.og-next', box).hidden = true; }
-    var svg = $('svg', box), draw = mwCarousel(svg); uniq(svg, 'og' + (++uid) + '-');
-    var btn = $('.og-box', box), tEl = $('.og-t', box), notes = $('.og-notes', box);
+    var pfx = 'og' + (++uid) + '-', svg = $('svg', box), draw = mwCarousel(svg); draw(.25, 0); /* 말까지 그려 둔 뒤에 이름·색을 바꿔야 말에도 적용됨 */ uniq(svg, pfx);
+    if (o.sil) { var sc = o.color || hx((getComputedStyle(box).color.match(/\d+/g) || []).slice(0, 3).reduce(function (s2, v) { return s2 + ('0' + (+v).toString(16)).slice(-2); }, '#')) || '#352c28'; silhouette(svg, sc, pfx); }
+    else if (o.color) recolor(svg, o.color);
+    var btn = $('.og-box', box), tEl = $('.og-t', box);
     var me = { pause: pause }, idx = 0, playing = false, audio = null, yt = null, ytReady = false, ytNext = null;
     players.push(me);
     function setPlaying(v) { playing = v; btn.setAttribute('aria-label', v ? '음악 멈춤' : '음악 재생'); box.classList.toggle('is-on', v);
@@ -2222,20 +2269,37 @@ return draw;}
     $('.og-next', box).addEventListener('click', function () { go(1); });
     show();
     /* 회전: 화면에 보이고 재생 중일 때만 그림 */
-    var A = 0, SP = 0, last = 0, run = false, nt = 0, vis = true;
+    var A = 0, SP = 0, last = 0, run = false, vis = true;
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; kick(); }).observe(box);
     function kick() { if (!run && vis && (playing || SP > .01)) { run = true; last = 0; requestAnimationFrame(loop); } }
     function loop(t) { var dt = last ? Math.min(.05, (t - last) / 1000) : 0; last = t; var tg = playing ? 1 : 0, k = playing ? .75 : .45;
       SP += (tg - SP) * (1 - Math.exp(-dt * k * 1.6)); if (!playing && SP < .004) SP = 0; A += SP * dt; draw(A, SP);
-      if (playing && t - nt > 800) { nt = t; var n = document.createElement('i'); n.textContent = ['♪', '♫', '♩'][Math.random() * 3 | 0]; n.style.left = (25 + Math.random() * 50) + '%'; n.style.setProperty('--dx', (Math.random() * 30 - 15) + 'px'); notes.appendChild(n); setTimeout(function () { n.remove(); }, 2800); }
       if (vis && (playing || SP > .01)) requestAnimationFrame(loop); else run = false; }
     draw(.25, 0);
   }
+  /* 글에 첨부한 mp3·mp4 같은 파일 찾기 (티스토리 파일 첨부 칸) */
+  var AEXT = /\.(mp3|m4a|mp4|aac|wav|ogg|oga|opus|webm|flac)(?:$|[?#&])/i;
+  function attached(scope, skip) { var out = [], seen = {};
+    [].forEach.call(scope.querySelectorAll('a[href]'), function (a) { if (skip && skip.contains(a) || a.closest('.orgel')) return;
+      var href = a.getAttribute('href') || '', nm = a.querySelector('.name'), name = (nm ? nm.textContent : a.textContent || '').trim(), knm = /[?&]knm=([^&#]+)/.exec(href);
+      var key = AEXT.test(href) ? href : (knm && AEXT.test(decodeURIComponent(knm[1]) + '?')) ? href : (AEXT.test(name + '?') && /^https?:/i.test(href)) ? href : '';
+      if (!key || seen[key]) return; seen[key] = 1;
+      var file = name || decodeURIComponent((knm && knm[1]) || href.split('?')[0].split('/').pop() || '');
+      out.push({ title: file.replace(AEXT, '').replace(/\.[a-z0-9]{2,4}$/i, '') || ('음악 ' + (out.length + 1)), url: href, yt: null });
+      var fig = a.closest('figure.fileblock, .fileblock, .og-attach'); (fig || a).style.display = 'none'; });
+    return out; }
   function scan(root, style) {
     [].forEach.call((root || document).querySelectorAll('.mw-orgel[data-music]'), function (n) {
       if (n.__og) return; n.__og = 1;
-      var songs = parseSongs(n.getAttribute('data-music')); if (!songs.length) return;
-      var al = n.getAttribute('data-align'); makePlayer(n, songs, al === 'left' || al === 'right' ? al : '', style || window.MW_ORGEL_STYLE || 'color'); });
+      var songs = parseSongs(n.getAttribute('data-music'));
+      if (n.getAttribute('data-attach') === '1') { var sc = n.closest('.doc-body') || n.closest('article, main') || n.closest('.mw-log') || document.body; songs = songs.concat(attached(sc, n)); }
+      if (!songs.length) return;
+      /* 글마다 정한 값이 먼저, 없으면 스킨 옵션 */
+      var D = window.MW_ORGEL || {}, sty = n.getAttribute('data-style') || style || D.style || 'color', col = hx(n.getAttribute('data-color')) || hx(D.color),
+        size = parseFloat(n.getAttribute('data-size')) || parseFloat(D.size) || 1;
+      if (sty === 'white') { sty = 'silhouette'; col = col || '#ffffff'; } else if (sty === 'black') { sty = 'silhouette'; col = col || '#000000'; }
+      var al = n.getAttribute('data-align');
+      makePlayer(n, songs, al === 'left' || al === 'right' ? al : '', { sil: sty === 'silhouette', color: col, size: Math.min(2, Math.max(.4, size)) }); });
   }
   window.mwOrgel = { scan: scan };
   document.addEventListener('mw-unlocked', function () { scan(document); });
@@ -2654,7 +2718,7 @@ return draw;}
     });
     p.v = 4; return p;
   }
-  function hasBody(b) { if (b.k === 'hr' || b.k === 'fold' || b.k === 'foldend') return true; if (b.k === 'html') return !!String(b.html || '').trim(); if (b.k === 'stop' || b.k === 'sbot' || b.k === 'orgel') return !!String(b.src || '').trim(); var t = document.createElement('div'); t.innerHTML = b.html || ''; return !!(t.textContent.trim() || t.querySelector('img,hr,table')); }
+  function hasBody(b) { if (b.k === 'hr' || b.k === 'fold' || b.k === 'foldend') return true; if (b.k === 'html') return !!String(b.html || '').trim(); if (b.k === 'orgel') return !!(ogSongs(b.src).length || ogOpts(b.src).attach); if (b.k === 'stop' || b.k === 'sbot') return !!String(b.src || '').trim(); var t = document.createElement('div'); t.innerHTML = b.html || ''; return !!(t.textContent.trim() || t.querySelector('img,hr,table')); }
 
   /* ───── 내보내기: 1번 디자인 (둥근 창 이름표 + 구름 줄) + 새벽·밤 상태창 ───── */
   var CSS_MWL = document.getElementById('css-mwl').textContent, CSS_HUD = document.getElementById('css-hud').textContent;
@@ -2788,7 +2852,9 @@ function recordTemplateMarkup(type){
       else if (b.k === 'hr') out.push(divHTML(b.src));
       else if (b.k === 'rec') out.push(html);
       else if (b.k === 'stop' || b.k === 'sbot') out.push(hudOf(b));
-      else if (b.k === 'orgel') { var sg2 = ogSongs(b.src); if (sg2.length) out.push('<div class="mw-orgel" data-music="' + esc(ogJoin(sg2)) + '"' + (b.al === 'left' || b.al === 'right' ? ' data-align="' + b.al + '"' : '') + '><a href="' + esc(sg2[0].u) + '">♪ ' + esc(sg2[0].t || '음악') + '</a></div>'); }
+      else if (b.k === 'orgel') { var sg2 = ogSongs(b.src), op = ogOpts(b.src); if (sg2.length || op.attach) out.push('<div class="mw-orgel" data-music="' + esc(ogJoin(sg2)) + '"' + (b.al === 'left' || b.al === 'right' ? ' data-align="' + b.al + '"' : '') +
+          (op.style ? ' data-style="' + op.style + '"' : '') + (op.color ? ' data-color="' + op.color + '"' : '') + (op.size ? ' data-size="' + op.size + '"' : '') + (op.attach ? ' data-attach="1"' : '') + '>' +
+          (sg2.length ? '<a href="' + esc(sg2[0].u) + '">♪ ' + esc(sg2[0].t || '음악') + '</a>' : '♪') + '</div>'); }
       else out.push('<div class="mwl-md' + (st.indent ? ' mwl-ind' : '') + '">' + blockify(html) + '</div>');
     }
     list.forEach(function (b) {
@@ -2915,7 +2981,7 @@ function recordTemplateMarkup(type){
   function foldTitle(b) { return String(b.src || '').trim() || '더보기'; }
   function fixedView(b) {
     if (b.k === 'hr') return divHTML(b.src, true);
-    if (b.k === 'orgel') { var sg = ogSongs(b.src); return '<div class="og-ed">' + OG_ICON + '<span class="og-ed-t">회전목마 오르골</span><span class="og-ed-s">' + (sg.length ? esc(sg.map(function (x) { return x.t || '제목 없음'; }).join(' · ')) : '곡을 넣어 주세요') + '</span></div>'; }
+    if (b.k === 'orgel') { var sg = ogSongs(b.src), op0 = ogOpts(b.src), nm = sg.map(function (x) { return x.t || '제목 없음'; }); if (op0.attach) nm.push('글에 첨부한 파일'); return '<div class="og-ed">' + OG_ICON + '<span class="og-ed-t">회전목마 오르골</span><span class="og-ed-s">' + (nm.length ? esc(nm.join(' · ')) : '곡을 넣어 주세요') + '</span></div>'; }
     if (b.k === 'fold' && cur && cur.style.foldStyle === 'text') return '<div class="mwl-tfold-ed"><span class="mwl-tf-t">' + esc(foldTitle(b)) + '</span></div>';
     if (b.k === 'fold') return '<div class="mw-hud mw-dawn mw-fold-ed"><div class="mw-hd"><span class="mw-turn"><span class="mw-tn">−</span></span><i class="mw-sep">|</i><span class="mw-when"><span class="mw-v">' + esc(foldTitle(b)) + '</span></span></div></div>';
     if (b.k === 'foldend') return '<span class="fold-end"></span>';
@@ -3378,15 +3444,39 @@ function recordTemplateMarkup(type){
   /* ───── 회전목마 오르골: '곡 제목 | 주소' 를 ; 로 이어 저장 ───── */
   var OG_ICON = '<svg class="og-ed-i" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L5 14 Q20 17 35 14 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 15v15M20 16v14M31 15v15" stroke="currentColor" stroke-width="1.2"/><ellipse cx="20" cy="31" rx="15" ry="3.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="3" r="1.4" fill="currentColor"/></svg>';
   function ogSongs(src) { return String(src || '').split(/;\s*/).map(function (x) { var i = x.lastIndexOf('|'), t = i > -1 ? x.slice(0, i).trim() : '', u = (i > -1 ? x.slice(i + 1) : x).trim(); return { t: t, u: u }; }).filter(function (x) { return /^https?:\/\//i.test(x.u); }); }
+  /* 오르골 설정은 맨 앞에 '#opt style=…&color=…&size=…&attach=1' 로 붙여 둠 */
+  function ogOpts(src) { var m = /^#opt ([^;]*)/.exec(String(src || '')), o = { style: '', color: '', size: 0, attach: false }; if (!m) return o;
+    m[1].split('&').forEach(function (kv) { var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
+      if (k === 'style' && /^(color|silhouette)$/.test(v)) o.style = v; else if (k === 'color' && /^#[0-9a-f]{6}$/i.test(v)) o.color = v.toLowerCase(); else if (k === 'size' && +v >= .4 && +v <= 2) o.size = +v; else if (k === 'attach') o.attach = v === '1'; });
+    return o; }
+  function ogSrc(o, list) { var q = []; if (o.style) q.push('style=' + o.style); if (o.color) q.push('color=' + encodeURIComponent(o.color)); if (o.size) q.push('size=' + o.size); if (o.attach) q.push('attach=1');
+    var j = ogJoin(list); return (q.length ? '#opt ' + q.join('&') + (j ? '; ' : '') : '') + j; }
   function ogJoin(list) { return list.map(function (x) { return String(x.t || '').replace(/[;|]/g, ' ').trim() + ' | ' + x.u; }).join('; '); }
   function editOrgel(e, body) {
-    var songs = ogSongs(e.getAttribute('data-src')), al = e.getAttribute('data-al') || 'center';
-    body.appendChild(el('p', 'hint', '이 자리에 회전목마 음악 재생기가 들어가요. 블로그에서 누르면 돌아가며 음악이 나와요. 주소는 mp3 같은 음악 파일 주소나 유튜브 주소 모두 돼요. 곡은 다섯 개까지.'));
+    var songs = ogSongs(e.getAttribute('data-src')), al = e.getAttribute('data-al') || 'center', op = ogOpts(e.getAttribute('data-src'));
+    body.appendChild(el('p', 'hint', '이 자리에 회전목마 음악 재생기가 들어가요. 블로그에서 누르면 돌아가며 음악이 나와요. 주소는 mp3·mp4 같은 파일 주소나 유튜브 주소 모두 돼요. 곡은 다섯 개까지.'));
     var rows = el('div', 'og-rows');
     function addRow(t, u) { if (rows.children.length >= 5) return; var r = el('div', 'og-row'), a = el('input', 'field og-ti'), b = el('input', 'field og-u'); a.placeholder = '곡 제목'; b.placeholder = '주소 (https://…)'; a.value = t || ''; b.value = u || ''; b.type = 'url'; b.inputMode = 'url';
       b.addEventListener('input', function () { if (r === rows.lastElementChild && b.value.trim()) addRow(); }); r.appendChild(a); r.appendChild(b); rows.appendChild(r); }
     songs.forEach(function (x) { addRow(x.t, x.u); }); addRow();
     body.appendChild(rows);
+    /* 글에 올린 파일로 틀기 */
+    var atw = el('label', 'og-chk'), at = el('input'); at.type = 'checkbox'; at.checked = op.attach; atw.appendChild(at); atw.appendChild(el('span', '', '티스토리 글쓰기에서 첨부한 mp3·mp4 파일도 틀기'));
+    body.appendChild(atw); body.appendChild(el('p', 'hint og-sub', '글쓰기 화면의 첨부 → 파일로 음악·영상 파일을 올리면, 그 파일 칸은 가려지고 이 오르골에서 나와요.'));
+    /* 모양 */
+    body.appendChild(el('p', 'hint', '모양'));
+    var sty = op.style || '', sg0 = el('div', 'seg og-al'); [['', '스킨 따르기'], ['color', '기본'], ['silhouette', '실루엣']].forEach(function (o) { var x = el('button', o[0] === sty ? 'is-on' : '', o[1]); x.type = 'button'; x.addEventListener('click', function () { sty = o[0]; [].forEach.call(sg0.children, function (y) { y.classList.toggle('is-on', y === x); }); }); sg0.appendChild(x); });
+    body.appendChild(sg0);
+    /* 색 */
+    var cw = el('div', 'og-line'), cc = el('input'); cc.type = 'checkbox'; cc.checked = !!op.color; var cl = el('label', 'og-chk'); cl.appendChild(cc); cl.appendChild(el('span', '', '색 직접 고르기'));
+    var cp = el('input', 'og-color'); cp.type = 'color'; cp.value = op.color || '#c4805f'; cp.disabled = !op.color; cc.addEventListener('change', function () { cp.disabled = !cc.checked; });
+    cw.appendChild(cl); cw.appendChild(cp); body.appendChild(cw);
+    body.appendChild(el('p', 'hint og-sub', '기본 모양은 회전목마 전체 색감이, 실루엣은 이 색 한 가지로 바뀌어요. 안 고르면 스킨 옵션 색을 따라요.'));
+    /* 크기 */
+    var zw = el('div', 'og-line'), zc = el('input'); zc.type = 'checkbox'; zc.checked = !!op.size; var zl = el('label', 'og-chk'); zl.appendChild(zc); zl.appendChild(el('span', '', '크기 직접 정하기'));
+    var zr = el('input', 'og-size'); zr.type = 'range'; zr.min = 50; zr.max = 180; zr.step = 5; zr.value = Math.round((op.size || 1) * 100); zr.disabled = !op.size; var zv = el('span', 'og-zv', zr.value + '%');
+    zr.addEventListener('input', function () { zv.textContent = zr.value + '%'; }); zc.addEventListener('change', function () { zr.disabled = !zc.checked; });
+    zw.appendChild(zl); zw.appendChild(zr); zw.appendChild(zv); body.appendChild(zw);
     body.appendChild(el('p', 'hint', '놓을 자리'));
     var sg = el('div', 'seg og-al'); [['left', '왼쪽'], ['center', '가운데'], ['right', '오른쪽']].forEach(function (o) { var x = el('button', o[0] === al ? 'is-on' : '', o[1]); x.type = 'button'; x.addEventListener('click', function () { al = o[0]; [].forEach.call(sg.children, function (y) { y.classList.toggle('is-on', y === x); }); }); sg.appendChild(x); });
     body.appendChild(sg);
@@ -3395,7 +3485,8 @@ function recordTemplateMarkup(type){
     mk('저장', function () {
       var list = [].map.call(rows.children, function (r) { return { t: $('.og-ti', r).value.trim(), u: $('.og-u', r).value.trim() }; }).filter(function (x) { return x.u; });
       var bad = list.filter(function (x) { return !/^https?:\/\//i.test(x.u); }); if (bad.length) { toast('주소는 https:// 로 시작해야 해요'); return; }
-      var v = ogJoin(list); e.setAttribute('data-src', v); if (al === 'center') e.removeAttribute('data-al'); else e.setAttribute('data-al', al); e.style.textAlign = '';
+      if (!list.length && !at.checked) { toast('곡 주소를 넣거나 첨부 파일 틀기를 켜 주세요'); return; }
+      var v = ogSrc({ style: sty, color: cc.checked ? cp.value.toLowerCase() : '', size: zc.checked ? +zr.value / 100 : 0, attach: at.checked }, list); e.setAttribute('data-src', v); if (al === 'center') e.removeAttribute('data-al'); else e.setAttribute('data-al', al); e.style.textAlign = '';
       e.innerHTML = fixedView({ k: 'orgel', src: v }); label(e); closePop(); flushEditor(); }, true);
     mk('위에 빈 줄', function () { var n = ebEl({ k: 'narr' }); e.before(n); closePop(); flushEditor(); caretIn(n); });
     mk('아래에 빈 줄', function () { var n = ebEl({ k: 'narr' }); e.after(n); closePop(); flushEditor(); caretIn(n); });
