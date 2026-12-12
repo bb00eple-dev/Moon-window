@@ -4449,7 +4449,7 @@ function recordTemplateMarkup(type){
       var se = el('select', 'field'); se.innerHTML = optHTML; se.value = v.font || '';
       var lh = el('input', 'field'); lh.type = 'number'; lh.step = '0.05'; lh.min = '1'; lh.max = '3'; lh.placeholder = '줄 ' + st.lh; lh.value = v.lh || '';
       var ls = el('input', 'field'); ls.type = 'number'; ls.step = '0.01'; ls.min = '-0.1'; ls.max = '0.4'; ls.placeholder = '자간 ' + (+st.ls || 0); ls.value = v.ls !== undefined && v.ls !== null ? v.ls : '';
-      function put() { var o = {}; if (se.value) o.font = se.value; if (lh.value !== '') o.lh = +lh.value; if (ls.value !== '') o.ls = +ls.value; if (Object.keys(o).length) st.typo[g[0]] = o; else delete st.typo[g[0]]; injectFont(typoFontCss(st)); touch(); look(); }
+      function put() { var o = {}; if (se.value) o.font = se.value; if (lh.value !== '') o.lh = +lh.value; if (ls.value !== '') o.ls = +ls.value; if (Object.keys(o).length) st.typo[g[0]] = o; else delete st.typo[g[0]]; injectFont(typoFontCss(st)); touch(); if (tab === 'edit') applyEdStyle(); look(); }
       [se, lh, ls].forEach(function (x) { x.addEventListener(x === se ? 'change' : 'input', put); });
       var r2 = el('div', 'typo-in'); r2.appendChild(se); r2.appendChild(lh); r2.appendChild(ls); row.appendChild(nm); row.appendChild(r2); box.appendChild(row);
     });
@@ -4594,7 +4594,18 @@ function recordTemplateMarkup(type){
     ED.style.setProperty('--sub-fs', (+st.subFs || 1.45) + 'em'); ED.style.setProperty('--head-fs', (+st.headFs || .82) + 'em'); ED.style.setProperty('--fold-fs', (+st.foldFs || 1) + 'em');
     ED.style.fontFamily = fi.fam ? fi.fam + ',sans-serif' : (fi.cjk ? "'Pretendard', " + fi.cjk + ', sans-serif' : ''); ED.style.fontSize = st.size + 'px'; ED.style.lineHeight = st.lh; ED.style.letterSpacing = +st.ls ? (+st.ls) + 'em' : '';
     edFmt.textContent = '.ed em,.ed .eb[data-k=act]{' + fmtDecl('em', true) + '}.ed .eb[data-k=say]{' + fmtDecl('dlg') + '}.ed strong{' + fmtDecl('strong', true) + '}.ed blockquote{' + fmtDecl('bq') + '}.ed .eb[data-k=head]{' + fmtDecl('h', true) + '}.ed code{' + fmtDecl('code') + '}' +
-      (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '');
+      (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '') + typoEdCss(st);
+  }
+  /* 부분마다 정한 글꼴·줄 간격·자간을 편집 화면에도 바로 보이게 */
+  function typoEdCss(st) {
+    var c = '', T = function (g) { return typoCss(st, g); };
+    if (T('narr')) c += '.ed .eb[data-k=narr],.ed .eb[data-k=act]{' + T('narr') + '}';
+    if (T('say')) c += '.ed .eb[data-k=say]{' + T('say') + '}';
+    if (T('head')) c += '.ed .eb[data-k=head],.ed .eb[data-k=sub]{' + T('head') + '}';
+    if (T('ooc')) c += '.ed .eb[data-k=ooc]{' + T('ooc') + '}';
+    var t = (st.typo || {}).name, f = t && FONTS[t.font];
+    if (t && (f || (t.ls !== undefined && t.ls !== null && t.ls !== ''))) c += '.ed .eb[data-k=say]::before,.ed.lay-face .eb[data-k=say]::after{' + (f ? 'font-family:' + f[0] + ',sans-serif!important;' : '') + (t.ls !== undefined && t.ls !== null && t.ls !== '' && !isNaN(+t.ls) ? 'letter-spacing:' + (+t.ls) + 'em!important;' : '') + '}';
+    return c;
   }
   function look(chg) { if (!cur) return; if (chg && tab === 'edit') { flushEditor(); if (applySwaps(cur)) loadEditor(); } if (tab === 'edit') { applyEdStyle(); $$('.eb', ED).forEach(label); drawChips(); } preview(); }
   function drawChips() {
