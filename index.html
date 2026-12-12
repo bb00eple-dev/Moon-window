@@ -207,6 +207,7 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .ed .cn-ed { pointer-events: none; font-size: 14px; }
 .ed .cn-ed p { margin: 0 !important; }
 .ed .cn-ed .mwl-call-ln p + p { margin-top: .35em !important; }
+.num.ff select { height: 30px; max-width: 150px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; padding: 0 6px; }
 .typo-row { padding: 8px 0; border-top: 1px solid var(--rule); }
 .typo-n { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; } .typo-n small { margin-left: 6px; font-weight: 400; color: var(--muted); }
 .typo-in { display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; }
@@ -1240,6 +1241,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
             <button data-tb="undo" title="되돌리기">↶</button>
           </div>
           <div class="tb-more" hidden>
+            <span class="num ff"><em>글꼴</em><select class="tb-ff" aria-label="고른 글자 글꼴"></select></span>
             <span class="num"><em>크기</em><button data-tb="px-">−</button><input class="tb-px" type="number" inputmode="numeric" min="8" max="60" placeholder="px" aria-label="고른 글자 크기 px"><button data-tb="px+">+</button></span>
             <span class="num"><em>자간</em><button data-tb="ls-">−</button><input class="tb-ls" type="number" inputmode="decimal" step="0.01" placeholder="em" aria-label="고른 글자 자간 em"><button data-tb="ls+">+</button></span>
             <span class="num"><em>행간</em><button data-tb="lh-">−</button><input class="tb-lh" type="number" inputmode="decimal" step="0.05" placeholder="" aria-label="이 줄 행간"><button data-tb="lh+">+</button></span>
@@ -1254,7 +1256,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
           <div class="tb-row tb-vers" hidden></div>
         </div>
         <div class="ed mw-log" contenteditable="true" spellcheck="false" data-ph="원본에서 '나누기'를 누르거나 여기에 바로 쓰세요."></div>
-        <p class="hint" style="margin-top:8px">글자를 <b>드래그해서 고른 뒤</b> B·I·U·S, 색, 형광, 크기를 누르면 고른 부분에만 들어가요. 인물 칩을 누르면 커서가 있는 줄(여러 줄을 고르면 모두)이 그 사람 대사가 돼요. 상태창·구분선·사진은 누르면 고칠 수 있어요. 대사 모양·글꼴 같은 꾸밈은 '꾸밈'을 눌러 바로 여기서 바꿔요.</p>
+        <p class="hint" style="margin-top:8px">글자를 <b>드래그해서 고른 뒤</b> B·I·U·S, 색, 형광, 크기·글꼴(Aa)을 누르면 고른 부분에만 들어가요. 인물 칩을 누르면 커서가 있는 줄(여러 줄을 고르면 모두)이 그 사람 대사가 돼요. 상태창·구분선·사진은 누르면 고칠 수 있어요. 대사 모양·글꼴 같은 꾸밈은 '꾸밈'을 눌러 바로 여기서 바꿔요.</p>
         <div class="ed-links"><button data-act="find">찾아 바꾸기</button><button data-act="dropooc">OOC 모두 빼기</button><button data-act="dropempty">빈 줄 정리</button></div>
       </div>
 
@@ -2487,8 +2489,10 @@ return draw;}
     if (w.charAt(0) === '#') { var id = w.slice(1), f;
       for (i = 0; i < cs.length; i++) { if (cs[i].id === id) return { c: cs[i] }; f = faceIn(cs[i], id); if (f) return { c: cs[i], f: f };
         for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (v.id === id) return { c: cs[i], v: v }; f = faceIn(v, id); if (f) return { c: cs[i], v: v, f: f }; } } return null; }
-    for (i = 0; i < cs.length; i++) { c = cs[i]; if (c.name === w || hasIn(c.aliases, w) || hasIn(c.past, w)) return { c: c }; }
+    /* 다른 인물의 '로그 속 이름'에 적어 둔 이름이 먼저 (같은 이름으로 따로 등록된 인물이 있어도 이쪽으로) */
+    for (i = 0; i < cs.length; i++) { c = cs[i]; if (c.name !== w && hasIn(c.aliases, w)) return { c: c }; }
     for (i = 0; i < cs.length; i++) for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (hasIn(v.aliases, w)) return { c: cs[i], v: v }; }
+    for (i = 0; i < cs.length; i++) { c = cs[i]; if (c.name === w || hasIn(c.aliases, w) || hasIn(c.past, w)) return { c: c }; }
     for (i = 0; i < cs.length; i++) for (j = 0; j < vers(cs[i]).length; j++) { v = cs[i].versions[j]; if (v.name && (v.name === w || hasIn(v.past, w))) return { c: cs[i], v: v }; }
     return null;
   }
@@ -2690,7 +2694,7 @@ return draw;}
   function isOOC(t) { return /^(\*\*|__)?\s*[\[(（]\s*OOC\b/i.test(t) || /^OOC\s*[:：)\]]/i.test(t) || /^\(\(/.test(t); }
   function sayLine(t) {
     var m = /^([^|\[\]!:：()\n]{1,30}?)\s*\|\s*(["“「『][\s\S]*)$/.exec(t); if (!m) return null;
-    var name = m[1].trim().replace(/^(\*\*|__|\*)(.*)\1$/, '$2').trim();
+    var name = m[1].replace(/[\u200b-\u200d\ufeff]/g, '').trim().replace(/^(\*\*|__|\*)(.*)\1$/, '$2').trim();
     if (!name || /\bOOC\b/i.test(name) || /^[-*+>#|(（]/.test(name) || /^\d+\.\s/.test(name)) return null;
     return { name: name, text: m[2].trim() };
   }
@@ -2967,6 +2971,8 @@ function recordTemplateMarkup(type){
   var TYPO = [['narr', '지문', '지문·행동 문단'], ['say', '대사', '대사 글'], ['name', '이름', '대사 앞 이름'], ['head', '제목', '부제목·소제목'], ['ooc', 'OOC', '괄호 밖 이야기']];
   function typoCss(st, g) { var t = (st.typo || {})[g]; if (!t) return ''; var c = '', f = FONTS[t.font];
     if (f) c += 'font-family:' + f[0] + ',sans-serif;'; if (+t.lh) c += 'line-height:' + (+t.lh) + ';'; if (t.ls !== undefined && t.ls !== '' && t.ls !== null && !isNaN(+t.ls)) c += 'letter-spacing:' + (+t.ls) + 'em;'; return c; }
+  /* 고른 글자만 다른 글꼴 (data-ff) → 쓴 글꼴만 불러오기 */
+  function ffCss(html, st) { var seen = {}, c = '', re = /data-ff="([\w-]+)"/g, m; while ((m = re.exec(html || ''))) { var k = m[1], f = FONTS[k]; if (f && !seen[k] && k !== (st && st.font) && !((st && st.typo) && Object.keys(st.typo).some(function (g) { return st.typo[g] && st.typo[g].font === k; }))) { seen[k] = 1; c += "@import url('" + fontUrl(f) + "');"; } } return c; }
   function typoFontCss(st) { var seen = {}, c = ''; Object.keys(st.typo || {}).forEach(function (g) { var k = (st.typo[g] || {}).font, f = FONTS[k]; if (f && !seen[k] && k !== st.font) { seen[k] = 1; c += "@import url('" + fontUrl(f) + "');"; } }); return c; }
   function hudGap(st) { var t = st.hudMt, b = st.hudMb, c = ''; if (t != null && +t !== 14) c += 'margin-top:' + (+t) + 'px;'; if (b != null && +b !== 26) c += 'margin-bottom:' + (+b) + 'px;'; return c; }
   function hrGap(st) { var t = st.hrMt, b = st.hrMb, c = ''; if (t != null && +t !== 2) c += 'margin-top:' + (+t) + 'em;'; if (b != null && +b !== 2) c += 'margin-bottom:' + (+b) + 'em;'; return c; }
@@ -3063,7 +3069,7 @@ function recordTemplateMarkup(type){
     }
     out.push(bodyHTML);
     out.push('</div>');
-    var css = hudFontCss() + (fi.css || '') + typoFontCss(st) + (st.withCss || full ? '\n' + CSS_MWL + '\n' + CSS_HUD : '');
+    var css = hudFontCss() + (fi.css || '') + typoFontCss(st) + ffCss(bodyHTML, st) + (st.withCss || full ? '\n' + CSS_MWL + '\n' + CSS_HUD : '');
     var body = (css.trim() ? '<style>' + css + '</style>\n' : '') + out.join('\n');
     if (st.bg === 'night') body = '<div class="mode-night" style="background:#1c1e2a;color:#efe5d6;padding:24px 20px;border-radius:14px;">' + body + '</div>';
     if (!full) return body;
@@ -3260,6 +3266,19 @@ function recordTemplateMarkup(type){
     });
     restore(); $('.tb-ls').value = v; onEdInput();
   }
+  function setFf(key) {   // 고른 글자만 글꼴. '' = 원래대로 (로그 글꼴 → 스킨 글꼴)
+    if (!needSel()) { $('.tb-ff').value = ''; return; } var f = FONTS[key]; exec('fontSize', '7', false);
+    $$('font[size="7"]', ED).forEach(function (fo) {
+      var sp = el('span'); if (f) { sp.style.fontFamily = f[0] + ', sans-serif'; sp.setAttribute('data-ff', key); }
+      while (fo.firstChild) sp.appendChild(fo.firstChild); fo.parentNode.replaceChild(sp, fo);
+      $$('[data-ff],[style]', sp).forEach(function (x) { x.style.fontFamily = ''; x.removeAttribute('data-ff'); if (!x.getAttribute('style')) x.removeAttribute('style'); });
+      var par = sp.parentNode;
+      while (par && par !== ED && par.tagName === 'SPAN' && par.childNodes.length === 1 && par.getAttribute('data-ff')) { par.style.fontFamily = sp.style.fontFamily; if (f) par.setAttribute('data-ff', key); else par.removeAttribute('data-ff'); if (!par.getAttribute('style')) par.removeAttribute('style'); var fr = document.createDocumentFragment(); while (sp.firstChild) fr.appendChild(sp.firstChild); par.replaceChild(fr, sp); sp = par; par = sp.parentNode; }
+      if (!f && !sp.attributes.length) { var fr2 = document.createDocumentFragment(), a = fr2.appendChild(document.createTextNode('')); while (sp.firstChild) fr2.appendChild(sp.firstChild); sp.parentNode.replaceChild(fr2, sp); var r0 = document.createRange(); r0.setStartAfter(a); savedRange = r0; return; }
+      var r = document.createRange(); r.selectNodeContents(sp); savedRange = r;
+    });
+    if (f) injectFont("@import url('" + fontUrl(f) + "');"); restore(); onEdInput(); toast(f ? '고른 글자 글꼴을 바꿨어요' : '원래 글꼴로 돌렸어요');
+  }
   /* 가림: 고른 글자를 흐리게 → 블로그에서 누르면 보임. 가린 글자 안을 누르고 다시 누르면 풀림 */
   function veil() {
     if (!restore()) { toast('가릴 글자를 먼저 골라 주세요'); return; }
@@ -3400,7 +3419,7 @@ function recordTemplateMarkup(type){
     var k = e ? e.getAttribute('data-k') : 'narr'; $('.tb-kind').value = FIXED[k] ? 'narr' : k;
     syncChips();
     ['bold', 'italic', 'underline', 'strikeThrough'].forEach(function (c) { var on = false; try { on = document.queryCommandState(c); } catch (x) {} var b = $('[data-tb="' + c + '"]'); if (b) b.classList.toggle('is-on', on && !!savedRange); });
-    if (savedRange) { var n = savedRange.startContainer; if (n.nodeType === 3) n = n.parentNode; if (ED.contains(n)) { var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize); $('.tb-px').value = Math.round(fs); $('.tb-ls').value = cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) / fs * 100) / 100; } }
+    if (savedRange) { var n = savedRange.startContainer; if (n.nodeType === 3) n = n.parentNode; if (ED.contains(n)) { var ffE = n.closest('[data-ff]'); $('.tb-ff').value = ffE && ED.contains(ffE) ? ffE.getAttribute('data-ff') : ''; var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize); $('.tb-px').value = Math.round(fs); $('.tb-ls').value = cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) / fs * 100) / 100; } }
     $('.tb-lh').value = e && e.getAttribute('data-lh') ? e.getAttribute('data-lh') : cur.style.lh;
     syncAl();
   }
@@ -3839,6 +3858,7 @@ function recordTemplateMarkup(type){
     else if (k === 'md') mdConvert();
   });
   $('.tb-px').addEventListener('change', function () { var n = parseFloat(this.value); if (n) setPx(n); });
+  (function () { var se = $('.tb-ff'), src = $('[data-s="font"]'); se.innerHTML = src.innerHTML.replace('스킨 글꼴 따르기', '원래대로 (줄·로그 글꼴)'); se.value = ''; se.addEventListener('change', function () { setFf(se.value); }); })();
   $('.tb-ls').addEventListener('change', function () { var n = parseFloat(this.value); if (!isNaN(n)) setLs(n); });
   $('.tb-lh').addEventListener('change', function () { var n = parseFloat(this.value); if (n) setLh(n); });
   $('.tb-kind').addEventListener('change', function () {
@@ -4364,18 +4384,18 @@ function recordTemplateMarkup(type){
     go.addEventListener('click', function () { addName(inp.value); });
     inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) addName(inp.value); });
     add.appendChild(inp); add.appendChild(go); box.appendChild(add);
-    if (cur) {
-      var seen = []; cur.blocks.forEach(function (b) { if (b.k === 'say' && b.who && !findEntry(b.who) && seen.indexOf(b.who) < 0) seen.push(b.who); });
-      if (seen.length) {
-        var cand = el('div', 'spk-cand'); cand.appendChild(el('span', 'hint', '이 글의 대사에 나온 이름 · 누르면 등록 (이미 있는 인물의 버전이면 그 인물의 \'로그 속 이름\'에 넣어 주세요)'));
-        seen.forEach(function (n) { var x = el('button', 'spk-chip', '+ ' + n); x.addEventListener('click', function () { addName(n); }); cand.appendChild(x); });
-        box.appendChild(cand);
-      }
+    var cand = el('div', 'spk-cand'); box.appendChild(cand);
+    function drawCand() {
+      cand.innerHTML = ''; var seen = []; if (cur) cur.blocks.forEach(function (b) { if (b.k === 'say' && b.who && !findEntry(b.who) && seen.indexOf(b.who) < 0) seen.push(b.who); });
+      cand.hidden = !seen.length; if (!seen.length) return;
+      cand.appendChild(el('span', 'hint', '이 글의 대사에 나온 이름 · 누르면 등록 (이미 있는 인물의 버전이면 그 인물의 \'로그 속 이름\'에 넣어 주세요)'));
+      seen.forEach(function (n) { var x = el('button', 'spk-chip', '+ ' + n); x.addEventListener('click', function () { addName(n); }); cand.appendChild(x); });
     }
+    drawCand();
     var cs = chars();
     if (!cs.length) box.appendChild(el('p', 'hint', '아직 등록한 사람이 없어요.'));
-    var tT; function changed(redraw) { saveMeta(); clearTimeout(tT); tT = setTimeout(function () { look(true); if (redraw) drawChars(box); }, 300); }
-    function aliasesOf(f) { return f.value.split(/[,，]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+    var tT; function changed(redraw) { saveMeta(); clearTimeout(tT); tT = setTimeout(function () { look(true); if (redraw) drawChars(box); else drawCand(); }, 300); }
+    function aliasesOf(f) { return f.value.split(/[,，、]/).map(function (x) { return x.replace(/[\u200b-\u200d\ufeff]/g, '').trim(); }).filter(Boolean); }
     function faceBtn(ent, fallbackMark, onPick) {
       var face = el('button', 'chr-face'); face.type = 'button'; face.title = '프사 고르기';
       var file = el('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
@@ -4478,7 +4498,7 @@ function recordTemplateMarkup(type){
   function showSizes(st) { $('.v-hudmt').textContent = (st.hudMt != null ? +st.hudMt : 14) + 'px'; $('.v-hudmb').textContent = (st.hudMb != null ? +st.hudMb : 26) + 'px'; $('.v-hrmt').textContent = (st.hrMt != null ? +st.hrMt : 2) + '배'; $('.v-hrmb').textContent = (st.hrMb != null ? +st.hrMb : 2) + '배';
     $('.v-subfs').textContent = (+st.subFs || 1.45) + '배'; $('.v-headfs').textContent = (+st.headFs || .82) + '배'; $('.v-foldfs').textContent = (+st.foldFs || 1) + '배'; }
   function applyEdStyle() {
-    if (!cur) return; var st = cur.style, fi = fontInfo(st); injectFont(fi.css); injectFont(hudFontCss()); injectFont(typoFontCss(st));
+    if (!cur) return; var st = cur.style, fi = fontInfo(st); injectFont(fi.css); injectFont(hudFontCss()); injectFont(typoFontCss(st)); injectFont(ffCss(cur.blocks.map(function (b) { return b.html || ''; }).join(''), {}));
     ED.className = 'ed mw-log lay-' + (/^(face|novel|col|cast)$/.test(st.layout) ? st.layout : 'chip') + (st.foldStyle === 'text' ? ' fold-text' : '');
     ED.style.setProperty('--sub-fs', (+st.subFs || 1.45) + 'em'); ED.style.setProperty('--head-fs', (+st.headFs || .82) + 'em'); ED.style.setProperty('--fold-fs', (+st.foldFs || 1) + 'em');
     ED.style.fontFamily = fi.fam ? fi.fam + ',sans-serif' : (fi.cjk ? "'Pretendard', " + fi.cjk + ', sans-serif' : ''); ED.style.fontSize = st.size + 'px'; ED.style.lineHeight = st.lh; ED.style.letterSpacing = +st.ls ? (+st.ls) + 'em' : '';
