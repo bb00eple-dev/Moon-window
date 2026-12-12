@@ -276,6 +276,8 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .toast.is-on { opacity: 1; }
 html.qb-up .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 html.qb-up [data-pane=edit] { padding-bottom: 72px; }
+html.tb-away .tb { visibility: hidden; pointer-events: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.tb-away .tb-more:not([hidden]) { visibility: visible; pointer-events: auto; position: fixed; z-index: 31; left: 10px; right: var(--qb-pr, 10px); bottom: var(--qb-pb, 80px); margin: 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 14px; background: var(--bg); box-shadow: 0 6px 20px rgba(0,0,0,.1); }
 
 /* 내보내기 디자인 (1번) + 상태창 */
 .mw-log{--mwl-ring:#c4805f;--mwl-cloud:#cfc7a8;--mwl-soft:#8a7d75;--mwl-glow:rgba(243,196,176,.38);word-break:keep-all;overflow-wrap:anywhere}
@@ -301,10 +303,10 @@ html.qb-up [data-pane=edit] { padding-bottom: 72px; }
 .mode-night .mw-log .mwl-badge{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23c9a59a' stroke-width='4' stroke-dasharray='.9 1.3'/%3E%3C/svg%3E"),radial-gradient(closest-side,var(--mwl-glow) 70%,transparent 72%)}
 .mw-log .mwl-badge.empty{visibility:hidden}
 .mw-log .mwl-say>div{min-width:0;flex:1}
-.mw-log .mwl-name{font-size:.74em;font-weight:700;color:var(--mwl-ring)}
+.mw-log .mwl-name{font-size:calc(.74em * var(--mwl-nfs,1));font-weight:700;color:var(--mwl-ring)}
 .mw-log .mwl-text{white-space:pre-wrap}
 .mw-log .mwl-novel{margin:0 0 1em!important;white-space:pre-wrap}
-.mw-log .mwl-novel b{font-size:.74em;color:var(--mwl-ring);margin-right:.6em}
+.mw-log .mwl-novel b{font-size:calc(.74em * var(--mwl-nfs,1));color:var(--mwl-ring);margin-right:.6em}
 
 .mw-log em{color:var(--mwl-soft)}
 .mw-log .mwl-md{margin:0 0 1em}
@@ -326,14 +328,14 @@ html.qb-up [data-pane=edit] { padding-bottom: 72px; }
 .mw-log .rp-crop img{max-width:none!important;margin:0;border-radius:0}
 .mw-log .mwl-ooc{font-size:.86em;color:var(--mwl-soft)}
 .mw-log .mwl-chipsay{margin:0 0 .85em}
-.mw-log .mwl-chip{display:block;margin:0 0 .2em;padding:0;border:0;border-radius:0;background:none;font-size:.8em;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--mwl-ring)}
+.mw-log .mwl-chip{display:block;margin:0 0 .2em;padding:0;border:0;border-radius:0;background:none;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--mwl-ring)}
 .mw-log .mwl-chipsay .mwl-text{display:block}
 .mw-log .mwl-pf{display:flex;gap:.8em;margin:0 0 .85em}
 .mw-log .mwl-av{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;overflow:hidden;background:var(--mwl-glow);font-family:'Gowun Batang','Noto Serif KR',serif;color:var(--mwl-ring);line-height:1}
 .mw-log .mwl-av.empty{height:0!important;visibility:hidden}
 .mw-log .mwl-av img{display:block;width:100%;height:100%!important;max-width:none!important;margin:0;border-radius:0;object-fit:cover}
 .mw-log .mwl-pf>div{min-width:0;flex:1}
-.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:.8em;font-weight:700;color:inherit}
+.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;color:inherit}
 .mw-log .mw-hud.mw-fold{display:block;padding:7px 16px;margin:10px 0 16px}
 .mw-log .mw-fold>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .mw-log .mw-fold>summary::-webkit-details-marker{display:none}
@@ -393,10 +395,10 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .mw-log .mwl-raw{max-width:100%}
 .mw-log .mwl-raw img,.mw-log .mwl-raw video,.mw-log .mwl-raw iframe{max-width:100%}
 .mw-log .mwl-col{display:grid;grid-template-columns:4em 1fr;gap:0 .8em;margin:0 0 .85em}
-.mw-log .mwl-col .mwl-cn{text-align:right;font-size:.8em;font-weight:700;line-height:2.25;color:var(--mwl-ring);overflow-wrap:anywhere}
+.mw-log .mwl-col .mwl-cn{text-align:right;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;line-height:2.25;color:var(--mwl-ring);overflow-wrap:anywhere}
 .mw-log .mwl-col .mwl-text{margin:0!important}
 .mw-log .mwl-cast{margin:0 0 .85em}
-.mw-log .mwl-cast .mwl-cn{font-size:.88em;font-weight:700;color:var(--mwl-ring)}
+.mw-log .mwl-cast .mwl-cn{font-size:calc(.88em * var(--mwl-nfs,1));font-weight:700;color:var(--mwl-ring)}
 .mw-log .mwl-cast .mwl-cd{display:inline-block;width:1.2em;height:1px;margin:0 .5em;vertical-align:.32em;background:currentColor;opacity:.35}
 .mw-log .mwl-tfold{margin:1.2em 0}
 .mw-log .mwl-tfold>summary{display:flex;align-items:baseline;gap:.45em;list-style:none;cursor:pointer;font-weight:700}
@@ -837,8 +839,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .ed .eb[data-k=head] { font-size: var(--head-fs, .82em); font-weight: 700; letter-spacing: .32em; color: var(--mwl-ring, #c4805f); }
 .ed .eb[data-k=sub] { font-size: var(--sub-fs, 1.45em); font-weight: 700; letter-spacing: .02em; line-height: 1.4; padding-bottom: .35em; box-shadow: inset 0 -1px 0 #d9cdbf; margin-bottom: .3em; }
 .ed.lay-col .eb[data-k=say] { padding-left: calc(12px + 4.6em); }
-.ed.lay-col .eb[data-k=say]::before { content: attr(data-name); position: absolute; left: 12px; top: 3px; width: 3.8em; text-align: right; font: 700 .8em/2.2 var(--sans); color: var(--c, var(--ink)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-user-select: none; user-select: none; }
-.ed.lay-cast .eb[data-k=say]::before { content: attr(data-name) '  —  '; display: inline; font: 700 .88em/1 var(--sans); color: var(--c, var(--ink)); white-space: pre; -webkit-user-select: none; user-select: none; }
+.ed.lay-col .eb[data-k=say]::before { content: attr(data-name); position: absolute; left: 12px; top: 3px; width: 3.8em; text-align: right; font: 700 calc(.8em * var(--mwl-nfs, 1))/2.2 var(--sans); color: var(--c, var(--ink)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-user-select: none; user-select: none; }
+.ed.lay-cast .eb[data-k=say]::before { content: attr(data-name) '  —  '; display: inline; font: 700 calc(.88em * var(--mwl-nfs, 1))/1 var(--sans); color: var(--c, var(--ink)); white-space: pre; -webkit-user-select: none; user-select: none; }
 .ed .mwl-tfold-ed { display: flex; align-items: baseline; gap: .45em; font-weight: 700; }
 .ed .mwl-tfold-ed .mwl-tf-t { font-size: var(--fold-fs, 1em); }
 .ed .mwl-tfold-ed::before { content: ''; flex: none; width: 0; height: 0; border-style: solid; border-width: .28em 0 .28em .42em; border-color: transparent transparent transparent var(--mwl-ring, #c4805f); transform: rotate(90deg) translateX(-.1em); }
@@ -900,11 +902,11 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 /* 편집기 = 결과 모양 그대로 */
 .ed .eb[data-label]::before { font-family: var(--sans); font-style: normal; }
 .ed .eb[data-k=say] { font-style: inherit; }
-.ed.lay-chip .eb[data-k=say]::before { content: attr(data-name); display: block; margin: 0 0 .2em; font: 700 .8em/1.4 var(--sans); letter-spacing: .02em; color: var(--c, var(--mwl-ring)); -webkit-user-select: none; user-select: none; }
+.ed.lay-chip .eb[data-k=say]::before { content: attr(data-name); display: block; margin: 0 0 .2em; font: 700 calc(.8em * var(--mwl-nfs, 1))/1.4 var(--sans); letter-spacing: .02em; color: var(--c, var(--mwl-ring)); -webkit-user-select: none; user-select: none; }
 .ed.lay-face .eb[data-k=say] { min-height: calc(2.5em + 8px); padding-left: calc(12px + 3.3em); padding-top: calc(3px + 1.45em); }
 .ed.lay-face .eb[data-k=say]::before { content: attr(data-mark); position: absolute; left: 12px; top: 4px; display: grid; place-items: center; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--mwl-glow) var(--av, none) center / cover no-repeat; font: 400 1em/1 'Gowun Batang', serif; color: var(--mwl-ring); -webkit-user-select: none; user-select: none; }
 .ed.lay-face .eb[data-k=say].has-av::before { content: ''; }
-.ed.lay-face .eb[data-k=say]::after { content: attr(data-name); position: absolute; left: calc(12px + 3.3em); top: 3px; font: 700 .8em/1.6 var(--sans); color: var(--c, var(--ink)); -webkit-user-select: none; user-select: none; }
+.ed.lay-face .eb[data-k=say]::after { content: attr(data-name); position: absolute; left: calc(12px + 3.3em); top: 3px; font: 700 calc(.8em * var(--mwl-nfs, 1))/1.6 var(--sans); color: var(--c, var(--ink)); -webkit-user-select: none; user-select: none; }
 .ed.lay-novel .eb[data-k=say]::before { content: '“'; }
 .ed.lay-novel .eb[data-k=say]::after { content: '”'; }
 /* 이름표 바탕: 이름 뒤에 이름보다 낮고 조금 넓은 단색 상자 */
@@ -917,9 +919,9 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .ed.mw-log .eb[data-k=say][data-av=face] { min-height: calc(2.5em + 8px); padding-left: calc(12px + 3.3em); padding-top: calc(3px + 1.45em); }
 .ed.mw-log .eb[data-k=say][data-av=face]::before { content: attr(data-mark); position: absolute; left: 12px; top: 4px; display: grid; place-items: center; width: 2.5em; height: 2.5em; margin: 0; border-radius: 50%; background: var(--mwl-glow) var(--av, none) center / cover no-repeat; font: 400 1em/1 'Gowun Batang', serif; letter-spacing: 0; text-align: center; white-space: normal; color: var(--mwl-ring); -webkit-user-select: none; user-select: none; }
 .ed.mw-log .eb[data-k=say][data-av=face].has-av::before { content: ''; }
-.ed.mw-log .eb[data-k=say][data-av=face]::after { content: attr(data-name); position: absolute; left: calc(12px + 3.3em); top: 3px; font: 700 .8em/1.6 var(--sans); color: var(--c, var(--ink)); -webkit-user-select: none; user-select: none; }
+.ed.mw-log .eb[data-k=say][data-av=face]::after { content: attr(data-name); position: absolute; left: calc(12px + 3.3em); top: 3px; font: 700 calc(.8em * var(--mwl-nfs, 1))/1.6 var(--sans); color: var(--c, var(--ink)); -webkit-user-select: none; user-select: none; }
 .ed.mw-log .eb[data-k=say][data-av=chip] { min-height: 0; padding-left: 12px; padding-top: 3px; }
-.ed.mw-log .eb[data-k=say][data-av=chip]::before { content: attr(data-name); position: static; display: block; width: auto; height: auto; margin: 0 0 .2em; border-radius: 0; background: none; font: 700 .8em/1.4 var(--sans); letter-spacing: .02em; text-align: left; white-space: normal; color: var(--c, var(--mwl-ring)); -webkit-user-select: none; user-select: none; }
+.ed.mw-log .eb[data-k=say][data-av=chip]::before { content: attr(data-name); position: static; display: block; width: auto; height: auto; margin: 0 0 .2em; border-radius: 0; background: none; font: 700 calc(.8em * var(--mwl-nfs, 1))/1.4 var(--sans); letter-spacing: .02em; text-align: left; white-space: normal; color: var(--c, var(--mwl-ring)); -webkit-user-select: none; user-select: none; }
 .ed.mw-log .eb[data-k=say][data-av=chip]::after { content: none; }
 .tb [data-tb=av][hidden] { display: none; }
 .ed .rp-crop { cursor: pointer; margin: 4px 0; }
@@ -1454,6 +1456,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     <p class="hint" style="margin-top:6px">대사 한 줄만 프사를 넣거나 빼려면 편집에서 그 줄을 누르고 위 도구의 '프사'를 눌러요.</p>
     <span class="label" style="margin-top:14px">이름표 바탕</span>
     <div class="seg" data-seg="nameBg"><button data-v="">없음</button><button data-v="c">넣기</button></div>
+    <span class="label" style="margin-top:14px">이름표 글씨 크기 <b class="v-nfs"></b></span>
+    <input type="range" min="0.6" max="1.8" step="0.05" data-s="nameFs">
     <label class="chk"><input type="checkbox" data-s="showHead"> 제목·부제·날짜 보이기</label>
     <label class="chk"><input type="checkbox" data-s="showName"> 소설 모양에서도 이름 보이기</label>
     <label class="chk"><input type="checkbox" data-s="indent"> 본문 첫 줄 들여쓰기</label>
@@ -1472,12 +1476,12 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
       <option value="noto-sans">본고딕</option><option value="hahmlet">함렛</option><option value="song-myung">송명</option>
       <option value="ibm-plex">IBM Plex Sans</option><option value="orbit">오르빗</option><option value="diphylleia">디필레이아</option></optgroup>
       <optgroup label="도트 · 간체·번체·한자 모두"><option value="fusion-tc">퓨전 픽셀 12 · 도트 (번체 모양)</option><option value="fusion-sc">퓨전 픽셀 12 · 도트 (간체 모양)</option><option value="fusion-kr">퓨전 픽셀 12 · 도트 (한국 한자 모양)</option><option value="fusion-mono-tc">퓨전 픽셀 12 고정폭 · 도트 (번체 모양)</option><option value="fusion10-tc">퓨전 픽셀 10 · 도트 (번체 모양)</option><option value="fusion10-sc">퓨전 픽셀 10 · 도트 (간체 모양)</option><option value="fusion8-sc">퓨전 픽셀 8 · 도트 (간체 모양)</option><option value="unifont">유니폰트 16 · 도트 (거의 모든 글자)</option></optgroup>
-      <optgroup label="중국어"><option value="wenkai-tc">LXGW 문해 (번체)</option><option value="wenkai">LXGW 문해 (간체)</option><option value="noto-serif-tc">본명조 번체</option><option value="noto-sans-tc">본고딕 번체</option><option value="noto-serif-sc">본명조 간체</option><option value="noto-sans-sc">본고딕 간체</option><option value="zcool-xiaowei">ZCOOL 소미</option><option value="ma-shan-zheng">마산정 (붓글씨)</option></optgroup>
+      <optgroup label="중국어"><option value="wenkai-tc">LXGW 문해 (번체)</option><option value="wenkai">LXGW 문해 (간체)</option><option value="noto-serif-tc">본명조 번체</option><option value="noto-sans-tc">본고딕 번체</option><option value="noto-serif-sc">본명조 간체</option><option value="noto-sans-sc">본고딕 간체</option><option value="zcool-xiaowei">ZCOOL 소미</option><option value="ma-shan-zheng">마산정 (붓글씨)</option><option value="huninn">Huninn 粉圓 (둥근 번체)</option><option value="iansui">芫荽 Iansui (손글씨 번체)</option><option value="cactus-serif">Cactus Classical Serif (번체 명조)</option><option value="chocolate-sans">Chocolate Classical Sans (번체 고딕)</option><option value="chiron-sung">昭源宋體 (홍콩 명조)</option><option value="chiron-hei">昭源黑體 (홍콩 고딕)</option><option value="chiron-goround">昭源圓體 (둥근 번체)</option><option value="noto-serif-hk">본명조 홍콩</option><option value="noto-sans-hk">본고딕 홍콩</option><option value="wenkai-mono-tc">LXGW 문해 고정폭 (번체)</option><option value="lxgw-marker">LXGW 마커 고딕 (번체·간체)</option><option value="lubrifont-tc">WDXL Lubrifont (번체)</option><option value="zcool-kuaile">ZCOOL 콰이러 (발랄한 간체)</option><option value="zcool-qingke">ZCOOL 칭커황유 (굵은 간체)</option><option value="long-cang">룽창 (흘림 손글씨)</option><option value="zhi-mang-xing">즈망싱 (붓 흘림)</option><option value="liu-jian-mao-cao">류젠마오차오 (초서)</option></optgroup>
     </select>
     <span class="label">한자 · 중국어 글꼴</span>
     <select class="field" data-s="fontCjk"><option value="">따로 정하지 않기</option>
       <optgroup label="도트 · 간체·번체·한자 모두"><option value="fusion-tc">퓨전 픽셀 12 · 도트 (번체 모양)</option><option value="fusion-sc">퓨전 픽셀 12 · 도트 (간체 모양)</option><option value="fusion-kr">퓨전 픽셀 12 · 도트 (한국 한자 모양)</option><option value="fusion-mono-tc">퓨전 픽셀 12 고정폭 · 도트 (번체 모양)</option><option value="fusion10-tc">퓨전 픽셀 10 · 도트 (번체 모양)</option><option value="fusion10-sc">퓨전 픽셀 10 · 도트 (간체 모양)</option><option value="fusion8-sc">퓨전 픽셀 8 · 도트 (간체 모양)</option><option value="unifont">유니폰트 16 · 도트 (거의 모든 글자)</option></optgroup>
-      <optgroup label="일반"><option value="wenkai-tc">LXGW 문해 (번체)</option><option value="wenkai">LXGW 문해 (간체)</option><option value="noto-serif-tc">본명조 번체</option><option value="noto-sans-tc">본고딕 번체</option><option value="noto-serif-sc">본명조 간체</option><option value="noto-sans-sc">본고딕 간체</option><option value="zcool-xiaowei">ZCOOL 소미</option><option value="ma-shan-zheng">마산정 (붓글씨)</option></optgroup>
+      <optgroup label="일반"><option value="wenkai-tc">LXGW 문해 (번체)</option><option value="wenkai">LXGW 문해 (간체)</option><option value="noto-serif-tc">본명조 번체</option><option value="noto-sans-tc">본고딕 번체</option><option value="noto-serif-sc">본명조 간체</option><option value="noto-sans-sc">본고딕 간체</option><option value="zcool-xiaowei">ZCOOL 소미</option><option value="ma-shan-zheng">마산정 (붓글씨)</option><option value="huninn">Huninn 粉圓 (둥근 번체)</option><option value="iansui">芫荽 Iansui (손글씨 번체)</option><option value="cactus-serif">Cactus Classical Serif (번체 명조)</option><option value="chocolate-sans">Chocolate Classical Sans (번체 고딕)</option><option value="chiron-sung">昭源宋體 (홍콩 명조)</option><option value="chiron-hei">昭源黑體 (홍콩 고딕)</option><option value="chiron-goround">昭源圓體 (둥근 번체)</option><option value="noto-serif-hk">본명조 홍콩</option><option value="noto-sans-hk">본고딕 홍콩</option><option value="wenkai-mono-tc">LXGW 문해 고정폭 (번체)</option><option value="lxgw-marker">LXGW 마커 고딕 (번체·간체)</option><option value="lubrifont-tc">WDXL Lubrifont (번체)</option><option value="zcool-kuaile">ZCOOL 콰이러 (발랄한 간체)</option><option value="zcool-qingke">ZCOOL 칭커황유 (굵은 간체)</option><option value="long-cang">룽창 (흘림 손글씨)</option><option value="zhi-mang-xing">즈망싱 (붓 흘림)</option><option value="liu-jian-mao-cao">류젠마오차오 (초서)</option></optgroup>
     </select>
     <p class="hint" style="margin-top:6px">한글은 위 글꼴로, 한자·중국어만 이 글꼴로 보여요. '스킨 글꼴 따르기'일 때는 스킨 설정의 '한자·중국어 글꼴'이 쓰여요. 도트 글꼴은 이름에 적힌 숫자(8·10·12·16px)나 그 두 배 크기에서 가장 또렷해요. 모양만 다르고 간체·번체·한자 모두 나와요.</p>
     <textarea class="field" data-s="fontFace" rows="3" placeholder="눈누 @font-face 코드나 폰트 파일 주소 (적으면 위 선택보다 우선)" style="margin-top:8px"></textarea>
@@ -1560,10 +1564,10 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .mode-night .mw-log .mwl-badge{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23c9a59a' stroke-width='4' stroke-dasharray='.9 1.3'/%3E%3C/svg%3E"),radial-gradient(closest-side,var(--mwl-glow) 70%,transparent 72%)}
 .mw-log .mwl-badge.empty{visibility:hidden}
 .mw-log .mwl-say>div{min-width:0;flex:1}
-.mw-log .mwl-name{font-size:.74em;font-weight:700;color:var(--mwl-ring)}
+.mw-log .mwl-name{font-size:calc(.74em * var(--mwl-nfs,1));font-weight:700;color:var(--mwl-ring)}
 .mw-log .mwl-text{white-space:pre-wrap}
 .mw-log .mwl-novel{margin:0 0 1em!important;white-space:pre-wrap}
-.mw-log .mwl-novel b{font-size:.74em;color:var(--mwl-ring);margin-right:.6em}
+.mw-log .mwl-novel b{font-size:calc(.74em * var(--mwl-nfs,1));color:var(--mwl-ring);margin-right:.6em}
 
 .mw-log em{color:var(--mwl-soft)}
 .mw-log .mwl-md{margin:0 0 1em}
@@ -1585,14 +1589,14 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .mw-log .rp-crop img{max-width:none!important;margin:0;border-radius:0}
 .mw-log .mwl-ooc{font-size:.86em;color:var(--mwl-soft)}
 .mw-log .mwl-chipsay{margin:0 0 .85em}
-.mw-log .mwl-chip{display:block;margin:0 0 .2em;padding:0;border:0;border-radius:0;background:none;font-size:.8em;font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--mwl-ring)}
+.mw-log .mwl-chip{display:block;margin:0 0 .2em;padding:0;border:0;border-radius:0;background:none;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;line-height:1.4;letter-spacing:.02em;color:var(--mwl-ring)}
 .mw-log .mwl-chipsay .mwl-text{display:block}
 .mw-log .mwl-pf{display:flex;gap:.8em;margin:0 0 .85em}
 .mw-log .mwl-av{flex:none;display:grid;place-items:center;width:2.5em;height:2.5em;border-radius:50%;overflow:hidden;background:var(--mwl-glow);font-family:'Gowun Batang','Noto Serif KR',serif;color:var(--mwl-ring);line-height:1}
 .mw-log .mwl-av.empty{height:0!important;visibility:hidden}
 .mw-log .mwl-av img{display:block;width:100%;height:100%!important;max-width:none!important;margin:0;border-radius:0;object-fit:cover}
 .mw-log .mwl-pf>div{min-width:0;flex:1}
-.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:.8em;font-weight:700;color:inherit}
+.mw-log .mwl-pf .mwl-name{margin:.05em 0 .2em!important;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;color:inherit}
 .mw-log .mw-hud.mw-fold{display:block;padding:7px 16px;margin:10px 0 16px}
 .mw-log .mw-fold>summary{list-style:none;cursor:pointer;-webkit-user-select:none;user-select:none}
 .mw-log .mw-fold>summary::-webkit-details-marker{display:none}
@@ -1652,10 +1656,10 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .mw-log .mwl-raw{max-width:100%}
 .mw-log .mwl-raw img,.mw-log .mwl-raw video,.mw-log .mwl-raw iframe{max-width:100%}
 .mw-log .mwl-col{display:grid;grid-template-columns:4em 1fr;gap:0 .8em;margin:0 0 .85em}
-.mw-log .mwl-col .mwl-cn{text-align:right;font-size:.8em;font-weight:700;line-height:2.25;color:var(--mwl-ring);overflow-wrap:anywhere}
+.mw-log .mwl-col .mwl-cn{text-align:right;font-size:calc(.8em * var(--mwl-nfs,1));font-weight:700;line-height:2.25;color:var(--mwl-ring);overflow-wrap:anywhere}
 .mw-log .mwl-col .mwl-text{margin:0!important}
 .mw-log .mwl-cast{margin:0 0 .85em}
-.mw-log .mwl-cast .mwl-cn{font-size:.88em;font-weight:700;color:var(--mwl-ring)}
+.mw-log .mwl-cast .mwl-cn{font-size:calc(.88em * var(--mwl-nfs,1));font-weight:700;color:var(--mwl-ring)}
 .mw-log .mwl-cast .mwl-cd{display:inline-block;width:1.2em;height:1px;margin:0 .5em;vertical-align:.32em;background:currentColor;opacity:.35}
 .mw-log .mwl-tfold{margin:1.2em 0}
 .mw-log .mwl-tfold>summary{display:flex;align-items:baseline;gap:.45em;list-style:none;cursor:pointer;font-weight:700}
@@ -2972,7 +2976,24 @@ return draw;}
     'wenkai': ["'LXGW WenKai'", 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.1.0/style.css'],
     'noto-serif-tc': ["'Noto Serif TC'", 'Noto+Serif+TC:wght@400;700'], 'noto-sans-tc': ["'Noto Sans TC'", 'Noto+Sans+TC:wght@400;700'],
     'noto-serif-sc': ["'Noto Serif SC'", 'Noto+Serif+SC:wght@400;700'], 'noto-sans-sc': ["'Noto Sans SC'", 'Noto+Sans+SC:wght@400;700'],
-    'zcool-xiaowei': ["'ZCOOL XiaoWei'", 'ZCOOL+XiaoWei'], 'ma-shan-zheng': ["'Ma Shan Zheng'", 'Ma+Shan+Zheng']
+    'zcool-xiaowei': ["'ZCOOL XiaoWei'", 'ZCOOL+XiaoWei'], 'ma-shan-zheng': ["'Ma Shan Zheng'", 'Ma+Shan+Zheng'],
+    'huninn': ["'Huninn'", 'Huninn'],
+    'iansui': ["'Iansui'", 'Iansui'],
+    'cactus-serif': ["'Cactus Classical Serif'", 'Cactus+Classical+Serif'],
+    'chocolate-sans': ["'Chocolate Classical Sans'", 'Chocolate+Classical+Sans'],
+    'chiron-sung': ["'Chiron Sung HK'", 'Chiron+Sung+HK:wght@400;700'],
+    'chiron-hei': ["'Chiron Hei HK'", 'Chiron+Hei+HK:wght@400;700'],
+    'chiron-goround': ["'Chiron GoRound TC'", 'Chiron+GoRound+TC'],
+    'noto-serif-hk': ["'Noto Serif HK'", 'Noto+Serif+HK:wght@400;700'],
+    'noto-sans-hk': ["'Noto Sans HK'", 'Noto+Sans+HK:wght@400;700'],
+    'wenkai-mono-tc': ["'LXGW WenKai Mono TC'", 'LXGW+WenKai+Mono+TC'],
+    'lxgw-marker': ["'LXGW Marker Gothic'", 'LXGW+Marker+Gothic'],
+    'lubrifont-tc': ["'WDXL Lubrifont TC'", 'WDXL+Lubrifont+TC'],
+    'zcool-kuaile': ["'ZCOOL KuaiLe'", 'ZCOOL+KuaiLe'],
+    'zcool-qingke': ["'ZCOOL QingKe HuangYou'", 'ZCOOL+QingKe+HuangYou'],
+    'long-cang': ["'Long Cang'", 'Long+Cang'],
+    'zhi-mang-xing': ["'Zhi Mang Xing'", 'Zhi+Mang+Xing'],
+    'liu-jian-mao-cao': ["'Liu Jian Mao Cao'", 'Liu+Jian+Mao+Cao']
   };
   function fontUrl(f) { return /^https?:/.test(f[1]) ? f[1] : 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap'; }
   function fontInfo(st) {
@@ -3255,7 +3276,7 @@ function recordTemplateMarkup(type){
   function render0(p, full) {
     var st = p.style, fi = fontInfo(st), out = []; AVS = {};
     try { var bodyHTML = blocksHTML(p, p.blocks); } finally { var avMap = AVS; AVS = null; }
-    var inner = Object.keys(avMap).map(function (k) { return k + ':url(' + avMap[k] + ');'; }).join('') + (fi.fam ? 'font-family:' + fi.fam + ',sans-serif;' : '') + 'font-size:' + st.size + 'px;line-height:' + st.lh + ';' + (+st.ls ? 'letter-spacing:' + (+st.ls) + 'em;' : '');
+    var inner = Object.keys(avMap).map(function (k) { return k + ':url(' + avMap[k] + ');'; }).join('') + (fi.fam ? 'font-family:' + fi.fam + ',sans-serif;' : '') + 'font-size:' + st.size + 'px;line-height:' + st.lh + ';' + (+st.ls ? 'letter-spacing:' + (+st.ls) + 'em;' : '') + (+st.nameFs && +st.nameFs !== 1 ? '--mwl-nfs:' + (+st.nameFs) + ';' : '');
     out.push('<div class="mw-log' + (p.theme === 'sea' ? ' mw-sea' : '') + (st.nameBg ? ' mwl-nb mwl-nb-c' : '') + '" style="' + inner + '">');
     var sub = [p.date, p.kind === 'excerpt' && p.credit ? p.credit : ''].filter(Boolean).join(' · ');
     /* 글 명은 이 앱 안의 저장 이름이라 본문에 넣지 않음 */
@@ -4029,7 +4050,7 @@ function recordTemplateMarkup(type){
     if (dir < 0) { var prev = first.previousElementSibling; if (!prev) { toast('맨 위예요'); return; } prev.before.apply(prev, list); }
     else { var next = last.nextElementSibling; if (!next) { toast('맨 아래예요'); return; } next.after.apply(next, list); }
     flushEditor(); markFold(); markCur(); restore();
-    var r = first.getBoundingClientRect(); if (r.top < 140 || r.bottom > innerHeight - 40) first.scrollIntoView({ block: 'center' });
+    var r = first.getBoundingClientRect(), away = d.classList.contains('tb-away'); if (r.top < (away ? 70 : 140) || r.bottom > innerHeight - (away ? 90 : 40)) first.scrollIntoView({ block: 'center' });
   }
   function openToc() {
     flushEditor(); var body = $('.pop-body'); body.innerHTML = '';
@@ -4762,7 +4783,7 @@ function recordTemplateMarkup(type){
   function applyEdStyle() {
     if (!cur) return; var st = cur.style, fi = fontInfo(st); injectFont(fi.css); injectFont(hudFontCss()); injectFont(typoFontCss(st)); injectFont(ffCss(cur.blocks.map(function (b) { return b.html || ''; }).join(''), {}));
     ED.className = 'ed mw-log lay-' + (/^(face|novel|col|cast)$/.test(st.layout) ? st.layout : 'chip') + (st.foldStyle === 'text' ? ' fold-text' : '') + (cur && cur.theme === 'sea' ? ' mw-sea' : '') + (st.nameBg ? ' mwl-nb mwl-nb-c' : '');
-    ED.style.setProperty('--sub-fs', (+st.subFs || 1.45) + 'em'); ED.style.setProperty('--head-fs', (+st.headFs || .82) + 'em'); ED.style.setProperty('--fold-fs', (+st.foldFs || 1) + 'em');
+    ED.style.setProperty('--sub-fs', (+st.subFs || 1.45) + 'em'); ED.style.setProperty('--head-fs', (+st.headFs || .82) + 'em'); ED.style.setProperty('--fold-fs', (+st.foldFs || 1) + 'em'); ED.style.setProperty('--mwl-nfs', +st.nameFs || 1);
     ED.style.fontFamily = fi.fam ? fi.fam + ',sans-serif' : (fi.cjk ? "'Pretendard', " + fi.cjk + ', sans-serif' : ''); ED.style.fontSize = st.size + 'px'; ED.style.lineHeight = st.lh; ED.style.letterSpacing = +st.ls ? (+st.ls) + 'em' : '';
     edFmt.textContent = '.ed em,.ed .eb[data-k=act]{' + fmtDecl('em', true) + '}.ed .eb[data-k=say]{' + fmtDecl('dlg') + '}.ed strong{' + fmtDecl('strong', true) + '}.ed blockquote{' + fmtDecl('bq') + '}.ed .eb[data-k=head]{' + fmtDecl('h', true) + '}.ed code{' + fmtDecl('code') + '}' +
       (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '') + typoEdCss(st);
@@ -4817,7 +4838,7 @@ function recordTemplateMarkup(type){
     var st = cur.style;
     $$('[data-seg]').forEach(function (g) { var k = g.getAttribute('data-seg'); $$('button', g).forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-v') === (k === 'layout' && st[k] === 'script' ? 'chip' : st[k] == null ? '' : String(st[k]))); }); });
     $$('[data-s]').forEach(function (f) { var k = f.getAttribute('data-s'); if (f.type === 'checkbox') f.checked = !!st[k]; else f.value = st[k]; });
-    $('.v-size').textContent = st.size + 'px'; $('.v-lh').textContent = st.lh; $('.v-ls').textContent = (+st.ls || 0) + 'em'; showSizes(st); drawFmt(); drawTypo(); drawChars($('.dsheet .chars')); drawHud(); drawHudType(); drawPresets();
+    $('[data-s="nameFs"]').value = +st.nameFs || 1; $('.v-nfs').textContent = (+st.nameFs || 1) + '배'; $('.v-size').textContent = st.size + 'px'; $('.v-lh').textContent = st.lh; $('.v-ls').textContent = (+st.ls || 0) + 'em'; showSizes(st); drawFmt(); drawTypo(); drawChars($('.dsheet .chars')); drawHud(); drawHudType(); drawPresets();
   }
   /* ───── 서식 저장 ───── */
   function presets() { if (!Array.isArray(meta.presets)) meta.presets = []; return meta.presets; }
@@ -4917,7 +4938,7 @@ function recordTemplateMarkup(type){
   function drawQb() {
     var q = qbCfg(), show = !!(cur && tab === 'edit' && /^#p\//.test(location.hash) && q.mode && q.items.length);
     d.classList.toggle('qb-up', show && q.mode === 'a');
-    if (!show) { if (QB) QB.hidden = true; return; }
+    if (!show) { if (QB) QB.hidden = true; d.classList.remove('tb-away'); return; }
     if (!QB) {
       QB = el('div', 'qbar'); QB.setAttribute('role', 'toolbar'); QB.setAttribute('aria-label', '단축 막대'); document.body.appendChild(QB);
       QB.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
@@ -4947,7 +4968,17 @@ function recordTemplateMarkup(type){
     if (!QB || QB.hidden) return; var vv = window.visualViewport, kb = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0, m = qbCfg().mode;
     if (m === 'a' || m === 'c') { QB.style.bottom = (kb + 16) + 'px'; QB.style.top = ''; }
     else { QB.style.bottom = ''; var y = qbCfg().y; var t = Math.max(70, Math.min(innerHeight - kb - QB.offsetHeight - 10, (y || .42) * innerHeight)); QB.style.top = t + 'px'; }
+    /* 위 도구 줄이 숨었을 때 Aa 칸은 아래에 */
+    d.style.setProperty('--qb-pb', (m === 'a' ? kb + 16 + QB.offsetHeight + 8 : kb + 16) + 'px');
+    d.style.setProperty('--qb-pr', (m === 'a' ? 10 : 70) + 'px');
+    qbAway();
   }
+  /* 단축 막대를 쓸 때: 글을 내려 위 도구 줄 자리를 지나가면 도구 줄을 숨기고 아래 막대로만 */
+  function qbAway() {
+    var on = !!(QB && !QB.hidden && tab === 'edit'), away = on && ED.getBoundingClientRect().top < -60;
+    if (away !== d.classList.contains('tb-away')) d.classList.toggle('tb-away', away);
+  }
+  addEventListener('scroll', function () { if (qbAway.r) return; qbAway.r = requestAnimationFrame(function () { qbAway.r = 0; qbAway(); }); }, { passive: true });
   function syncQb() {
     if (!QB || QB.hidden) return;
     $$('[data-q]', QB).forEach(function (b) { var id = b.getAttribute('data-q'), t = $('.tb [data-tb="' + id + '"]'); b.classList.toggle('is-on', !!(t && t.classList.contains('is-on'))); if (id === 'av') b.hidden = !!(t && t.hidden); });
@@ -5160,7 +5191,7 @@ function recordTemplateMarkup(type){
     f.addEventListener(f.type === 'checkbox' || f.tagName === 'SELECT' ? 'change' : 'input', function () {
       if (!cur) return; var k = f.getAttribute('data-s');
       cur.style[k] = f.type === 'checkbox' ? f.checked : (f.type === 'range' ? parseFloat(f.value) : f.value);
-      $('.v-size').textContent = cur.style.size + 'px'; $('.v-lh').textContent = cur.style.lh; $('.v-ls').textContent = (+cur.style.ls || 0) + 'em'; showSizes(cur.style); touch(); look();
+      $('.v-nfs').textContent = (+cur.style.nameFs || 1) + '배'; $('.v-size').textContent = cur.style.size + 'px'; $('.v-lh').textContent = cur.style.lh; $('.v-ls').textContent = (+cur.style.ls || 0) + 'em'; showSizes(cur.style); touch(); look();
       if (k === 'foldFs' && tab === 'edit') $$('.eb[data-k="fold"]', ED).forEach(function (e) { e.innerHTML = fixedView({ k: 'fold', src: e.getAttribute('data-src') }); });
     });
   });
