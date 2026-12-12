@@ -1,7 +1,7 @@
 /* 월창 기록소 — 오프라인 지원. 새 버전을 올릴 때 VERSION만 바꾸면 돼요. */
-const VERSION = 'v22-202612122030';
+const VERSION = 'v24-202612122105';
 const CACHE = 'mw-log-' + VERSION;
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './images/moon-day.jpg', './images/moon-night.jpg'];
+const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './images/moon-day.jpg', './images/moon-night.jpg', './images/sea-day.jpg', './images/sea-deep.jpg'];
 self.addEventListener('install', e => {
   /* 브라우저에 남은 예전 파일 말고 서버의 새 파일을 받아 둠 */
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => r.ok && c.put(u, r))))));
