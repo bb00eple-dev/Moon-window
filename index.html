@@ -229,6 +229,7 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .ed .cn-ed p { margin: 0 !important; }
 .ed .cn-ed .mwl-call-ln p + p { margin-top: .35em !important; }
 .num.ff .tb-ffpv { font-style: normal; font-size: 12px; line-height: 1; color: var(--muted); white-space: nowrap; margin-left: 2px; }
+.num.lg select { height: 30px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; padding: 0 6px; }
 .num.ff select { height: 30px; max-width: 150px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; padding: 0 6px; }
 .th-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .th-sel { width: auto; }
@@ -945,6 +946,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .chr-top { display: grid; grid-template-columns: 44px 1fr 50px auto; gap: 8px; align-items: center; }
 .chr-face { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--field); border: 1px solid var(--rule); font-family: var(--serif); font-size: 16px; }
 .chr-face img { width: 100%; height: 100%; object-fit: cover; }
+.chr-fonts { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.chr-fonts .chr-lfadd { margin-top: 10px; width: 100%; font-size: 13px; }
 .chr-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .chr-row > span { flex: none; width: 74px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
 .chr-row .field { flex: 1; min-width: 0; padding: 8px 10px; font-size: 13px; }
@@ -1322,6 +1325,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
         <h3>단축 막대</h3>
         <p>편집할 때 자주 쓰는 도구만 모아 화면에 띄워 둬요. 위 도구 줄은 그대로 있어요.</p>
         <div class="seg qs-mode"><button data-v="">끄기</button><button data-v="a">하단 막대</button><button data-v="b">옆 세로 막대</button><button data-v="c">접히는 동그라미</button></div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" class="qs-kb"> 키보드가 올라오면 막대도 키보드 위로 올리기</label>
+        <p class="hint">끄면 막대가 늘 화면 맨 아래에 있어요 (키보드가 떠 있으면 그 뒤에 가려져요). 켜 둬도 글꼴·언어 같은 고르기 칸을 누르는 동안에는 막대가 움직이지 않아요.</p>
         <p class="hint" style="margin-top:12px">고른 버튼 · ▲▼로 순서, ×로 빼기</p>
         <div class="qs-on"></div>
         <p class="hint" style="margin-top:14px">더할 수 있는 버튼 · 누르면 위에 더해져요</p>
@@ -1396,6 +1401,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
           </div>
           <div class="tb-more" hidden>
             <span class="num ff"><em>글꼴</em><select class="tb-ff" aria-label="고른 글자 글꼴"></select><i class="tb-ffpv" aria-hidden="true">가나다 Aa 漢字</i></span>
+            <span class="num lg"><em>언어</em><select class="tb-lang" aria-label="고른 글자 언어 (인물 외국어 글꼴용)"><option value="">자동</option><option value="zh">중국어</option><option value="yue">광둥어</option><option value="ja">일본어</option><option value="en">영어·라틴</option><option value="vi">베트남어</option><option value="ru">러시아어</option><option value="el">그리스어</option><option value="th">태국어</option><option value="ar">아랍어</option></select></span>
             <span class="num"><em>크기</em><button data-tb="px-">−</button><input class="tb-px" type="number" inputmode="numeric" min="8" max="60" placeholder="px" aria-label="고른 글자 크기 px"><button data-tb="px+">+</button></span>
             <span class="num"><em>자간</em><button data-tb="ls-">−</button><input class="tb-ls" type="number" inputmode="decimal" step="0.01" placeholder="em" aria-label="고른 글자 자간 em"><button data-tb="ls+">+</button></span>
             <span class="num"><em>행간</em><button data-tb="lh-">−</button><input class="tb-lh" type="number" inputmode="decimal" step="0.05" placeholder="" aria-label="이 줄 행간"><button data-tb="lh+">+</button></span>
@@ -1477,6 +1483,9 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
       <option value="ibm-plex">IBM Plex Sans</option><option value="orbit">오르빗</option><option value="diphylleia">디필레이아</option></optgroup>
       <optgroup label="도트 · 간체·번체·한자 모두"><option value="fusion-tc">퓨전 픽셀 12 · 도트 (번체 모양)</option><option value="fusion-sc">퓨전 픽셀 12 · 도트 (간체 모양)</option><option value="fusion-kr">퓨전 픽셀 12 · 도트 (한국 한자 모양)</option><option value="fusion-mono-tc">퓨전 픽셀 12 고정폭 · 도트 (번체 모양)</option><option value="fusion10-tc">퓨전 픽셀 10 · 도트 (번체 모양)</option><option value="fusion10-sc">퓨전 픽셀 10 · 도트 (간체 모양)</option><option value="fusion8-sc">퓨전 픽셀 8 · 도트 (간체 모양)</option><option value="unifont">유니폰트 16 · 도트 (거의 모든 글자)</option></optgroup>
       <optgroup label="중국어"><option value="wenkai-tc">LXGW 문해 (번체)</option><option value="wenkai">LXGW 문해 (간체)</option><option value="noto-serif-tc">본명조 번체</option><option value="noto-sans-tc">본고딕 번체</option><option value="noto-serif-sc">본명조 간체</option><option value="noto-sans-sc">본고딕 간체</option><option value="zcool-xiaowei">ZCOOL 소미</option><option value="ma-shan-zheng">마산정 (붓글씨)</option><option value="huninn">Huninn 粉圓 (둥근 번체)</option><option value="iansui">芫荽 Iansui (손글씨 번체)</option><option value="cactus-serif">Cactus Classical Serif (번체 명조)</option><option value="chocolate-sans">Chocolate Classical Sans (번체 고딕)</option><option value="chiron-sung">昭源宋體 (홍콩 명조)</option><option value="chiron-hei">昭源黑體 (홍콩 고딕)</option><option value="chiron-goround">昭源圓體 (둥근 번체)</option><option value="noto-serif-hk">본명조 홍콩</option><option value="noto-sans-hk">본고딕 홍콩</option><option value="wenkai-mono-tc">LXGW 문해 고정폭 (번체)</option><option value="lxgw-marker">LXGW 마커 고딕 (번체·간체)</option><option value="lubrifont-tc">WDXL Lubrifont (번체)</option><option value="zcool-kuaile">ZCOOL 콰이러 (발랄한 간체)</option><option value="zcool-qingke">ZCOOL 칭커황유 (굵은 간체)</option><option value="long-cang">룽창 (흘림 손글씨)</option><option value="zhi-mang-xing">즈망싱 (붓 흘림)</option><option value="liu-jian-mao-cao">류젠마오차오 (초서)</option></optgroup>
+      <optgroup label="일본어"><option value="noto-sans-jp">본고딕 일본어</option><option value="noto-serif-jp">본명조 일본어</option><option value="zen-maru">Zen 마루 고딕 (둥근)</option><option value="kosugi-maru">코스기 마루 (둥근)</option><option value="m-plus-rounded">M+ 라운디드</option><option value="klee-one">클레 원 (연필 손글씨)</option><option value="shippori">싯포리 명조</option><option value="zen-kurenaido">Zen 구레나이도 (붓펜)</option><option value="yomogi">요모기 (손글씨)</option><option value="dotgothic">도트 고딕 16</option></optgroup>
+      <optgroup label="영어·라틴"><option value="eb-garamond">EB Garamond (고전 세리프)</option><option value="cormorant">Cormorant Garamond</option><option value="playfair">Playfair Display</option><option value="lora">Lora</option><option value="im-fell">IM Fell English (옛 인쇄)</option><option value="caveat">Caveat (손글씨)</option><option value="dancing">Dancing Script (필기체)</option><option value="courier-prime">Courier Prime (타자기)</option><option value="special-elite">Special Elite (낡은 타자기)</option><option value="inter">Inter (고딕)</option><option value="be-vietnam">Be Vietnam Pro (베트남어)</option></optgroup>
+      <optgroup label="러시아어·태국어·아랍어"><option value="pt-serif">PT Serif (키릴)</option><option value="pt-sans">PT Sans (키릴)</option><option value="noto-sans-thai">본고딕 태국어</option><option value="sarabun">Sarabun (태국어)</option><option value="noto-naskh">Noto Naskh (아랍어)</option><option value="amiri">Amiri (아랍어 고전)</option></optgroup>
     </select>
     <span class="label">한자 · 중국어 글꼴</span>
     <select class="field" data-s="fontCjk"><option value="">따로 정하지 않기</option>
@@ -2993,7 +3002,34 @@ return draw;}
     'zcool-qingke': ["'ZCOOL QingKe HuangYou'", 'ZCOOL+QingKe+HuangYou'],
     'long-cang': ["'Long Cang'", 'Long+Cang'],
     'zhi-mang-xing': ["'Zhi Mang Xing'", 'Zhi+Mang+Xing'],
-    'liu-jian-mao-cao': ["'Liu Jian Mao Cao'", 'Liu+Jian+Mao+Cao']
+    'liu-jian-mao-cao': ["'Liu Jian Mao Cao'", 'Liu+Jian+Mao+Cao'],
+    'noto-sans-jp': ["'Noto Sans JP'", 'Noto+Sans+JP:wght@400;700'],
+    'noto-serif-jp': ["'Noto Serif JP'", 'Noto+Serif+JP:wght@400;700'],
+    'zen-maru': ["'Zen Maru Gothic'", 'Zen+Maru+Gothic:wght@400;700'],
+    'kosugi-maru': ["'Kosugi Maru'", 'Kosugi+Maru'],
+    'm-plus-rounded': ["'M PLUS Rounded 1c'", 'M+PLUS+Rounded+1c:wght@400;700'],
+    'klee-one': ["'Klee One'", 'Klee+One'],
+    'shippori': ["'Shippori Mincho'", 'Shippori+Mincho'],
+    'zen-kurenaido': ["'Zen Kurenaido'", 'Zen+Kurenaido'],
+    'yomogi': ["'Yomogi'", 'Yomogi'],
+    'dotgothic': ["'DotGothic16'", 'DotGothic16'],
+    'eb-garamond': ["'EB Garamond'", 'EB+Garamond:wght@400;700'],
+    'cormorant': ["'Cormorant Garamond'", 'Cormorant+Garamond:wght@400;700'],
+    'playfair': ["'Playfair Display'", 'Playfair+Display:wght@400;700'],
+    'lora': ["'Lora'", 'Lora:wght@400;700'],
+    'im-fell': ["'IM Fell English'", 'IM+Fell+English'],
+    'caveat': ["'Caveat'", 'Caveat:wght@400;700'],
+    'dancing': ["'Dancing Script'", 'Dancing+Script:wght@400;700'],
+    'courier-prime': ["'Courier Prime'", 'Courier+Prime:wght@400;700'],
+    'special-elite': ["'Special Elite'", 'Special+Elite'],
+    'inter': ["'Inter'", 'Inter:wght@400;700'],
+    'be-vietnam': ["'Be Vietnam Pro'", 'Be+Vietnam+Pro:wght@400;700'],
+    'pt-serif': ["'PT Serif'", 'PT+Serif:wght@400;700'],
+    'pt-sans': ["'PT Sans'", 'PT+Sans:wght@400;700'],
+    'noto-sans-thai': ["'Noto Sans Thai'", 'Noto+Sans+Thai:wght@400;700'],
+    'sarabun': ["'Sarabun'", 'Sarabun:wght@400;700'],
+    'noto-naskh': ["'Noto Naskh Arabic'", 'Noto+Naskh+Arabic:wght@400;700'],
+    'amiri': ["'Amiri'", 'Amiri:wght@400;700']
   };
   function fontUrl(f) { return /^https?:/.test(f[1]) ? f[1] : 'https://fonts.googleapis.com/css2?family=' + f[1] + '&display=swap'; }
   function fontInfo(st) {
@@ -3195,8 +3231,104 @@ function recordTemplateMarkup(type){
   var TYPO = [['narr', '지문', '지문·행동 문단'], ['say', '대사', '대사 글'], ['name', '이름', '대사 앞 이름'], ['head', '제목', '부제목·소제목'], ['ooc', 'OOC', '괄호 밖 이야기']];
   function typoCss(st, g) { var t = (st.typo || {})[g]; if (!t) return ''; var c = '', f = FONTS[t.font];
     if (f) c += 'font-family:' + f[0] + ',sans-serif;'; if (+t.lh) c += 'line-height:' + (+t.lh) + ';'; if (t.ls !== undefined && t.ls !== '' && t.ls !== null && !isNaN(+t.ls)) c += 'letter-spacing:' + (+t.ls) + 'em;'; return c; }
+
+  /* ───── 인물별 글꼴: 대사 전체 + 외국어마다 (중국어·광둥어·일본어…) ───── */
+  var LANGS = [['zh', '중국어 (한자)'], ['yue', '광둥어'], ['ja', '일본어'], ['en', '영어·라틴 문자'], ['vi', '베트남어'], ['ru', '러시아어 (키릴)'], ['el', '그리스어'], ['th', '태국어'], ['ar', '아랍어']];
+  var LANG_R = { zh: 'h', yue: 'h', ja: 'k', en: 'l', vi: 'l', ru: 'c', el: 'g', th: 't', ar: 'a' };
+  var YUE = /[嘅咗冇佢哋啲嘢喺唔咁嚟睇乜噉咩喎囉啱攰瞓揾搵畀俾嗰嚿啩㗎咪冚掂嬲餸嘥諗]/;
+  var VI = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+  function langName(k) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === k) return LANGS[i][1]; return k; }
+  function lfOf(who) {
+    var h = who && findEntry(who); if (!h) return null; var c = h.c, o = { base: FONTS[c.font] ? c.font : '', lf: {} };
+    Object.keys(c.lf || {}).forEach(function (k) { if (FONTS[c.lf[k]]) o.lf[k] = c.lf[k]; });
+    return o.base || Object.keys(o.lf).length ? o : null;
+  }
+  function lcls(cp) {
+    if ((cp >= 0x3040 && cp <= 0x30FF) || (cp >= 0x31F0 && cp <= 0x31FF) || (cp >= 0xFF65 && cp <= 0xFF9F)) return 'k';
+    if ((cp >= 0x3400 && cp <= 0x4DBF) || (cp >= 0x4E00 && cp <= 0x9FFF) || (cp >= 0xF900 && cp <= 0xFAFF) || (cp >= 0x20000 && cp <= 0x3134F) || (cp >= 0x2E80 && cp <= 0x2FDF) || (cp >= 0x31C0 && cp <= 0x31EF) || (cp >= 0x3005 && cp <= 0x3007)) return 'h';
+    if ((cp >= 0x3000 && cp <= 0x303F) || (cp >= 0xFF01 && cp <= 0xFF60)) return 'p';
+    if ((cp >= 0x41 && cp <= 0x5A) || (cp >= 0x61 && cp <= 0x7A) || (cp >= 0xC0 && cp <= 0x24F && cp !== 0xD7 && cp !== 0xF7) || (cp >= 0x1E00 && cp <= 0x1EFF)) return 'l';
+    if (cp >= 0x400 && cp <= 0x52F) return 'c';
+    if ((cp >= 0x370 && cp <= 0x3FF) || (cp >= 0x1F00 && cp <= 0x1FFF)) return 'g';
+    if (cp >= 0xE00 && cp <= 0xE7F) return 't';
+    if ((cp >= 0x600 && cp <= 0x6FF) || (cp >= 0x750 && cp <= 0x77F) || (cp >= 0xFB50 && cp <= 0xFDFF) || (cp >= 0xFE70 && cp <= 0xFEFF)) return 'a';
+    return '';
+  }
+  function lgrp(ch) { var k = lcls(ch.codePointAt(0)); return k === 'h' || k === 'k' || k === 'p' ? 'j' : k; }
+  function lfPick(lang, lf) { return lf[lang] || (lang === 'zh' ? lf.yue : lang === 'yue' ? lf.zh : lang === 'vi' ? lf.en : lang === 'en' ? lf.vi : '') || ''; }
+  function lfSpan(k, txt) { return '<span data-lf="' + k + '" style="font-family:' + FONTS[k][0] + ', sans-serif">' + txt + '</span>'; }
+  /* 내보낼 때: 글자 종류로 묶어서 그 언어 글꼴을 입힘. 한자 묶음에 가나가 있으면 일본어, 광둥어 글자가 있으면 광둥어 */
+  function lfWrap(html, cf) {
+    if (!cf || !Object.keys(cf.lf).length) return html;
+    var box = document.createElement('div'); box.innerHTML = html;
+    (function walk(node, forced) {
+      [].slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) {
+          if (n.hasAttribute('data-ff') || n.hasAttribute('data-lf')) return;
+          var fl = n.getAttribute('data-lang');
+          if (fl) { var fk = lfPick(fl, cf.lf); if (fk) { n.style.fontFamily = FONTS[fk][0] + ', sans-serif'; n.setAttribute('data-lf', fk); } walk(n, fl); return; }
+          walk(n, forced); return;
+        }
+        if (n.nodeType !== 3 || !n.data) return;
+        var chs = Array.from(n.data), runs = [], cur0 = null;
+        chs.forEach(function (ch, i) {
+          var g = lgrp(ch);
+          if (!g && cur0 && cur0.g && cur0.g !== 'j' && /[\s'’\-]/.test(ch) && chs[i + 1] && lgrp(chs[i + 1]) === cur0.g) { cur0.s += ch; return; }
+          if (cur0 && cur0.g === g) cur0.s += ch; else { cur0 = { g: g, s: ch }; runs.push(cur0); }
+        });
+        /* 한자 묶음은 문장(。！？) 단위로 다시 나눠서 따로 판단 */
+        runs = runs.reduce(function (acc, r) { if (r.g !== 'j') { acc.push(r); return acc; } (r.s.match(/[^。！？…]*[。！？…]+|[^。！？…]+$/g) || [r.s]).forEach(function (x) { acc.push({ g: 'j', s: x }); }); return acc; }, []);
+        var out = '', hit = false;
+        runs.forEach(function (r) {
+          var lang = '';
+          if (r.g === 'j') { if (forced && /^(zh|yue|ja)$/.test(forced)) lang = ''; else if (/[぀-ヿㇰ-ㇿ･-ﾟ]/.test(r.s)) lang = 'ja'; else if (Array.from(r.s).some(function (c) { return lcls(c.codePointAt(0)) === 'h'; })) lang = YUE.test(r.s) ? 'yue' : 'zh'; }
+          else if (r.g === 'l') lang = VI.test(r.s) ? 'vi' : 'en'; else if (r.g === 'c') lang = 'ru'; else if (r.g === 'g') lang = 'el'; else if (r.g === 't') lang = 'th'; else if (r.g === 'a') lang = 'ar';
+          var k = lang && lfPick(lang, cf.lf);
+          if (k) { out += lfSpan(k, esc(r.s)); hit = true; } else out += esc(r.s);
+        });
+        if (!hit) return; var t = document.createElement('span'); t.innerHTML = out; var fr = document.createDocumentFragment(); while (t.firstChild) fr.appendChild(t.firstChild); n.parentNode.replaceChild(fr, n);
+      });
+    })(box, '');
+    return box.innerHTML;
+  }
+  /* 편집 화면: 그 글자 범위만 담은 별칭 글꼴을 만들어 바로 보이게 */
+  var LFA = {}, LRANGE = { k: [[0x3040, 0x30FF], [0x31F0, 0x31FF], [0xFF65, 0xFF9F]], h: [[0x2E80, 0x2FDF], [0x3005, 0x3007], [0x31C0, 0x31EF], [0x3400, 0x4DBF], [0x4E00, 0x9FFF], [0xF900, 0xFAFF], [0x20000, 0x3134F]], l: [[0x41, 0x5A], [0x61, 0x7A], [0xC0, 0x24F], [0x1E00, 0x1EFF]], c: [[0x400, 0x52F]], g: [[0x370, 0x3FF], [0x1F00, 0x1FFF]], t: [[0xE00, 0xE7F]], a: [[0x600, 0x6FF], [0x750, 0x77F], [0xFB50, 0xFDFF], [0xFE70, 0xFEFF]] };
+  function aliasName(k, r) { return 'mwlf-' + r + '-' + k; }
+  function parseUR(v) { return v.split(',').map(function (x) { x = x.trim().replace(/^U\+/i, ''); if (x.indexOf('?') >= 0) return [parseInt(x.replace(/\?/g, '0'), 16), parseInt(x.replace(/\?/g, 'F'), 16)]; var p = x.split('-'); return [parseInt(p[0], 16), parseInt(p[1] || p[0], 16)]; }).filter(function (a) { return !isNaN(a[0]) && !isNaN(a[1]); }); }
+  function loadAlias(k, r) {
+    var id = k + '|' + r; if (LFA[id] || !window.fetch) return; LFA[id] = 'loading'; var u = fontUrl(FONTS[k]);
+    fetch(u).then(function (x) { if (!x.ok) throw 0; return x.text(); }).then(function (css) {
+      var allow = LRANGE[r], out = [];
+      css.replace(/@font-face\s*\{([^}]*)\}/g, function (m, body) {
+        var ur = /unicode-range\s*:\s*([^;}]+)/i.exec(body), list = ur ? parseUR(ur[1]) : [[0, 0x10FFFF]], clip = [];
+        list.forEach(function (a) { allow.forEach(function (b) { var lo = Math.max(a[0], b[0]), hi = Math.min(a[1], b[1]); if (lo <= hi) clip.push([lo, hi]); }); });
+        if (!clip.length) return m;
+        var nb = body.replace(/unicode-range\s*:[^;}]+;?/i, '').replace(/font-family\s*:[^;}]+;?/i, '').replace(/url\((['"]?)([^'")]+)\1\)/g, function (mm, q, p) { try { return "url('" + new URL(p, u).href + "')"; } catch (e) { return mm; } });
+        out.push("@font-face{font-family:'" + aliasName(k, r) + "';" + nb.replace(/;?\s*$/, ';') + 'unicode-range:' + clip.map(function (c) { return 'U+' + c[0].toString(16) + (c[1] !== c[0] ? '-' + c[1].toString(16) : ''); }).join(',') + '}');
+        return m;
+      });
+      if (!out.length) throw 0;
+      var st = document.createElement('style'); st.textContent = out.join('\n'); document.head.appendChild(st); LFA[id] = 'ok';
+      clearTimeout(loadAlias.t); loadAlias.t = setTimeout(function () { if (tab === 'edit' && cur) applyEdStyle(); }, 60);
+    }).catch(function () { LFA[id] = 'fail'; });
+  }
+  function charEdCss(fi) {
+    var c = '', imp = '', seen = {};
+    chars().forEach(function (ch) {
+      var cf = lfOf('#' + ch.id); if (!cf) return;
+      var ids = [ch.id]; faces(ch).forEach(function (f) { ids.push(f.id); }); vers(ch).forEach(function (v) { ids.push(v.id); (v.faces || []).forEach(function (f) { ids.push(f.id); }); });
+      var sel = ids.map(function (id) { return '.ed .eb[data-k=say][data-who="#' + id + '"]'; });
+      var stack = [], tail = [], usedR = {};
+      ['ja', 'zh', 'yue', 'en', 'vi', 'ru', 'el', 'th', 'ar'].forEach(function (lg) { var k = cf.lf[lg]; if (!k) return; var r = LANG_R[lg]; if (usedR[r]) return; usedR[r] = 1; loadAlias(k, r); if (LFA[k + '|' + r] === 'ok') stack.push("'" + aliasName(k, r) + "'"); else tail.push(FONTS[k][0]); });
+      var base = cf.base ? FONTS[cf.base][0] : (fi && fi.fam ? fi.fam : "'Pretendard'");
+      c += sel.join(',') + '{font-family:' + stack.concat([base], tail).join(', ') + ', sans-serif}';
+      Object.keys(cf.lf).forEach(function (lg) { c += sel.map(function (x) { return x + ' [data-lang=' + lg + ']'; }).join(',') + '{font-family:' + FONTS[cf.lf[lg]][0] + ', sans-serif}'; });
+      [cf.base].concat(Object.keys(cf.lf).map(function (k) { return cf.lf[k]; })).forEach(function (k) { if (k && !seen[k]) { seen[k] = 1; imp += "@import url('" + fontUrl(FONTS[k]) + "');"; } });
+    });
+    if (imp) injectFont(imp); return c;
+  }
   /* 고른 글자만 다른 글꼴 (data-ff) → 쓴 글꼴만 불러오기 */
-  function ffCss(html, st) { var seen = {}, c = '', re = /data-ff="([\w-]+)"/g, m; while ((m = re.exec(html || ''))) { var k = m[1], f = FONTS[k]; if (f && !seen[k] && k !== (st && st.font) && !((st && st.typo) && Object.keys(st.typo).some(function (g) { return st.typo[g] && st.typo[g].font === k; }))) { seen[k] = 1; c += "@import url('" + fontUrl(f) + "');"; } } return c; }
+  function ffCss(html, st) { var seen = {}, c = '', re = /data-(?:ff|lf)="([\w-]+)"/g, m; while ((m = re.exec(html || ''))) { var k = m[1], f = FONTS[k]; if (f && !seen[k] && k !== (st && st.font) && !((st && st.typo) && Object.keys(st.typo).some(function (g) { return st.typo[g] && st.typo[g].font === k; }))) { seen[k] = 1; c += "@import url('" + fontUrl(f) + "');"; } } return c; }
   function typoFontCss(st) { var seen = {}, c = ''; Object.keys(st.typo || {}).forEach(function (g) { var k = (st.typo[g] || {}).font, f = FONTS[k]; if (f && !seen[k] && k !== st.font) { seen[k] = 1; c += "@import url('" + fontUrl(f) + "');"; } }); return c; }
   function hudGap(st) { var t = st.hudMt, b = st.hudMb, c = ''; if (t != null && +t !== 14) c += 'margin-top:' + (+t) + 'px;'; if (b != null && +b !== 26) c += 'margin-bottom:' + (+b) + 'px;'; return c; }
   function hrGap(st) { var t = st.hrMt, b = st.hrMb, c = ''; if (t != null && +t !== 2) c += 'margin-top:' + (+t) + 'em;'; if (b != null && +b !== 2) c += 'margin-bottom:' + (+b) + 'em;'; return c; }
@@ -3222,6 +3354,7 @@ function recordTemplateMarkup(type){
       if (!hasBody(b)) return;
       var html = b.html || '';
       if (b.k === 'say') {
+        var cf = lfOf(b.who); if (cf) { html = lfWrap(html, cf); if (cf.base) html = lfSpan(cf.base, html); }
         var c = findChar(b.who), nm = c ? c.name : (/^#/.test(b.who || '') ? '' : (b.who || '')), name = esc(nm), mark = c ? (c.mark || nm.charAt(0)) : nm.charAt(0);
         var col = c && normHex(c.color), tyN = typoCss(st, 'name'), tyS = typoCss(st, 'say'), nameStyle = col || tyN ? ' style="' + (col ? 'color:' + col + ';' : '') + tyN + '"' : '';
         var text = addCss('<p class="mwl-text"' + (b.q ? ' data-dlg="1"' : '') + '>' + html + '</p>', tyS), lay = b.av === 'face' ? 'face' : b.av === 'chip' ? 'chip' : st.layout;
@@ -3491,7 +3624,22 @@ function recordTemplateMarkup(type){
     });
     restore(); $('.tb-ls').value = v; onEdInput();
   }
-  var ffKeep = null;
+  var ffKeep = null, lgKeep = null;
+  /* 고른 글자 언어 정하기 (인물 외국어 글꼴이 그 언어로 들어감) */
+  function setLang(v) {
+    if ((!savedRange || savedRange.collapsed) && lgKeep) savedRange = lgKeep; lgKeep = null;
+    if (!needSel()) { $('.tb-lang').value = ''; return; }
+    var n0 = savedRange.commonAncestorContainer; if (n0.nodeType === 3) n0 = n0.parentNode; var anc = n0.closest && n0.closest('[data-lang]');
+    if (anc && ED.contains(anc) && !v) { var fr = document.createDocumentFragment(); while (anc.firstChild) fr.appendChild(anc.firstChild); anc.parentNode.replaceChild(fr, anc); onEdInput(); toast('언어를 자동으로 돌렸어요'); return; }
+    exec('fontSize', '7', false);
+    $$('font[size="7"]', ED).forEach(function (fo) {
+      var sp = el('span'); while (fo.firstChild) sp.appendChild(fo.firstChild); fo.parentNode.replaceChild(sp, fo);
+      $$('[data-lang]', sp).forEach(function (x) { x.removeAttribute('data-lang'); if (x.tagName === 'SPAN' && !x.attributes.length) { while (x.firstChild) x.parentNode.insertBefore(x.firstChild, x); x.remove(); } });
+      if (v) { sp.setAttribute('data-lang', v); var r = document.createRange(); r.selectNodeContents(sp); savedRange = r; }
+      else { var a = document.createTextNode(''); sp.parentNode.insertBefore(a, sp); while (sp.firstChild) sp.parentNode.insertBefore(sp.firstChild, sp); sp.remove(); }
+    });
+    restore(); onEdInput(); toast(v ? '고른 글자를 ' + langName(v) + '(으)로 정했어요' : '언어를 자동으로 돌렸어요');
+  }
   function setFf(key) {   // 고른 글자만 글꼴. '' = 원래대로 (로그 글꼴 → 스킨 글꼴)
     if ((!savedRange || savedRange.collapsed) && ffKeep) savedRange = ffKeep; ffKeep = null;
     if (!needSel()) { $('.tb-ff').value = ''; ffLabel(); return; } var f = FONTS[key]; exec('fontSize', '7', false);
@@ -3656,7 +3804,7 @@ function recordTemplateMarkup(type){
     var k = e ? e.getAttribute('data-k') : 'narr'; $('.tb-kind').value = FIXED[k] ? 'narr' : k;
     syncChips();
     ['bold', 'italic', 'underline', 'strikeThrough'].forEach(function (c) { var on = false; try { on = document.queryCommandState(c); } catch (x) {} var b = $('[data-tb="' + c + '"]'); if (b) b.classList.toggle('is-on', on && !!savedRange); });
-    if (savedRange) { var n = savedRange.startContainer; if (n.nodeType === 3) n = n.parentNode; if (ED.contains(n)) { var ffE = n.closest('[data-ff]'); $('.tb-ff').value = ffE && ED.contains(ffE) ? ffE.getAttribute('data-ff') : ''; var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize); $('.tb-px').value = Math.round(fs); $('.tb-ls').value = cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) / fs * 100) / 100; } }
+    if (savedRange) { var n = savedRange.startContainer; if (n.nodeType === 3) n = n.parentNode; if (ED.contains(n)) { var lgE = n.closest('[data-lang]'); $('.tb-lang').value = lgE && ED.contains(lgE) ? lgE.getAttribute('data-lang') : ''; var ffE = n.closest('[data-ff]'); $('.tb-ff').value = ffE && ED.contains(ffE) ? ffE.getAttribute('data-ff') : ''; var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize); $('.tb-px').value = Math.round(fs); $('.tb-ls').value = cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) / fs * 100) / 100; } }
     $('.tb-lh').value = e && e.getAttribute('data-lh') ? e.getAttribute('data-lh') : cur.style.lh;
     syncAl(); ffLabel(); syncQb();
   }
@@ -4139,6 +4287,9 @@ function recordTemplateMarkup(type){
     function keep() { if (savedRange && !savedRange.collapsed && ED.contains(savedRange.commonAncestorContainer)) ffKeep = savedRange.cloneRange(); }
     ['pointerdown', 'touchstart', 'mousedown', 'focus'].forEach(function (ev) { se.addEventListener(ev, keep, { passive: true }); });
     se.addEventListener('input', ffLabel);
+    var lg = $('.tb-lang'); lg.addEventListener('change', function () { setLang(lg.value); });
+    function keep2() { if (savedRange && !savedRange.collapsed && ED.contains(savedRange.commonAncestorContainer)) lgKeep = savedRange.cloneRange(); }
+    ['pointerdown', 'touchstart', 'mousedown', 'focus'].forEach(function (ev) { lg.addEventListener(ev, keep2, { passive: true }); });
   })();
   /* 글꼴 고르기 옆 견본: 지금 고른(또는 커서가 있는) 글꼴로 */
   function ffLabel() { var se = $('.tb-ff'), pv = $('.tb-ffpv'); if (!se || !pv) return; var f = FONTS[se.value]; if (f) injectFont("@import url('" + fontUrl(f) + "');"); pv.style.fontFamily = f ? f[0] + ', sans-serif' : ''; }
@@ -4677,6 +4828,7 @@ function recordTemplateMarkup(type){
     drawCand();
     var cs = chars();
     if (!cs.length) box.appendChild(el('p', 'hint', '아직 등록한 사람이 없어요.'));
+    if (cs.some(function (c) { return c.font || c.lf; })) { var ra = el('button', 'btn', '모든 인물 글꼴 기본으로'); ra.type = 'button'; ra.addEventListener('click', function () { if (!confirm('모든 등장인물의 대사 글꼴·외국어 글꼴을 기본으로 돌릴까요?')) return; cs.forEach(function (c) { delete c.font; delete c.lf; }); saveMeta(); drawChars(box); look(true); toast('모든 인물 글꼴을 기본으로 돌렸어요'); }); var rb = el('div', 'btns chr-resetall'); rb.appendChild(ra); box.appendChild(rb); }
     var tT; function changed(redraw) { saveMeta(); clearTimeout(tT); tT = setTimeout(function () { look(true); if (redraw) drawChars(box); else drawCand(); }, 300); }
     function aliasesOf(f) { return f.value.split(/[,，、]/).map(function (x) { return x.replace(/[\u200b-\u200d\ufeff]/g, '').trim(); }).filter(Boolean); }
     function faceBtn(ent, fallbackMark, onPick) {
@@ -4706,6 +4858,25 @@ function recordTemplateMarkup(type){
       var bt = el('div', 'btns'); bt.appendChild(ad); w.appendChild(bt); return w;
     }
     function c0(ent) { var h = findEntry('#' + ent.id); return h ? h.c.id : chrOpen; }
+    /* 인물 글꼴: 대사 전체 한 번에 + 외국어마다 따로 */
+    function fontBox(c) {
+      var w = el('div', 'chr-fonts'); w.appendChild(el('span', 'chr-vh', '글꼴 · 이 인물 대사 전체에 한 번에 (버전·표정 포함). 외국어 글꼴은 그 글자에만 들어가요'));
+      var src = $('[data-s="font"]').innerHTML;
+      function sel(val, first, onCh) { var x = el('select', 'field'); x.innerHTML = src.replace(/<option value="">[^<]*<\/option>/, '<option value="">' + first + '</option>'); x.value = val || ''; x.addEventListener('change', function () { onCh(x.value); }); return x; }
+      w.appendChild(row('대사 글꼴', sel(c.font, '기본 (기록 글꼴 따르기)', function (v) { if (v) c.font = v; else delete c.font; changed(); })));
+      var L = c.lf || {};
+      LANGS.forEach(function (lg) {
+        if (!(lg[0] in L)) return;
+        var r = row(lg[1], sel(L[lg[0]], '글꼴 고르기', function (v) { c.lf[lg[0]] = v; changed(); }));
+        var x = el('button', 'chr-del', '빼기'); x.type = 'button'; x.addEventListener('click', function () { delete c.lf[lg[0]]; if (!Object.keys(c.lf).length) delete c.lf; chrOpen = c.id; changed(true); }); r.appendChild(x); w.appendChild(r);
+      });
+      var rest = LANGS.filter(function (lg) { return !(lg[0] in L); });
+      if (rest.length) { var ad = el('select', 'field chr-lfadd'); ad.innerHTML = '<option value="">＋ 외국어 글꼴 더하기</option>' + rest.map(function (lg) { return '<option value="' + lg[0] + '">' + lg[1] + '</option>'; }).join('');
+        ad.addEventListener('change', function () { if (!ad.value) return; c.lf = c.lf || {}; c.lf[ad.value] = ''; chrOpen = c.id; changed(true); }); w.appendChild(ad); }
+      if ('yue' in L || 'zh' in L) w.appendChild(el('p', 'hint', '광둥어는 嘅·咗·佢·哋·唔 같은 광둥어 글자가 든 문장을 알아봐요. 둘 다 정하면 나머지 한자는 중국어 글꼴로 나가요. 잘못 알아본 곳은 편집에서 그 글자를 고르고 Aa → 언어로 정해 주세요.'));
+      if (c.font || c.lf) { var rs = el('button', 'btn', '이 인물 글꼴 모두 기본으로'); rs.type = 'button'; rs.addEventListener('click', function () { delete c.font; delete c.lf; chrOpen = c.id; changed(true); toast('기본 글꼴로 돌렸어요'); }); var bb = el('div', 'btns'); bb.appendChild(rs); w.appendChild(bb); }
+      return w;
+    }
     function row(label, node) { var r = el('div', 'chr-row'); r.appendChild(el('span', null, label)); r.appendChild(node); return r; }
     function rename(ent, f) { f.addEventListener('change', function () { var old = f.dataset.old || ''; if (old && old !== ent.name) { ent.past = (ent.past || []).filter(function (x) { return x !== ent.name; }); if (ent.past.indexOf(old) < 0) ent.past.push(old); } f.dataset.old = ent.name || ''; changed(); }); f.dataset.old = ent.name || ''; }
     cs.forEach(function (c) {
@@ -4730,6 +4901,7 @@ function recordTemplateMarkup(type){
       al.addEventListener('input', function () { c.aliases = aliasesOf(al); ta.textContent = '로그 속 이름: ' + (c.aliases.join(', ') || '없음'); changed(); });
       body.appendChild(row('로그 속 이름', al));
       body.appendChild(row('이름 색', colorField((c.name || '') + ' 이름 색', c.color, function (v) { if (v) c.color = v; else delete c.color; changed(); })));
+      body.appendChild(fontBox(c));
       var url = el('input', 'field'); url.placeholder = 'https://… · 동그라미를 누르면 폰 사진'; url.value = /^https?:/.test(c.avatar || '') ? c.avatar : '';
       url.addEventListener('input', function () { var v = url.value.trim(); if (/^https?:\/\/\S+$/.test(v)) c.avatar = v; else if (!v && /^https?:/.test(c.avatar || '')) delete c.avatar; face.draw(); changed(); });
       var clr = el('button', 'chr-del', '프사 지우기'); clr.addEventListener('click', function () { delete c.avatar; url.value = ''; face.draw(); changed(); });
@@ -4786,7 +4958,7 @@ function recordTemplateMarkup(type){
     ED.style.setProperty('--sub-fs', (+st.subFs || 1.45) + 'em'); ED.style.setProperty('--head-fs', (+st.headFs || .82) + 'em'); ED.style.setProperty('--fold-fs', (+st.foldFs || 1) + 'em'); ED.style.setProperty('--mwl-nfs', +st.nameFs || 1);
     ED.style.fontFamily = fi.fam ? fi.fam + ',sans-serif' : (fi.cjk ? "'Pretendard', " + fi.cjk + ', sans-serif' : ''); ED.style.fontSize = st.size + 'px'; ED.style.lineHeight = st.lh; ED.style.letterSpacing = +st.ls ? (+st.ls) + 'em' : '';
     edFmt.textContent = '.ed em,.ed .eb[data-k=act]{' + fmtDecl('em', true) + '}.ed .eb[data-k=say]{' + fmtDecl('dlg') + '}.ed strong{' + fmtDecl('strong', true) + '}.ed blockquote{' + fmtDecl('bq') + '}.ed .eb[data-k=head]{' + fmtDecl('h', true) + '}.ed code{' + fmtDecl('code') + '}' +
-      (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '') + typoEdCss(st);
+      (st.indent ? '.ed .eb[data-k=narr] p,.ed .eb[data-k=narr]:not(:has(p)){text-indent:1em}' : '') + typoEdCss(st) + charEdCss(fi);
   }
   /* 부분마다 정한 글꼴·줄 간격·자간을 편집 화면에도 바로 보이게 */
   function typoEdCss(st) {
@@ -4952,8 +5124,9 @@ function recordTemplateMarkup(type){
       QB.addEventListener('pointermove', function (e) { if (grip !== e.pointerId) return; var t = Math.max(70, Math.min(innerHeight - QB.offsetHeight - 10, top0 + e.clientY - gy0)); QB.style.top = t + 'px'; });
       function end(e) { if (grip !== e.pointerId) return; grip = null; qbCfg().y = (parseFloat(QB.style.top) || 0) / innerHeight; saveMeta(); }
       QB.addEventListener('pointerup', end); QB.addEventListener('pointercancel', end);
-      if (window.visualViewport) { visualViewport.addEventListener('resize', qbPlace); visualViewport.addEventListener('scroll', qbPlace); }
-      addEventListener('resize', qbPlace);
+      function later() { clearTimeout(later.t); later.t = setTimeout(qbPlace, 160); }
+      if (window.visualViewport) { visualViewport.addEventListener('resize', later); visualViewport.addEventListener('scroll', later); }
+      addEventListener('resize', later);
     }
     QB.className = 'qbar qb-' + q.mode + (QB.classList.contains('is-open') ? ' is-open' : '');
     var h = '';
@@ -4965,7 +5138,7 @@ function recordTemplateMarkup(type){
     qbPlace(); syncQb();
   }
   function qbPlace() {
-    if (!QB || QB.hidden) return; var vv = window.visualViewport, kb = vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0, m = qbCfg().mode;
+    if (!QB || QB.hidden || qbLock) return; var vv = window.visualViewport, kb = vv && !qbCfg().nokb ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0, m = qbCfg().mode;
     if (m === 'a' || m === 'c') { QB.style.bottom = (kb + 16) + 'px'; QB.style.top = ''; }
     else { QB.style.bottom = ''; var y = qbCfg().y; var t = Math.max(70, Math.min(innerHeight - kb - QB.offsetHeight - 10, (y || .42) * innerHeight)); QB.style.top = t + 'px'; }
     /* 위 도구 줄이 숨었을 때 Aa 칸은 아래에 */
@@ -4986,6 +5159,7 @@ function recordTemplateMarkup(type){
   function drawQs() {
     var q = qbCfg(), on = $('.qs-on'), all = $('.qs-all');
     $$('.qs-mode button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-v') === (q.mode || '')); });
+    $('.qs-kb').checked = !q.nokb;
     on.innerHTML = ''; all.innerHTML = '';
     if (!q.items.length) on.appendChild(el('p', 'none', '아직 고른 버튼이 없어요.'));
     q.items.forEach(function (id, i) {
@@ -5001,6 +5175,11 @@ function recordTemplateMarkup(type){
     });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest('.qs-mode button'); if (!b) return; qbCfg().mode = b.getAttribute('data-v'); saveMeta(); drawQs(); });
+  document.addEventListener('change', function (e) { if (!e.target.classList || !e.target.classList.contains('qs-kb')) return; qbCfg().nokb = !e.target.checked; saveMeta(); });
+  /* 고르기 칸(글꼴·언어 등)을 누른 동안에는 막대를 그 자리에 둠: 키보드가 내려갔다 올라와도 들썩이지 않게 */
+  var qbLock = false;
+  document.addEventListener('focusin', function (e) { var t = e.target; if (QB && !QB.hidden && t.matches && t.matches('.tb select, .tb input')) { qbLock = true; clearTimeout(qbLock.t); } });
+  document.addEventListener('focusout', function (e) { var t = e.target; if (!qbLock || !t.matches || !t.matches('.tb select, .tb input')) return; clearTimeout(qbLock.t); qbLock.t = setTimeout(function () { qbLock = false; qbPlace(); }, 700); });
 
   /* ───── 화면 ───── */
   var cur = null, tab = 'edit', libKind = 'all';
