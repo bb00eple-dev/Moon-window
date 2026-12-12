@@ -1392,7 +1392,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
         <div class="doc-sub"><input data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><input data-f="date" placeholder="날짜 (넣을 때만)"><input data-f="credit" class="ex-only" placeholder="출처"><select data-f="theme" class="th-sel" aria-label="구분"><option value="">기본</option><option value="sea">심해</option></select></div>
         <div class="tb" role="toolbar" aria-label="서식 도구">
           <div class="tb-row">
-            <select class="tb-kind" aria-label="줄 종류"><option value="narr">본문</option><option value="act">지문</option><option value="say">대사</option><option value="ooc">OOC</option><option value="sub">부제목</option><option value="head">소제목</option><option value="+hr">― 구분선 넣기</option><option value="+tdiv">글자 구분선 넣기</option><option value="+stop">상태창(위) 넣기</option><option value="+sbot">상태창(아래) 넣기</option><option value="+fold">접는 글 넣기</option><option value="+rec">기록물 넣기</option><option value="+call">통화 화면 넣기</option><option value="+noti">알림 넣기</option><option value="+orgel">오르골(음악) 넣기</option><option value="+html">HTML 코드 넣기</option></select>
+            <select class="tb-kind" aria-label="줄 종류"><option value="narr">본문</option><option value="act">지문</option><option value="say">대사</option><option value="ooc">OOC</option><option value="sub">부제목</option><option value="head">소제목</option><option value="tdiv">글자 구분선</option><option value="+hr">― 구분선 넣기</option><option value="+tdiv">글자 구분선 넣기</option><option value="+stop">상태창(위) 넣기</option><option value="+sbot">상태창(아래) 넣기</option><option value="+fold">접는 글 넣기</option><option value="+rec">기록물 넣기</option><option value="+call">통화 화면 넣기</option><option value="+noti">알림 넣기</option><option value="+orgel">오르골(음악) 넣기</option><option value="+html">HTML 코드 넣기</option></select>
             <span class="sep"></span>
             <button data-tb="bold" title="굵게"><b>B</b></button><button data-tb="italic" title="기울임"><i style="font-family:serif">I</i></button><button data-tb="underline" title="밑줄"><u>U</u></button><button data-tb="strikeThrough" title="취소선"><s>S</s></button>
             <button data-tb="fg" class="cb" title="글자 색"><b>A</b><i class="tb-fgbar"></i></button><button data-tb="hl" class="cb hl" title="형광펜"><span>형광</span><i class="tb-hlbar"></i></button><button data-tb="veil" class="txt" title="가림 (누르면 보임)">가림</button><button data-tb="av" class="txt" title="이 대사만 프사 보이기 / 이름표만" hidden>프사</button>
@@ -2721,6 +2721,11 @@ return draw;}
   }
   function addChar(name, extra) { var c = { id: uid(), name: name, aliases: [name], mark: name.charAt(0), versions: [] }; if (extra) Object.keys(extra).forEach(function (k) { if (extra[k]) c[k] = extra[k]; }); chars().push(c); saveMeta(); return c; }
   function keyOfChar(e) { return '#' + e.id; }
+  /* 심해 기록에서는 인물마다 정해 둔 모습(버전·표정)으로 대사가 들어감 */
+  function seaWho(who) {
+    if (!cur || cur.theme !== 'sea' || !who) return who; var h = findEntry(who); if (!h || h.v || h.f || !h.c.seaVer) return who;
+    var t = findEntry('#' + h.c.seaVer); return t && t.c === h.c ? '#' + h.c.seaVer : who;
+  }
   function entryById(id) { var h = findEntry('#' + id); return h ? (h.v || h.c) : null; }
   /* 이름 치환: 로그 속 이름(과 예전 이름) → 보이는 이름. 이미 바뀐 이름은 다시 바꾸지 않음 */
   function swapPairs() {
@@ -3091,7 +3096,7 @@ return draw;}
   function stripQ(tx) { tx = String(tx || '').trim(); var q = tx.charAt(0), c = QCLOSE[q]; return c && tx.length > 1 && tx.slice(-1) === c && tx.slice(1, -1).indexOf(c) < 0 ? tx.slice(1, -1).trim() : null; }
   function toBlock(b) {
     var k = b.type, o = { id: uid(), k: k };
-    if (k === 'say') { o.who = b.speaker || ''; var s = stripQ(b.text); o.html = inl(s !== null ? s : b.text); if (s !== null) o.q = 1; }
+    if (k === 'say') { o.who = seaWho(b.speaker || ''); var s = stripQ(b.text); o.html = inl(s !== null ? s : b.text); if (s !== null) o.q = 1; }
     else if (k === 'act' || k === 'head' || k === 'sub') o.html = inl(b.text);
     else if (k === 'stop' || k === 'sbot') o.src = b.text;
     else if (k === 'hr') { }
@@ -3760,9 +3765,22 @@ function recordTemplateMarkup(type){
     syncTb(); if (n > 1) toast(n + '줄을 대사로 바꿨어요');
   }
   function setKind(k, who) {
+    /* 글자 구분선 ↔ 글 줄: 줄에 쓴 글자를 그대로 구분선으로, 구분선을 다시 글로 */
+    var tdl = curBlocks().filter(function (e) { return e.getAttribute('data-k') === 'hr' && tdivData(e.getAttribute('data-src')); });
+    if (k === 'tdiv') {
+      var tl = curBlocks().filter(function (e) { return !e.classList.contains('fixed') && !/^(rec|html)$/.test(e.getAttribute('data-k')); }), made = 0, L = tdivList();
+      if (!tl.length) { toast(tdl.length ? '이미 글자 구분선이에요' : '구분선으로 바꿀 줄을 먼저 눌러 주세요'); syncTb(); return; }
+      tl.forEach(function (e) {
+        var t = e.innerText.replace(/\u00a0/g, ' ').split('\n').map(function (x) { return x.trim(); }).filter(Boolean).join(' '); if (!t) return;
+        var f = meta.tdivFmt || {}, o = { t: t }; if (f.al) o.al = f.al; if (normHex(f.c)) o.c = normHex(f.c); if (+f.fs && +f.fs !== .9) o.fs = +f.fs; if (f.ls !== undefined && +f.ls !== .04) o.ls = +f.ls; if (f.b) o.b = 1;
+        var ne = ebEl({ id: e.getAttribute('data-id'), k: 'hr', src: JSON.stringify(o) }); e.replaceWith(ne); made++; if (L.indexOf(t) < 0) L.unshift(t);
+      });
+      if (made) { saveMeta(); flushEditor(); toast(made > 1 ? made + '줄을 글자 구분선으로 바꿨어요' : '글자 구분선으로 바꿨어요'); } else toast('줄에 글자가 없어요'); syncTb(); if (made) $('.tb-kind').value = 'tdiv'; return;
+    }
+    if (tdl.length && k !== 'say') { tdl.forEach(function (e) { var ne = ebEl({ id: e.getAttribute('data-id'), k: k, html: esc(tdivData(e.getAttribute('data-src')).t) }); e.replaceWith(ne); }); flushEditor(); syncTb(); return; }
     var list = curBlocks().filter(function (e) { return !e.classList.contains('fixed') && !/^(rec|html)$/.test(e.getAttribute('data-k')); });
     if (!list.length) { toast('바꿀 줄을 먼저 눌러 주세요'); return; }
-    if (k === 'say' && !who) { askName(function (n) { setKind('say', n); }); return; }
+    if (k === 'say' && !who) { askName(function (n) { setKind('say', seaWho(n)); }); return; }
     if (k === 'say') { sayLines(list, who); return; }
     list.forEach(function (e) {
       e.setAttribute('data-k', k);
@@ -3801,7 +3819,7 @@ function recordTemplateMarkup(type){
   function syncTb() {
     if (!cur) return; var bl = curBlocks(), e = bl[0];
     var avb = $('[data-tb="av"]'); if (avb) { var isSay = !!e && e.getAttribute('data-k') === 'say'; avb.hidden = !isSay; avb.classList.toggle('is-on', isSay && avOn(e)); }
-    var k = e ? e.getAttribute('data-k') : 'narr'; $('.tb-kind').value = FIXED[k] ? 'narr' : k;
+    var k = e ? e.getAttribute('data-k') : 'narr'; $('.tb-kind').value = k === 'hr' && tdivData(e.getAttribute('data-src')) ? 'tdiv' : FIXED[k] ? 'narr' : k;
     syncChips();
     ['bold', 'italic', 'underline', 'strikeThrough'].forEach(function (c) { var on = false; try { on = document.queryCommandState(c); } catch (x) {} var b = $('[data-tb="' + c + '"]'); if (b) b.classList.toggle('is-on', on && !!savedRange); });
     if (savedRange) { var n = savedRange.startContainer; if (n.nodeType === 3) n = n.parentNode; if (ED.contains(n)) { var lgE = n.closest('[data-lang]'); $('.tb-lang').value = lgE && ED.contains(lgE) ? lgE.getAttribute('data-lang') : ''; var ffE = n.closest('[data-ff]'); $('.tb-ff').value = ffE && ED.contains(ffE) ? ffE.getAttribute('data-ff') : ''; var cs = getComputedStyle(n), fs = parseFloat(cs.fontSize); $('.tb-px').value = Math.round(fs); $('.tb-ls').value = cs.letterSpacing === 'normal' ? 0 : Math.round(parseFloat(cs.letterSpacing) / fs * 100) / 100; } }
@@ -4189,6 +4207,9 @@ function recordTemplateMarkup(type){
     var pick = el('input', 'td-pick'); pick.type = 'color'; pick.value = normHex(fmt.c) || '#8a7d75'; pick.title = '다른 색'; pick.addEventListener('input', function () { fmt.c = pick.value; $$('.td-sw', cg).forEach(function (z) { z.classList.remove('is-on'); }); changed(); }); cg.appendChild(pick);
     cr.appendChild(cg); fm.appendChild(cr); wrap.appendChild(fm);
     function changed() { if (cur0) apply(cur0.t); else { meta.tdivFmt = clone(fmt); saveMeta(); draw(); } }
+    if (cur0 && cur0.t) { var back = el('div', 'btns'), bk = el('button', 'btn', '지문으로 되돌리기'), bn = el('button', 'btn', '본문으로 되돌리기'); bk.type = bn.type = 'button';
+      [[bk, 'act'], [bn, 'narr']].forEach(function (x) { x[0].addEventListener('click', function () { var ne = ebEl({ id: e.getAttribute('data-id'), k: x[1], html: x[1] === 'act' ? esc(cur0.t) : '<p>' + esc(cur0.t) + '</p>' }); e.replaceWith(ne); closePop(); flushEditor(); caretIn(ne); }); back.appendChild(x[0]); });
+      wrap.appendChild(back); }
     body.appendChild(wrap);
   }
   /* 줄 옮기기: 커서가 있는 줄(여러 줄을 고르면 모두)을 한 칸씩. 접는 글 시작·끝을 넘으면 접는 글 안팎으로 들어가고 나와요 */
@@ -4253,7 +4274,8 @@ function recordTemplateMarkup(type){
   $('.tb').addEventListener('pointerdown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
   $('.tb').addEventListener('click', function (e) {
     var ch = e.target.closest('[data-ch]');
-    if (ch) { var id = ch.getAttribute('data-ch'); if (id === '+') { askName(function (n) { setKind('say', n); drawChips(); }); return; } if (id === 'edit') { openDeco('chars'); return; } var c = entryById(id); if (!c) return;
+    if (ch) { var id = ch.getAttribute('data-ch'); if (id === '+') { askName(function (n) { setKind('say', seaWho(n)); drawChips(); }); return; } if (id === 'edit') { openDeco('chars'); return; } var c = entryById(id); if (!c) return;
+      if (cur && cur.theme === 'sea' && seaWho(keyOfChar(c)) !== keyOfChar(c)) { setKind('say', seaWho(keyOfChar(c))); $('.tb-vers').hidden = true; syncChips(); return; }
       if (!ch.hasAttribute('data-pick') && c.versions && hasPick(c)) { var e0 = curBlocks()[0], f0 = e0 && e0.getAttribute('data-k') === 'say' ? findChar(e0.getAttribute('data-who')) : null; openVMenu(ch.getBoundingClientRect(), c, f0 ? f0.id : null, function (x) { setKind('say', keyOfChar(x)); syncChips(); }); return; }
       setKind('say', keyOfChar(c)); $('.tb-vers').hidden = true; syncChips(); return; }
     var b = e.target.closest('[data-tb]'); if (!b) return; var k = b.getAttribute('data-tb');
@@ -4858,6 +4880,17 @@ function recordTemplateMarkup(type){
       var bt = el('div', 'btns'); bt.appendChild(ad); w.appendChild(bt); return w;
     }
     function c0(ent) { var h = findEntry('#' + ent.id); return h ? h.c.id : chrOpen; }
+    /* 심해 기록에서 쓸 모습 */
+    function seaRow(c) {
+      var x = el('select', 'field'), o = '<option value="">기본 모습 그대로</option>';
+      faces(c).forEach(function (f) { o += '<option value="' + f.id + '">기본 · ' + esc(f.label || '표정') + '</option>'; });
+      vers(c).forEach(function (v) { o += '<option value="' + v.id + '">' + esc(v.label || v.name || '버전') + '</option>'; (v.faces || []).forEach(function (f) { o += '<option value="' + f.id + '">' + esc(v.label || '버전') + ' · ' + esc(f.label || '표정') + '</option>'; }); });
+      x.innerHTML = o; x.value = c.seaVer && findEntry('#' + c.seaVer) ? c.seaVer : '';
+      x.addEventListener('change', function () { if (x.value) c.seaVer = x.value; else delete c.seaVer; changed(); toast(x.value ? '심해 기록에서는 이 모습으로 들어가요' : '심해에서도 기본 모습으로 들어가요'); });
+      var r = row('심해에서', x);
+      if (!vers(c).length && !faces(c).length) { x.disabled = true; x.title = '버전이나 표정을 먼저 더해 주세요'; }
+      return r;
+    }
     /* 인물 글꼴: 대사 전체 한 번에 + 외국어마다 따로 */
     function fontBox(c) {
       var w = el('div', 'chr-fonts'); w.appendChild(el('span', 'chr-vh', '글꼴 · 이 인물 대사 전체에 한 번에 (버전·표정 포함). 외국어 글꼴은 그 글자에만 들어가요'));
@@ -4901,6 +4934,7 @@ function recordTemplateMarkup(type){
       al.addEventListener('input', function () { c.aliases = aliasesOf(al); ta.textContent = '로그 속 이름: ' + (c.aliases.join(', ') || '없음'); changed(); });
       body.appendChild(row('로그 속 이름', al));
       body.appendChild(row('이름 색', colorField((c.name || '') + ' 이름 색', c.color, function (v) { if (v) c.color = v; else delete c.color; changed(); })));
+      body.appendChild(seaRow(c));
       body.appendChild(fontBox(c));
       var url = el('input', 'field'); url.placeholder = 'https://… · 동그라미를 누르면 폰 사진'; url.value = /^https?:/.test(c.avatar || '') ? c.avatar : '';
       url.addEventListener('input', function () { var v = url.value.trim(); if (/^https?:\/\/\S+$/.test(v)) c.avatar = v; else if (!v && /^https?:/.test(c.avatar || '')) delete c.avatar; face.draw(); changed(); });
@@ -5092,8 +5126,9 @@ function recordTemplateMarkup(type){
     ['bold', '<b>B</b>', '굵게'], ['italic', '<i style="font-family:serif">I</i>', '기울임'], ['underline', '<u>U</u>', '밑줄'], ['strikeThrough', '<s>S</s>', '취소선'],
     ['fg', '<span class="qb-fg">A</span>', '글자 색'], ['hl', '형광', '형광펜'], ['veil', '가림', '가림'], ['av', '프사', '대사 프사 / 이름표만'],
     ['more', 'Aa', '크기·글꼴'], ['clear', '지우기', '서식 지우기'], ['undo', '↶', '되돌리기'], ['redo', '↷', '다시'],
+    ['al', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', '정렬 (누를 때마다 바뀜)'], ['al:left', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5h12M2 6.5h8M2 9.5h12M2 12.5h8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', '왼쪽 정렬'], ['al:center', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5h12M4 6.5h8M2 9.5h12M4 12.5h8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', '가운데 정렬'], ['al:right', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5h12M6 6.5h8M2 9.5h12M6 12.5h8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', '오른쪽 정렬'], ['al:justify', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 3.5h12M2 6.5h12M2 9.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>', '양쪽 정렬'],
     ['k:narr', '본문', '본문으로'], ['k:act', '지문', '지문으로'], ['k:ooc', 'OOC', 'OOC로'], ['k:sub', '부제', '부제목으로'], ['k:head', '소제', '소제목으로'],
-    ['k:+hr', '―', '구분선 넣기'], ['k:+tdiv', '✦', '글자 구분선 넣기'], ['k:+stop', '상↑', '상태창(위) 넣기'], ['k:+sbot', '상↓', '상태창(아래) 넣기'],
+    ['k:tdiv', '✦글', '글자 구분선으로'], ['k:+hr', '―', '구분선 넣기'], ['k:+tdiv', '✦', '글자 구분선 넣기'], ['k:+stop', '상↑', '상태창(위) 넣기'], ['k:+sbot', '상↓', '상태창(아래) 넣기'],
     ['pic', '사진', '사진 넣기'], ['deco', '꾸밈', '꾸밈'], ['toc', '목차', '목차'], ['up', '▲', '줄 위로'], ['down', '▼', '줄 아래로']
   ];
   function qbCfg() { if (!meta.qb || typeof meta.qb !== 'object') meta.qb = { mode: '', items: [], y: .42 }; if (!Array.isArray(meta.qb.items)) meta.qb.items = []; return meta.qb; }
@@ -5103,7 +5138,9 @@ function recordTemplateMarkup(type){
   }
   var QB = null;
   function qbRun(id) {
-    if (/^ch:/.test(id)) { var c = entryById(id.slice(3)); if (c) { setKind('say', keyOfChar(c)); syncChips(); } return; }
+    if (/^ch:/.test(id)) { var c = entryById(id.slice(3)); if (c) { setKind('say', seaWho(keyOfChar(c))); syncChips(); } return; }
+    if (id === 'al') { var ac = $('[data-al-cycle]'); if (ac) ac.click(); return; }
+    if (/^al:/.test(id)) { setAl(id.slice(3)); toast(ALIGN[id.slice(3)] + ' 정렬'); syncQb(); return; }
     if (/^k:/.test(id)) { var se = $('.tb-kind'); se.value = id.slice(2); se.dispatchEvent(new Event('change', { bubbles: true })); return; }
     var b = $('.tb [data-tb="' + id + '"]'); if (b) b.click();
   }
@@ -5154,7 +5191,9 @@ function recordTemplateMarkup(type){
   addEventListener('scroll', function () { if (qbAway.r) return; qbAway.r = requestAnimationFrame(function () { qbAway.r = 0; qbAway(); }); }, { passive: true });
   function syncQb() {
     if (!QB || QB.hidden) return;
-    $$('[data-q]', QB).forEach(function (b) { var id = b.getAttribute('data-q'), t = $('.tb [data-tb="' + id + '"]'); b.classList.toggle('is-on', !!(t && t.classList.contains('is-on'))); if (id === 'av') b.hidden = !!(t && t.hidden); });
+    var e0 = curBlocks()[0], av0 = (e0 && e0.getAttribute('data-al')) || 'left';
+    $$('[data-q^="al"]', QB).forEach(function (b) { var id = b.getAttribute('data-q'); if (id === 'al') { var pth = b.querySelector('path'); if (pth) pth.setAttribute('d', ALP[av0]); b.classList.toggle('is-on', av0 !== 'left'); } else b.classList.toggle('is-on', id.slice(3) === av0); });
+    $$('[data-q]', QB).forEach(function (b) { var id = b.getAttribute('data-q'), t = $('.tb [data-tb="' + id + '"]'); if (/^al/.test(id)) return; b.classList.toggle('is-on', !!(t && t.classList.contains('is-on'))); if (id === 'av') b.hidden = !!(t && t.hidden); });
   }
   function drawQs() {
     var q = qbCfg(), on = $('.qs-on'), all = $('.qs-all');
