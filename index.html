@@ -208,6 +208,10 @@ input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var
 .ed .cn-ed p { margin: 0 !important; }
 .ed .cn-ed .mwl-call-ln p + p { margin-top: .35em !important; }
 .num.ff select { height: 30px; max-width: 150px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; font-size: 12.5px; padding: 0 6px; }
+.th-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.th-sel { width: auto; }
+.doc-sub select.th-sel { flex: none; border: 0; border-bottom: 1px solid var(--rule); background: none; font: inherit; font-size: 13px; color: var(--muted); padding: 2px 0; }
+.row-kind.sea { color: #3f78a8; }
 .typo-row { padding: 8px 0; border-top: 1px solid var(--rule); }
 .typo-n { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; } .typo-n small { margin-left: 6px; font-weight: 400; color: var(--muted); }
 .typo-in { display: grid; grid-template-columns: 1fr 74px 74px; gap: 6px; }
@@ -1131,7 +1135,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
     <div class="work">
       <h1 class="work-title">기록함</h1>
       <div class="lib-tools"><input class="field lib-q" type="search" placeholder="기록 검색"><select class="field lib-sort"><option value="recent">최신순</option><option value="old">오래된순</option><option value="title">제목순</option></select></div>
-      <nav class="lib-tabs"><button data-lk="all" class="is-on">전체</button><button data-lk="log">기록</button><button data-lk="excerpt">발췌</button></nav>
+      <nav class="lib-tabs"><button data-lk="all" class="is-on">전체</button><button data-lk="log">기록</button><button data-lk="excerpt">발췌</button><button data-lk="sea">심해</button></nav>
       <p class="meta lib-count" style="margin-top:10px"></p>
       <div class="lib-rows"></div>
     </div>
@@ -1191,7 +1195,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
       <!-- 원본 (기록) -->
       <div class="pane" data-pane="raw">
         <p class="hint">로그를 붙여 넣거나 파일(.txt .md .html)을 열고 '나누기'를 누르면 편집으로 넘어가요.<br>· <b>이름 | "대사"</b> 줄만 대사로 봐요 (따옴표는 빼고 보여요).<br>· <b>*로 감싼 문단</b>은 지문, <b>**[OOC]**</b>로 시작하는 문단은 OOC예요.<br>· <b>[ T(…) | … ]</b> 줄은 위 상태창, ```로 감싼 <b>[👕:…] [💞:…]</b> 같은 줄은 아래 상태창이 돼요 (알아볼 이모지와 칸 이름은 편집 → 꾸밈 → 상태창에서 정해요).<br>· 나머지는 마크다운(# 제목, &gt; 인용, 목록, 표, **굵게**, ![사진](주소))으로 바꿔요.</p>
-        <input class="field" data-f="title" placeholder="글 명 (이 앱 안 저장 이름 · 본문엔 안 들어가요)">
+        <div class="th-row"><input class="field" data-f="title" placeholder="글 명 (이 앱 안 저장 이름 · 본문엔 안 들어가요)"><select class="field th-sel" data-f="theme" aria-label="구분"><option value="">기본</option><option value="sea">심해</option></select></div>
         <div class="grid2" style="margin-top:8px"><input class="field" data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><span class="date-f"><input class="field" data-f="date" placeholder="날짜 (넣을 때만)"><button type="button" class="date-today" data-act="today">오늘</button></span></div>
         <textarea class="field big" data-f="raw" placeholder="여기에 로그를 붙여 넣으세요" style="margin-top:8px"></textarea>
         <div class="btns">
@@ -1230,7 +1234,7 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
       <!-- 편집 -->
       <div class="pane" data-pane="edit">
         <input class="doc-title" data-f="title" placeholder="글 명 (저장 이름)">
-        <div class="doc-sub"><input data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><input data-f="date" placeholder="날짜 (넣을 때만)"><input data-f="credit" class="ex-only" placeholder="출처"></div>
+        <div class="doc-sub"><input data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><input data-f="date" placeholder="날짜 (넣을 때만)"><input data-f="credit" class="ex-only" placeholder="출처"><select data-f="theme" class="th-sel" aria-label="구분"><option value="">기본</option><option value="sea">심해</option></select></div>
         <div class="tb" role="toolbar" aria-label="서식 도구">
           <div class="tb-row">
             <select class="tb-kind" aria-label="줄 종류"><option value="narr">본문</option><option value="act">지문</option><option value="say">대사</option><option value="ooc">OOC</option><option value="sub">부제목</option><option value="head">소제목</option><option value="+hr">― 구분선 넣기</option><option value="+stop">상태창(위) 넣기</option><option value="+sbot">상태창(아래) 넣기</option><option value="+fold">접는 글 넣기</option><option value="+rec">기록물 넣기</option><option value="+call">통화 화면 넣기</option><option value="+noti">알림 넣기</option><option value="+orgel">오르골(음악) 넣기</option><option value="+html">HTML 코드 넣기</option></select>
@@ -4679,14 +4683,14 @@ function recordTemplateMarkup(type){
     var box = $('.lib-rows'); box.innerHTML = '';
     var q = $('.lib-q').value.trim().toLowerCase(), sort = $('.lib-sort').value;
     $$('.lib-tabs button').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-lk') === libKind); });
-    var list = store.filter(function (p) { return (libKind === 'all' || p.kind === libKind) && (!q || [p.title, p.subtitle, p.credit, p.date].join(' ').toLowerCase().indexOf(q) >= 0); });
+    var list = store.filter(function (p) { return (libKind === 'all' || (libKind === 'sea' ? p.theme === 'sea' : p.kind === libKind)) && (!q || [p.title, p.subtitle, p.credit, p.date].join(' ').toLowerCase().indexOf(q) >= 0); });
     list.sort(function (a, b) { return sort === 'old' ? a.updated - b.updated : sort === 'title' ? String(a.title || '').localeCompare(String(b.title || ''), 'ko') : b.updated - a.updated; });
     $('.lib-count').textContent = list.length + '편';
     if (!list.length) { box.appendChild(el('p', 'none', store.length ? '찾는 기록이 없어요.' : '아직 기록이 없어요. 메뉴의 \'새 기록\'에서 시작하세요.')); return; }
     list.forEach(function (p, i) {
       var r = el('a', 'row'); r.href = '#p/' + p.id;
       var th = el('span', 'row-thumb'); th.style.backgroundPosition = ((i * 37) % 100) + '% ' + ((i * 53 + 20) % 100) + '%';
-      var tx = el('span'), tt = el('strong', 'row-title'); tt.appendChild(el('span', 'row-kind', p.kind === 'excerpt' ? '발췌' : '기록')); tt.appendChild(document.createTextNode(p.title || '제목 없음')); tx.appendChild(tt);
+      var tx = el('span'), tt = el('strong', 'row-title'); tt.appendChild(el('span', 'row-kind', p.kind === 'excerpt' ? '발췌' : '기록')); if (p.theme === 'sea') tt.appendChild(el('span', 'row-kind sea', '심해')); tt.appendChild(document.createTextNode(p.title || '제목 없음')); tx.appendChild(tt);
       tx.appendChild(el('span', 'row-date', [p.date, p.kind === 'excerpt' && p.credit ? '출처 ' + p.credit : '', p.blocks.length + '줄'].filter(Boolean).join(' · ')));
       var del = el('button', 'row-del', '지우기');
       del.addEventListener('click', function (e) { e.preventDefault(); if (confirm('\'' + (p.title || '제목 없음') + '\'을 지울까요?')) { store = store.filter(function (x) { return x.id !== p.id; }); save(); buildLibrary(); } });
