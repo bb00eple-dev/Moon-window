@@ -82,6 +82,18 @@ html.theme-mul.mul-light:not(#_) {
   --tint: rgba(244, 248, 252, .45); --bg: #f2f6fa; --panel: rgba(244, 248, 252, .92);
   --gold: #5f98bd; --head-bg: rgba(242, 246, 250, .86); --field: rgba(255, 255, 255, .6);
 }
+/* 물빛 모양: 그림 위에 글(덮개) · 판 위에 글 · 그림은 위에만 */
+html.theme-mul.is-work .backdrop { filter: none; transform: none; }
+html.theme-mul.mul-over.is-work .backdrop::after { opacity: 1; background: var(--mul-veil); }
+html.theme-mul.mul-panel.is-work .backdrop::after { opacity: 0; }
+html.theme-mul.mul-panel .work { margin: calc(56px + env(safe-area-inset-top)) 10px 24px; padding-top: 20px; padding-left: 16px; padding-right: 16px; border-radius: 18px; background: var(--mul-panel); }
+html.theme-mul.mul-top .art { display: none; }
+html.theme-mul.mul-top .backdrop { background: var(--mul-c); }
+html.theme-mul.mul-top.is-work .backdrop::after { opacity: 0; }
+html.theme-mul.mul-top .work::before { content: ''; display: block; height: 40vh; margin: calc(-64px - env(safe-area-inset-top)) calc(-1 * max(18px, 5vw)) 22px; background: url('images/mul-jelly.jpg') center top / cover no-repeat; }
+html.theme-mul.mul-top[data-mul="light"] .work::before { background-image: url('images/mul-light.jpg'); }
+html.theme-mul .sheet, html.theme-mul .preview { background: transparent; }
+.mul-col { width: 30px; height: 24px; padding: 0; border: 1px solid var(--rule); border-radius: 6px; background: none; flex: none; }
 html.theme-mul.mul-dark .mw-log { --mwl-ring: #a9d0ea; --mwl-cloud: #6d8bb3; --mwl-soft: #9fb3cc; --mwl-glow: rgba(169, 208, 234, .16); }
 html.theme-sea .mw-log { --mwl-ring: #3f78a8; --mwl-cloud: #b4c8db; --mwl-soft: #7a8a9e; --mwl-glow: rgba(160, 200, 235, .35); }
 html.theme-sea.mode-night .mw-log { --mwl-ring: #a9d0ea; --mwl-cloud: #6d8bb3; --mwl-soft: #9fb3cc; --mwl-glow: rgba(169, 208, 234, .16); }
@@ -1512,7 +1524,7 @@ mark.mwf-m.on{--mwf-c:rgba(127,151,181,.7)}
       <!-- 편집 -->
       <div class="pane" data-pane="edit">
         <input class="doc-title" data-f="title" placeholder="글 명 (저장 이름)">
-        <div class="doc-sub"><input data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><input data-f="date" placeholder="날짜 (넣을 때만)"><input data-f="credit" class="ex-only" placeholder="출처"><select data-f="theme" class="th-sel" aria-label="구분"><option value="">기본</option><option value="sea">심해</option><option value="mul">물빛</option></select><select data-f="mulImg" class="th-sel mul-opt" aria-label="물빛 그림"><option value="">해파리 그림</option><option value="light">밝은 바다 그림</option></select><select data-f="mulLay" class="th-sel mul-opt" aria-label="물빛 모양"><option value="">그림 위에 글</option><option value="panel">판 위에 글</option><option value="top">그림은 위에만</option></select></div>
+        <div class="doc-sub"><input data-f="subtitle" placeholder="머리 글자 (예: 第七話)"><input data-f="date" placeholder="날짜 (넣을 때만)"><input data-f="credit" class="ex-only" placeholder="출처"><select data-f="theme" class="th-sel" aria-label="구분"><option value="">기본</option><option value="sea">심해</option><option value="mul">물빛</option></select><select data-f="mulImg" class="th-sel mul-opt" aria-label="물빛 그림"><option value="">해파리 그림</option><option value="light">밝은 바다 그림</option></select><select data-f="mulLay" class="th-sel mul-opt" aria-label="물빛 모양"><option value="">그림 위에 글</option><option value="panel">판 위에 글</option><option value="top">그림은 위에만</option></select><input type="color" data-f="mulColor" class="mul-opt mul-col" aria-label="물빛 색"></div>
         <div class="tb" role="toolbar" aria-label="서식 도구">
           <div class="tb-row">
             <select class="tb-kind" aria-label="줄 종류"><option value="narr">본문</option><option value="act">지문</option><option value="say">대사</option><option value="ooc">OOC</option><option value="sub">부제목</option><option value="head">소제목</option><option value="tdiv">글자 구분선</option><option value="+gap">빈 줄(공백) 넣기</option><option value="+hr">― 구분선 넣기</option><option value="+tdiv">글자 구분선 넣기</option><option value="+stop">상태창(위) 넣기</option><option value="+sbot">상태창(아래) 넣기</option><option value="+fold">접는 글 넣기</option><option value="+rec">기록물 넣기</option><option value="+call">통화 화면 넣기</option><option value="+noti">알림 넣기</option><option value="+orgel">오르골(음악) 넣기</option><option value="+html">HTML 코드 넣기</option></select>
@@ -3017,13 +3029,26 @@ return draw;}
   /* 물빛(mul)은 심해 꾸밈·색을 그대로 쓰고 바탕 그림만 다름 */
   function seaT(t) { return t === 'sea' || t === 'mul'; }
   /* 앱 화면: 심해 색 + 물빛이면 고른 그림을 뒤에 깔고, 해파리 그림은 어두운 색 · 밝은 바다는 밝은 색 */
+  /* 물빛 색: 고른 색(없으면 그림별 기본)으로 바탕·판·덮개를 만들고, 밝은 색이면 진한 글자 · 어두운 색이면 밝은 글자 */
+  function mulPal(p) {
+    var c = /^#[0-9a-f]{6}$/i.test(p && p.mulColor || '') ? p.mulColor : (p && p.mulImg === 'light' ? '#24507e' : '#0f2238');
+    var r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16), lum = (.2126 * r + .7152 * g + .0722 * b) / 255;
+    function a(x) { return 'rgba(' + r + ',' + g + ',' + b + ',' + x + ')'; }
+    var light = lum > .55;
+    return { c: c, light: light, a: a, panel: a(light ? .86 : .62), veil: a(light ? .38 : .36), lay: p && /^(panel|top)$/.test(p.mulLay) ? p.mulLay : 'over' };
+  }
+  var mulStyle = null;
   function themeCls() {
-    var t = cur ? cur.theme : '', mul = t === 'mul', lt = mul && cur.mulImg === 'light';
-    d.classList.toggle('theme-sea', seaT(t)); d.classList.toggle('theme-mul', mul); d.classList.toggle('mul-dark', mul && !lt); d.classList.toggle('mul-light', lt);
+    var t = cur ? cur.theme : '', mul = t === 'mul', lt = mul && cur.mulImg === 'light', P = mul ? mulPal(cur) : null;
+    d.classList.toggle('theme-sea', seaT(t)); d.classList.toggle('theme-mul', mul); d.classList.toggle('mul-dark', mul && !P.light); d.classList.toggle('mul-light', mul && P.light);
+    ['over', 'panel', 'top'].forEach(function (k) { d.classList.toggle('mul-' + k, !!(mul && P.lay === k)); });
     if (mul) { d.setAttribute('data-mul', lt ? 'light' : 'jelly'); mulLoad(lt ? 'light' : 'jelly'); } else d.removeAttribute('data-mul');
     $$('.mul-opt').forEach(function (x) { x.hidden = !mul; });
-    /* 물빛은 그림에 맞춰 낮·밤 색을 잠깐 바꿔 두고, 나가면 되돌림 */
-    if (mul) { if (!d.hasAttribute('data-mode0')) d.setAttribute('data-mode0', d.classList.contains('mode-night') ? 'night' : 'day'); d.classList.remove('mode-day', 'mode-night'); d.classList.add(lt ? 'mode-day' : 'mode-night'); }
+    var mc = $('.doc-sub [data-f="mulColor"]'); if (mc && mul) mc.value = P.c;
+    if (!mulStyle) { mulStyle = document.createElement('style'); document.head.appendChild(mulStyle); }
+    mulStyle.textContent = mul ? 'html.theme-mul.theme-mul.theme-mul:not(#_){--mul-c:' + P.c + ';--mul-panel:' + P.panel + ';--mul-veil:' + P.veil + ';--bg:' + P.c + ';--glass:' + P.a(P.light ? .7 : .5) + ';--panel:' + P.a(.94) + ';--head-bg:' + P.a(.9) + ';--tint:' + P.veil + '}' : '';
+    /* 물빛은 고른 색에 맞춰 낮·밤 글자색을 잠깐 바꿔 두고, 나가면 되돌림 */
+    if (mul) { if (!d.hasAttribute('data-mode0')) d.setAttribute('data-mode0', d.classList.contains('mode-night') ? 'night' : 'day'); d.classList.remove('mode-day', 'mode-night'); d.classList.add(P.light ? 'mode-day' : 'mode-night'); }
     else modeBack();
   }
   function modeBack() { var m = d.getAttribute('data-mode0'); if (!m) return; d.removeAttribute('data-mode0'); d.classList.remove('mode-day', 'mode-night'); d.classList.add('mode-' + m); }
@@ -3794,7 +3819,7 @@ function recordTemplateMarkup(type){
     try { var bodyHTML = blocksHTML(p, p.blocks); } finally { var avMap = AVS; AVS = null; }
     var inner = Object.keys(avMap).map(function (k) { return k + ':url(' + avMap[k] + ');'; }).join('') + (fi.fam ? 'font-family:' + fi.fam + ',sans-serif;' : '') + 'font-size:' + st.size + 'px;line-height:' + st.lh + ';' + (+st.ls ? 'letter-spacing:' + (+st.ls) + 'em;' : '') + (+st.nameFs && +st.nameFs !== 1 ? '--mwl-nfs:' + (+st.nameFs) + ';' : '') + (+st.nameGap ? '--mwl-ng:' + (+st.nameGap) + 'em;' : '') + (+st.avGap ? '--mwl-avn:' + (+st.avGap) + 'em;' : '') + (+st.lfFs && +st.lfFs !== 1 ? '--mwl-lfs:' + (+st.lfFs) + ';' : '') + (+st.lfY ? '--mwl-lfy:' + (+st.lfY) + 'em;' : '');
     var seaD = seaT(p.theme) ? (st.seaAnchor !== false ? ' mws-anc' : '')  + (st.seaJelly !== false ? ' mws-jf' : '') + (st.seaBubs !== false ? ' mws-bb' : '') : '';
-    out.push('<div class="mw-log' + (seaT(p.theme) ? ' mw-sea' + seaD : '') + (st.nameBg ? ' mwl-nb mwl-nb-c' : '') + '" style="' + inner + '">');
+    out.push('<div class="mw-log' + (seaT(p.theme) ? ' mw-sea' + seaD : '') + (st.nameBg ? ' mwl-nb mwl-nb-c' : '') + '"' + mulAttr(p) + ' style="' + inner + '">');
     if (seaT(p.theme) && st.seaBubs !== false) out.push('<div class="mws-bubs" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div>');
     var sub = [p.date, p.kind === 'excerpt' && p.credit ? p.credit : ''].filter(Boolean).join(' · ');
     /* 글 명은 이 앱 안의 저장 이름이라 본문에 넣지 않음 */
@@ -4989,17 +5014,19 @@ function recordTemplateMarkup(type){
   /* 물빛 그림을 .html 안에 넣으려고 미리 읽어 둠 */
   var MULD = {};
   function mulLoad(img) { var k = img === 'light' ? 'light' : 'jelly'; if (MULD[k] !== undefined) return; MULD[k] = ''; try { fetch('images/mul-' + k + '.jpg').then(function (r) { return r.blob(); }).then(function (b) { var fr = new FileReader(); fr.onload = function () { MULD[k] = fr.result; }; fr.readAsDataURL(b); }).catch(function () { delete MULD[k]; }); } catch (e) { delete MULD[k]; } }
-  function mulOf(p) { return p && p.theme === 'mul' ? { img: p.mulImg === 'light' ? 'light' : 'jelly', lay: /^(panel|top)$/.test(p.mulLay) ? p.mulLay : 'over' } : null; }
+  /* 티스토리 스킨에서도 같은 물빛 모양이 나오게 로그 상자에 그림·모양·색을 적어 둠 */
+  function mulAttr(p) { if (!p || p.theme !== 'mul') return ''; var P = mulPal(p); return ' data-mul="' + (p.mulImg === 'light' ? 'light' : 'jelly') + '" data-mul-lay="' + P.lay + '" data-mul-c="' + P.c + '"'; }
+  function mulOf(p) { if (!p || p.theme !== 'mul') return null; var P = mulPal(p); return { img: p.mulImg === 'light' ? 'light' : 'jelly', lay: P.lay, P: P }; }
   function mulCss(m) {
-    var u = MULD[m.img] || '', dark = m.img !== 'light' || m.lay === 'over', bgc = dark ? '#0f2238' : '#f2f6fa', css = 'html{background:' + bgc + '!important}';
+    var u = MULD[m.img] || '', P = m.P, css = 'html{background:' + P.c + '!important}';
     if (m.lay === 'top') return css + '.mul-top{height:46vh;background:url(' + u + ') center top/cover no-repeat}.doc{padding-top:22px!important}';
     css += '.mul-bg{position:fixed;inset:0;z-index:0;background:url(' + u + ') center/cover no-repeat;pointer-events:none}.doc{position:relative;z-index:1}';
-    if (m.lay === 'over') return css + '.mul-bg::after{content:"";position:absolute;inset:0;background:rgba(8,20,36,' + (m.img === 'light' ? '.42' : '.32') + ')}';
-    return css + '.doc{width:calc(100% - 24px);margin:16px auto!important;padding:24px 18px 40px!important;border-radius:18px;background:' + (dark ? 'rgba(15,34,56,.62)' : 'rgba(246,250,253,.86)') + '}';
+    if (m.lay === 'over') return css + '.mul-bg::after{content:"";position:absolute;inset:0;background:' + P.veil + '}';
+    return css + '.doc{width:calc(100% - 24px);margin:16px auto!important;padding:24px 18px 40px!important;border-radius:18px;background:' + P.panel + '}';
   }
   function fullDoc(title, code, night, sea, mul) {
     if (sea === undefined) sea = /class="mw-log[^"]*\bmw-sea\b/.test(code);
-    if (mul) { sea = true; night = mul.img !== 'light' || mul.lay === 'over'; }
+    if (mul) { sea = true; night = !mul.P.light; }
     code = code.replace(/^<div class="mode-night"[^>]*>([\s\S]*)<\/div>\s*$/, '$1');
     var sp = skinPv(), f = FONTS[sp.font] || FONTS.pretendard, cj = FONTS[sp.cjk] || null, fc = skinFace();
     var imp = impFirst(fontImp(f) + (cj ? fontImp(cj) : '') + (fc ? (fc.css || "@import url('" + fc.url + "');") : '') + "@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang&display=swap');");
@@ -5090,7 +5117,7 @@ function recordTemplateMarkup(type){
     var plain = splitCode(plainCode(), 470000), grp = uid();
     Promise.all(plain.map(function (x) { return lockEncrypt(x, LK.pw); })).then(function (es) {
       if (my !== LK.busy) return;
-      LK.parts = es.map(function (e, i) { return '<div class="mw-log' + (cur && seaT(cur.theme) ? ' mw-sea' : '') + '"' + (i ? ' style="margin-top:0"' : '') + '><div class="mw-lock" data-v="1"' + (es.length > 1 ? ' data-g="' + grp + '" data-n="' + (i + 1) + '/' + es.length + '"' : '') + ' data-s="' + e.s + '" data-i="' + e.i + '" data-c="' + e.c + '"' + (LK.hint ? ' data-h="' + esc(LK.hint) + '"' : '') + '><p class="mw-lock-msg">🔒 잠긴 기록이에요. 비밀번호를 알면 열 수 있어요.</p></div></div>'; });
+      LK.parts = es.map(function (e, i) { return '<div class="mw-log' + (cur && seaT(cur.theme) ? ' mw-sea' : '') + '"' + mulAttr(cur) + (i ? ' style="margin-top:0"' : '') + '><div class="mw-lock" data-v="1"' + (es.length > 1 ? ' data-g="' + grp + '" data-n="' + (i + 1) + '/' + es.length + '"' : '') + ' data-s="' + e.s + '" data-i="' + e.i + '" data-c="' + e.c + '"' + (LK.hint ? ' data-h="' + esc(LK.hint) + '"' : '') + '><p class="mw-lock-msg">🔒 잠긴 기록이에요. 비밀번호를 알면 열 수 있어요.</p></div></div>'; });
       LK.code = LK.parts.join('\n');
       lockState('잠겼어요 · 복사·.html·보관함 모두 잠긴 채로 나가요' + (es.length > 1 ? ' · 길어서 ' + es.length + '조각으로 잠갔어요 (하나만 열면 나머지도 같이 열려요)' : '')); drawOut();
     }, function () { lockState('잠그지 못했어요'); });
@@ -5986,7 +6013,7 @@ function recordTemplateMarkup(type){
     f.addEventListener('input', function () {
       if (!cur) return; var k = f.getAttribute('data-f'); cur[k] = f.value;
       $$('[data-f="' + k + '"]').forEach(function (g) { if (g !== f) g.value = f.value; });
-      if (k === 'theme' || k === 'mulImg' || k === 'mulLay') { themeCls(); ED.classList.toggle('mw-sea', seaT(cur.theme)); if (tab === 'view') preview(); }
+      if (k === 'theme' || k === 'mulImg' || k === 'mulLay' || k === 'mulColor') { themeCls(); ED.classList.toggle('mw-sea', seaT(cur.theme)); if (tab === 'view') preview(); }
       if (k === 'title') $('[data-view="work"] .work-title').textContent = f.value || (cur.kind === 'excerpt' ? '새 발췌' : '새 기록'); touch();
     });
   });
