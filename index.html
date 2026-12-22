@@ -1718,6 +1718,8 @@ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
 .cp-f span{flex:1}
 .cp-b{height:36px;padding:0 14px;border:0;border-radius:10px;background:#25272D;color:#ECEDEF;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
 .cp-b:hover{background:#2E3138}
+.cp-b.cp-del{color:#f2a39b}
+@media (max-width:420px){.cp-f{gap:4px;padding:12px 10px 16px}.cp-f .cp-b{padding:0 8px;font-size:12px}}
 .cp-ok{background:#ECEDEF;color:#16171B;font-weight:600}
 .cp-ok:hover{background:#fff}
 .cp-stage'), box = w.querySelector('.cp-img'), im = box.querySelector('img'), rect = w.querySelector('.cp-rect'), sz = w.querySelector('.cp-sz');
@@ -6759,7 +6761,7 @@ function recordTemplateMarkup(type){
           <div class="cp-stage"><div class="cp-img"><img alt="" draggable="false"><div class="cp-rect${opt.round ? ' round' : ''}"><i class="cp-gl"></i>${HANDLES.map(h => `<b class="cp-hd h-${h}" data-h="${h}"></b>`).join('')}</div></div></div>
           ${fixed ? '' : `<div class="cp-ratios">${RATIOS.map(([v, l]) => `<button type="button" data-r="${v}">${l}</button>`).join('')}</div>`}
           <div class="cp-info"><span class="cp-sz"></span></div>
-          <div class="cp-f"><button type="button" class="cp-b" data-a="reset">처음대로</button>${opt.keep === false ? '' : '<button type="button" class="cp-b" data-a="keep">자르지 않기</button>'}<span></span><button type="button" class="cp-b" data-a="cancel">취소</button><button type="button" class="cp-b cp-ok" data-a="ok">적용</button></div></div>`;
+          <div class="cp-f">${opt.del ? '<button type="button" class="cp-b cp-del" data-a="del">사진 빼기</button>' : ''}<button type="button" class="cp-b" data-a="reset">처음대로</button>${opt.keep === false ? '' : '<button type="button" class="cp-b" data-a="keep">자르지 않기</button>'}<span></span><button type="button" class="cp-b" data-a="cancel">취소</button><button type="button" class="cp-b cp-ok" data-a="ok">적용</button></div></div>`;
         document.body.append(w); requestAnimationFrame(() => w.classList.add('on'));
         const stage = w.querySelector('.cp-stage'), box = w.querySelector('.cp-img'), im = box.querySelector('img'), rect = w.querySelector('.cp-rect'), sz = w.querySelector('.cp-sz');
         im.src = src;
@@ -6848,6 +6850,7 @@ function recordTemplateMarkup(type){
           if (b.dataset.a === 'cancel') close(null);
           else if (b.dataset.a === 'reset') { if (!fixed) mode = 'free'; R = maxRect(lockA()); draw(); }
           else if (b.dataset.a === 'keep') close(opt.mode === 'css' ? { keep: true } : src);
+          else if (b.dataset.a === 'del') close({ del: true });
           else if (b.dataset.a === 'ok') ok();
         });
         layout();
@@ -6890,7 +6893,8 @@ function recordTemplateMarkup(type){
   function editImage(node) {
     var wrap = node.closest('.rp-crop'), img = wrap ? wrap.querySelector('img') : node, src = img.getAttribute('src'); if (!src) return;
     var init = null; try { init = wrap ? JSON.parse(wrap.getAttribute('data-crop') || 'null') : null; } catch (e) {}
-    cropImg(src, { mode: 'css', init: init, title: '사진 보이는 영역', keep: true }).then(function (r) {
+    cropImg(src, { mode: 'css', init: init, title: '사진 보이는 영역', keep: true, del: true }).then(function (r) {
+      if (r && r.del) { var tg = wrap || img, eb = tg.closest('.eb'); tg.remove(); if (eb && !eb.textContent.trim() && !eb.querySelector('img') && !eb.innerHTML.replace(/<br\s*\/?>/g, '').trim()) eb.innerHTML = '<br>'; flushEditor(); toast('사진을 뺐어요'); return; }
       if (!r || r.error) { if (r && r.error) toast('사진을 불러오지 못했어요'); return; }
       var t = document.createElement('div'); t.innerHTML = r.keep ? plainImg(src) : cropHTML(src, r);
       (wrap || img).replaceWith(t.firstChild); flushEditor();
