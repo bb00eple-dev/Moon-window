@@ -6281,7 +6281,7 @@ function recordTemplateMarkup(type){
   /* 사진 고르기: 누른 자리 바로 밑으로 펼쳐지는 바둑판 (화면을 덮지 않음). 첫 칸은 폰에서 새로 */
   var ASPK = null, lastTap = null;
   document.addEventListener('pointerdown', function (e) { lastTap = e.target; }, true);
-  function closePicker(picked) { if (!ASPK) return; var w = ASPK; ASPK = null; w.remove(); if (!picked && w._opt.close) w._opt.close(); }
+  function closePicker(picked) { if (!ASPK) return; var w = ASPK; ASPK = null; w.remove(); if (!picked && w._opt.close) w._opt.close(); try { qbAway(); } catch (e) {} }
   function assetPicker(host, opt) {
     if (ASPK && ASPK._host === host) { closePicker(); return null; }
     closePicker();
@@ -6315,7 +6315,12 @@ function recordTemplateMarkup(type){
       w.appendChild(ft);
     }
     if (opt.after) host.after(w); else host.appendChild(w);
-    draw(); return w;
+    /* 단축 막대로 글 중간에서 눌러 위 도구 줄이 숨어 있으면, 고르는 동안 도구 줄을 다시 보이게 (고르기 칸이 그 안에 있음) */
+    if (host === $('.tb')) d.classList.remove('tb-away');
+    draw();
+    /* 펼친 칸이 화면 밖이면 보이는 곳으로 */
+    setTimeout(function () { if (ASPK !== w) return; var r = w.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) { if (host !== $('.tb')) w.scrollIntoView({ block: 'nearest' }); } }, 30);
+    return w;
   }
   /* 다른 곳(로고·폴라로이드·꾸밈 사진 칸 등)에서 사진 고를 때: 누른 단추 밑에 펼침 */
   function pickerHost() { var t = lastTap && lastTap.closest ? lastTap : null, b = t && t.closest('.btns,.chr-sum,.chr-vtop,.chr-top,.kk-big,.kk-pvf'); if (b) return { host: b.classList.contains('kk-pvf') ? b.parentNode : b, after: true }; var pb = $('.pop.is-on .pop-body') || $('.pop-body'); return { host: pb, after: false }; }
@@ -7765,7 +7770,7 @@ function recordTemplateMarkup(type){
   }
   /* 단축 막대를 쓸 때: 글을 내려 위 도구 줄 자리를 지나가면 도구 줄을 숨기고 아래 막대로만 */
   function qbAway() {
-    var on = !!(QB && !QB.hidden && tab === 'edit'), away = on && ED.getBoundingClientRect().top < -60;
+    var on = !!(QB && !QB.hidden && tab === 'edit'), away = on && ED.getBoundingClientRect().top < -60 && !(ASPK && ASPK._host === $('.tb'));
     if (away !== d.classList.contains('tb-away')) d.classList.toggle('tb-away', away);
   }
   addEventListener('scroll', function () { if (qbAway.r) return; qbAway.r = requestAnimationFrame(function () { qbAway.r = 0; qbAway(); }); }, { passive: true });
