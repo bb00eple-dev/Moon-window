@@ -1,5 +1,5 @@
 /* 월창 기록소 — 오프라인 지원. 새 버전을 올릴 때 VERSION만 바꾸면 돼요. */
-const VERSION = 'v51-202612260900';
+const VERSION = 'v52-202612250900';
 const CACHE = 'mw-log-' + VERSION;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './images/moon-day.jpg', './images/moon-night.jpg', './images/sea-day.jpg', './images/sea-deep.jpg', './images/mul-jelly.jpg', './images/mul-light.jpg', './images/cloud.jpg'];
 self.addEventListener('install', e => {
